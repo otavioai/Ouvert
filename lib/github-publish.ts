@@ -4,23 +4,65 @@ export type GithubTarget = {
   branch: string;
 };
 
-async function githubFetch(path: string, token: string, init?: RequestInit) {
-  const response = await fetch(`https://api.github.com${path}`, {
+function githubHeaders(token: string) {
+  return {
+    Accept: "application/vnd.github+json",
+    Authorization: `Bearer ${token}`,
+    "X-GitHub-Api-Version": "2022-11-28",
+    "Content-Type": "application/json",
+  };
+}
+
+async function githubRequest(path: string, token: string, init?: RequestInit) {
+  return fetch(`https://api.github.com${path}`, {
     ...init,
     headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json",
+      ...githubHeaders(token),
       ...(init?.headers || {}),
     },
   });
+}
+
+function accessMessage(target: GithubTarget) {
+  return [
+    "O token provavelmente não tem acesso a otavioai/Ouvert.",
+    "No token fino: Resource owner otavioai, Only select repositories → Ouvert, Contents: Read and write.",
+    `O painel está apontando para ${target.owner}/${target.repo}, branch ${target.branch}.`,
+  ].join(" ");
+}
+
+export async function ensureRepoAccess(target: GithubTarget, token: string) {
+  const response = await githubRequest(`/repos/${target.owner}/${target.repo}`, token);
+  if (response.status === 404 || response.status === 403) {
+    throw new Error(accessMessage(target));
+  }
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(
+      `GitHub ${response.status} ao abrir ${target.owner}/${target.repo} (branch ${target.branch}): ${body.slice(0, 180)}`
+    );
+  }
+}
+
+async function githubFetch(path: string, token: string, init?: RequestInit) {
+  const response = await githubRequest(path, token, init);
   if (!response.ok) {
     const body = await response.text();
     throw new Error(`GitHub ${response.status}: ${body.slice(0, 280)}`);
   }
   if (response.status === 204) return null;
   return response.json();
+}
+
+async function existingContentSha(apiPath: string, token: string) {
+  const response = await githubRequest(apiPath, token);
+  if (response.status === 404) return undefined;
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(`GitHub ${response.status}: ${body.slice(0, 280)}`);
+  }
+  const existing = await response.json();
+  return existing?.sha as string | undefined;
 }
 
 export function bytesToBase64(bytes: Uint8Array) {
@@ -49,17 +91,12 @@ export async function putGithubText({
   text: string;
   message: string;
 }) {
+  await ensureRepoAccess(target, token);
   const apiPath = `/repos/${target.owner}/${target.repo}/contents/${path}`;
-  let sha: string | undefined;
-  try {
-    const existing = await githubFetch(
-      `${apiPath}?ref=${encodeURIComponent(target.branch)}`,
-      token
-    );
-    sha = existing?.sha;
-  } catch {
-    sha = undefined;
-  }
+  const sha = await existingContentSha(
+    `${apiPath}?ref=${encodeURIComponent(target.branch)}`,
+    token
+  );
   await githubFetch(apiPath, token, {
     method: "PUT",
     body: JSON.stringify({
@@ -89,9 +126,22 @@ export async function commitGithubChanges({
   if (changes.length === 0) {
     throw new Error("Nada para publicar.");
   }
+  await ensureRepoAccess(target, token);
   const repo = `/repos/${target.owner}/${target.repo}`;
-  const refPath = `${repo}/git/ref/heads/${encodeURIComponent(target.branch)}`;
-  const ref = await githubFetch(refPath, token);
+  const branch = encodeURIComponent(target.branch);
+  // GET uses /git/ref. PATCH uses /git/refs — the singular path 404s on update.
+  let ref: { object: { sha: string } };
+  try {
+    ref = await githubFetch(`${repo}/git/ref/heads/${branch}`, token);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (message.startsWith("GitHub 404")) {
+      throw new Error(
+        `A branch «${target.branch}» não existe em ${target.owner}/${target.repo}. O painel está apontando para ${target.owner}/${target.repo}, branch ${target.branch}.`
+      );
+    }
+    throw error;
+  }
   const parentSha = ref.object.sha as string;
   const parent = await githubFetch(`${repo}/git/commits/${parentSha}`, token);
   const tree = [];
@@ -123,7 +173,7 @@ export async function commitGithubChanges({
       parents: [parentSha],
     }),
   });
-  await githubFetch(refPath, token, {
+  await githubFetch(`${repo}/git/refs/heads/${branch}`, token, {
     method: "PATCH",
     body: JSON.stringify({ sha: commit.sha }),
   });
@@ -185,17 +235,12 @@ export async function putGithubFile({
   for (let index = 0; index < bytes.length; index += chunk) {
     binary += String.fromCharCode(...bytes.subarray(index, index + chunk));
   }
+  await ensureRepoAccess(target, token);
   const apiPath = `/repos/${target.owner}/${target.repo}/contents/${path}`;
-  let sha: string | undefined;
-  try {
-    const existing = await githubFetch(
-      `${apiPath}?ref=${encodeURIComponent(target.branch)}`,
-      token
-    );
-    sha = existing?.sha;
-  } catch {
-    sha = undefined;
-  }
+  const sha = await existingContentSha(
+    `${apiPath}?ref=${encodeURIComponent(target.branch)}`,
+    token
+  );
   await githubFetch(apiPath, token, {
     method: "PUT",
     body: JSON.stringify({
