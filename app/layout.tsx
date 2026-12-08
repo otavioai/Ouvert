@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { SiteShell } from "@/components/site-shell";
+import { SkipLink } from "@/components/skip-link";
 import { fill, getDictionary } from "@/content/i18n";
 import { site } from "@/content/site";
 import { languageAlternates } from "@/lib/i18n-path";
@@ -100,12 +101,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <a
-          href="#conteudo"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
-        >
-          {copy.a11y.skip}
-        </a>
+        <SkipLink />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
