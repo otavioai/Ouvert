@@ -1,8 +1,8 @@
 [
   {
     "id": "vinicola-sell-side",
-    "title": "Preparação sell-side de uma vinícola",
-    "classification": "Sell-side · vinícola · anonimizado",
+    "title": "Preparação sell-side de uma empresa",
+    "classification": "Sell-side · anonimizado",
     "fields": [
       {
         "label": "Cliente",
@@ -10,7 +10,7 @@
       },
       {
         "label": "Situação",
-        "value": "Preparação do lado vendedor de uma vinícola para um processo de venda."
+        "value": "Preparação do lado vendedor de uma para um processo de venda."
       },
       {
         "label": "O que foi feito",
