@@ -1,24 +1,36 @@
-import adminConfig from "@/content/admin.json";
-
 const SESSION_KEY = "ouvert-admin-session";
 const TOKEN_KEY = "ouvert-admin-gh-token";
+const SHA256_HEX = /^[a-f0-9]{64}$/;
 
 export async function hashPassword(password: string) {
   const data = new TextEncoder().encode(password);
   const digest = await crypto.subtle.digest("SHA-256", data);
   return [...new Uint8Array(digest)]
-    .map((b) => b.toString(16).padStart(2, "0"))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
 }
 
-export async function verifyAdminPassword(password: string) {
-  const hash = await hashPassword(password);
-  return hash === adminConfig.passwordHash;
+export function isAdminPasswordConfigured(expectedHash: string) {
+  return SHA256_HEX.test(expectedHash.trim().toLowerCase());
 }
 
-export function setAdminSession(token?: string) {
+function hashesMatch(actual: string, expected: string) {
+  let diff = 0;
+  for (let index = 0; index < actual.length; index += 1) {
+    diff |= actual.charCodeAt(index) ^ expected.charCodeAt(index);
+  }
+  return diff === 0;
+}
+
+export async function verifyAdminPassword(password: string, expectedHash: string) {
+  const configured = expectedHash.trim().toLowerCase();
+  if (!SHA256_HEX.test(configured)) return false;
+  const hash = await hashPassword(password);
+  return hashesMatch(hash, configured);
+}
+
+export function setAdminSession() {
   sessionStorage.setItem(SESSION_KEY, "1");
-  if (token) sessionStorage.setItem(TOKEN_KEY, token);
 }
 
 export function clearAdminSession() {
@@ -38,5 +50,3 @@ export function setGithubToken(token: string) {
   if (token) sessionStorage.setItem(TOKEN_KEY, token);
   else sessionStorage.removeItem(TOKEN_KEY);
 }
-
-export { adminConfig };

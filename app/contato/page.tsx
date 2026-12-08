@@ -1,105 +1,78 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
+import { ContactForm } from "@/components/contact-form";
 import { Container } from "@/components/container";
-import { PageBanner } from "@/components/page-banner";
-import { Button } from "@/components/ui/button";
-import { photos, site } from "@/lib/site";
+import { PageHeader } from "@/components/page-header";
+import { defaultLocale, getDictionary } from "@/content/i18n";
+import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contato",
-};
+const copy = getDictionary();
+
+export const metadata = pageMetadata(
+  copy,
+  "/contato",
+  "titleContato",
+  "descriptionContato"
+);
 
 export default function ContatoPage() {
+  const dict = getDictionary(defaultLocale);
+
   return (
     <>
-      <PageBanner
-        eyebrow="Conversa de 45 minutos"
-        title="Sem custo. Com porta em vista."
-        image={photos.hero}
-      >
-        Me diga se o assunto é comprador, orçamento de 2027 ou banco. Eu indico
-        a porta.
-      </PageBanner>
-
-      <section className="py-16 sm:py-20">
-        <Container className="grid items-start gap-10 md:grid-cols-[220px_1fr]">
-          <Image
-            src={photos.portrait}
-            alt={site.person}
-            width={440}
-            height={660}
-            className="w-full object-cover object-top grayscale"
-          />
-          <div className="max-w-xl">
-            <div className="space-y-3 border border-border bg-card px-5 py-6 text-sm">
-              <p>
-                Telefone:{" "}
-                <a
-                  href={site.contact.telefoneHref}
-                  className="font-mono text-brand-red hover:underline"
-                >
-                  {site.contact.telefone}
-                </a>
-              </p>
-              <p>
-                WhatsApp:{" "}
-                <a
-                  href={site.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-brand-red hover:underline"
-                >
-                  {site.contact.whatsapp}
-                </a>
-              </p>
-              <p>
-                LinkedIn:{" "}
-                <a
-                  href={site.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand-red hover:underline"
-                >
-                  {site.social.linkedinLabel}
-                </a>
-              </p>
-              <p>
-                Instagram:{" "}
-                <a
-                  href={site.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand-red hover:underline"
-                >
-                  {site.social.instagramLabel}
-                </a>
-              </p>
-              <p className="text-muted-foreground">Base: {site.base}</p>
+      <PageHeader
+        index={dict.contato.index}
+        title={dict.contato.title}
+        lede={dict.contato.lede}
+      />
+      <section className="relative border-b border-border">
+        <Image
+          src="/visuals/hero-field.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-background/80" />
+        <Container className="relative grid gap-14 py-16 sm:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="kicker text-steel">{dict.contato.direct}</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-4 inline-flex max-w-full text-xl break-all underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground sm:text-2xl"
+            >
+              {site.email}
+            </a>
+            <p className="mt-6 text-sm text-muted-foreground">{site.base}</p>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex text-sm underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground"
+            >
+              {site.linkedinLabel}
+            </a>
+            <p className="mt-8 font-mono text-[11px] tracking-[0.08em] text-steel uppercase">
+              {dict.contato.pendingChannels}
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl font-medium tracking-[-0.02em]">
+              {dict.contato.formTitle}
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              {dict.contato.formLede}
+            </p>
+            <div className="mt-8">
+              <ContactForm copy={dict} email={site.email} />
             </div>
-            <Button
-              nativeButton={false}
-              render={
-                <a
-                  href={site.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
-              variant="appointment"
-              className="mt-8 h-11 px-5 text-sm"
-            >
-              Chamar no WhatsApp
-            </Button>
-            <Button
-              nativeButton={false}
-              render={<Link href="/" />}
-              variant="outline"
-              className="mt-3 h-11 px-5 text-sm sm:ml-3"
-            >
-              Voltar para Home
-            </Button>
+            <noscript>
+              <p className="mt-4 text-sm text-muted-foreground">
+                {dict.contato.noscript}{" "}
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </p>
+            </noscript>
           </div>
         </Container>
       </section>

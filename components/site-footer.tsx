@@ -2,63 +2,61 @@ import Link from "next/link";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { Container } from "@/components/container";
-import { site } from "@/lib/site";
+import { defaultLocale, getDictionary, navigation } from "@/content/i18n";
+import { site } from "@/content/site";
 
 export function SiteFooter() {
+  const copy = getDictionary(defaultLocale);
+  const items = navigation(copy);
+
   return (
-    <footer className="bg-ink text-white">
-      <Container className="flex flex-col gap-10 py-12 sm:flex-row sm:items-end sm:justify-between sm:py-16">
-        <div className="flex items-start gap-4">
-          <BrandLogo
-            variant="seal-white"
-            className="hidden size-16 shrink-0 sm:block"
-          />
-          <div>
-            <BrandLogo
-              variant="wordmark-white"
-              className="h-10 w-auto max-w-[14rem]"
-            />
-            <p className="mt-3 max-w-sm text-sm text-white/65">
-              {site.person} · {site.base}
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-3 text-sm sm:items-end">
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white/80 hover:text-white"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={site.social.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white/80 hover:text-white"
-          >
-            Instagram
-          </a>
-          <p className="text-white/55">
-            WhatsApp:{" "}
-            <a
-              href={site.contact.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-white/80 hover:text-white"
-            >
-              {site.contact.whatsapp}
-            </a>
+    <footer className="border-t border-border">
+      <Container className="grid gap-12 py-14 sm:py-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <BrandLogo variant="wordmark-white" className="h-10 w-auto" />
+          <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            {copy.footer.note}
           </p>
-          <Link href="/contato" className="text-white hover:underline">
-            Contato
-          </Link>
+          <p className="mt-4 text-sm text-muted-foreground">{site.base}</p>
+        </div>
+        <nav className="lg:col-span-4" aria-label={copy.a11y.footerNav}>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="lg:col-span-3 lg:text-right">
+          <p className="kicker text-steel">{copy.common.email}</p>
+          <a
+            href={`mailto:${site.email}`}
+            className="mt-3 inline-flex text-sm break-all text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground"
+          >
+            {site.email}
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex text-sm text-muted-foreground underline decoration-foreground/25 underline-offset-4 hover:text-foreground hover:decoration-foreground"
+          >
+            {site.linkedinLabel}
+          </a>
         </div>
       </Container>
-      <div className="border-t border-white/10">
-        <Container className="py-4 text-[11px] tracking-wide text-white/40">
-          Imagens de apoio: Unsplash License. Retrato: {site.person}.
+      <div className="border-t border-border">
+        <Container className="flex flex-col gap-2 py-4 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {copy.footer.rights}
+          </p>
+          <p>{site.person}</p>
         </Container>
       </div>
     </footer>

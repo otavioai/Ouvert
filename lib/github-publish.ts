@@ -1,13 +1,11 @@
-import type { SiteContent } from "@/lib/site";
+export type GithubTarget = {
+  owner: string;
+  repo: string;
+  branch: string;
+};
 
-type GithubConfig = SiteContent["github"];
-
-async function githubFetch(
-  path: string,
-  token: string,
-  init?: RequestInit
-) {
-  const res = await fetch(`https://api.github.com${path}`, {
+async function githubFetch(path: string, token: string, init?: RequestInit) {
+  const response = await fetch(`https://api.github.com${path}`, {
     ...init,
     headers: {
       Accept: "application/vnd.github+json",
@@ -17,70 +15,90 @@ async function githubFetch(
       ...(init?.headers || {}),
     },
   });
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`GitHub ${res.status}: ${body.slice(0, 280)}`);
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(`GitHub ${response.status}: ${body.slice(0, 280)}`);
   }
-  return res.json();
+  if (response.status === 204) return null;
+  return response.json();
 }
 
-function encodeBase64(text: string) {
+function encodeText(text: string) {
   return btoa(unescape(encodeURIComponent(text)));
 }
 
-export async function publishSiteContent(
-  content: SiteContent,
-  token: string
-) {
-  const { owner, repo, branch, contentPath } = content.github;
-  const file = await githubFetch(
-    `/repos/${owner}/${repo}/contents/${contentPath}?ref=${branch}`,
-    token
-  );
-  const body = JSON.stringify(content, null, 2) + "\n";
-  await githubFetch(`/repos/${owner}/${repo}/contents/${contentPath}`, token, {
+export async function putGithubText({
+  target,
+  token,
+  path,
+  text,
+  message,
+}: {
+  target: GithubTarget;
+  token: string;
+  path: string;
+  text: string;
+  message: string;
+}) {
+  const apiPath = `/repos/${target.owner}/${target.repo}/contents/${path}`;
+  let sha: string | undefined;
+  try {
+    const existing = await githubFetch(
+      `${apiPath}?ref=${encodeURIComponent(target.branch)}`,
+      token
+    );
+    sha = existing?.sha;
+  } catch {
+    sha = undefined;
+  }
+  await githubFetch(apiPath, token, {
     method: "PUT",
     body: JSON.stringify({
-      message: "Update site content from /admin",
-      content: encodeBase64(body),
-      sha: file.sha,
-      branch,
+      message,
+      content: encodeText(text),
+      branch: target.branch,
+      ...(sha ? { sha } : {}),
     }),
   });
 }
 
-export async function uploadPublicImage(
-  github: GithubConfig,
-  token: string,
-  relativePath: string,
-  file: File
-) {
-  const { owner, repo, branch } = github;
+export async function putGithubFile({
+  target,
+  token,
+  path,
+  file,
+  message,
+}: {
+  target: GithubTarget;
+  token: string;
+  path: string;
+  file: File;
+  message: string;
+}) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   let binary = "";
-  bytes.forEach((b) => {
-    binary += String.fromCharCode(b);
-  });
-  const content = btoa(binary);
-  const apiPath = `/repos/${owner}/${repo}/contents/${relativePath.replace(/^\//, "")}`;
-
+  const chunk = 0x8000;
+  for (let index = 0; index < bytes.length; index += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + chunk));
+  }
+  const apiPath = `/repos/${target.owner}/${target.repo}/contents/${path}`;
   let sha: string | undefined;
   try {
-    const existing = await githubFetch(`${apiPath}?ref=${branch}`, token);
-    sha = existing.sha;
+    const existing = await githubFetch(
+      `${apiPath}?ref=${encodeURIComponent(target.branch)}`,
+      token
+    );
+    sha = existing?.sha;
   } catch {
     sha = undefined;
   }
-
   await githubFetch(apiPath, token, {
     method: "PUT",
     body: JSON.stringify({
-      message: `Upload ${relativePath} from /admin`,
-      content,
-      branch,
+      message,
+      content: btoa(binary),
+      branch: target.branch,
       ...(sha ? { sha } : {}),
     }),
   });
-
-  return `/${relativePath.replace(/^public\//, "").replace(/^\//, "")}`;
 }

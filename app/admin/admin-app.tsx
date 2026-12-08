@@ -1,566 +1,378 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import publishConfig from "@/content/publish.json";
+import mediaFile from "@/content/media.json";
 import {
   clearAdminSession,
   getGithubToken,
   isAdminLoggedIn,
+  isAdminPasswordConfigured,
   setAdminSession,
   setGithubToken,
   verifyAdminPassword,
 } from "@/lib/admin-auth";
-import { FONT_OPTIONS, SANS_FONT_IDS } from "@/lib/fonts";
-import { publishSiteContent, uploadPublicImage } from "@/lib/github-publish";
-import { content as initialContent, type SiteContent } from "@/lib/site";
+import { putGithubFile, putGithubText } from "@/lib/github-publish";
+import type { MediaItem } from "@/lib/media";
 
-type Tab = "textos" | "fotos" | "fontes" | "contato";
+const fieldClass =
+  "mt-2 w-full border border-border bg-transparent px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-foreground";
 
-export function AdminApp() {
+function safeName(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function newMediaId() {
+  return `midia-${Date.now()}`;
+}
+
+function newMediaPath(name: string) {
+  return `public/media/${Date.now()}-${safeName(name) || "arquivo"}`;
+}
+
+export function AdminApp({ passwordHash }: { passwordHash: string }) {
+  const configured = isAdminPasswordConfigured(passwordHash);
   const [ready, setReady] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
+  const [authed, setAuthed] = useState(false);
   const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [items, setItems] = useState<MediaItem[]>(mediaFile.items as MediaItem[]);
+  const [title, setTitle] = useState("");
+  const [caption, setCaption] = useState("");
+  const [videoUrl, setVideoUrl] = useState("");
+  const [showOnHome, setShowOnHome] = useState(true);
+  const [file, setFile] = useState<File | null>(null);
+  const [owner, setOwner] = useState(publishConfig.owner);
+  const [repo, setRepo] = useState(publishConfig.repo);
+  const [branch, setBranch] = useState(publishConfig.branch);
   const [token, setToken] = useState("");
-  const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState<Tab>("textos");
-  const [draft, setDraft] = useState<SiteContent>(
-    structuredClone(initialContent) as SiteContent
-  );
 
   useEffect(() => {
-    setLoggedIn(isAdminLoggedIn());
-    setToken(getGithubToken());
-    setReady(true);
-  }, []);
-
-  const photoEntries = useMemo(
-    () =>
-      Object.entries(draft.photos) as [
-        keyof SiteContent["photos"],
-        string,
-      ][],
-    [draft.photos]
-  );
-
-  async function handleLogin(e: FormEvent) {
-    e.preventDefault();
-    setError("");
-    const ok = await verifyAdminPassword(password);
-    if (!ok) {
-      setError("Senha incorreta.");
+    if (!configured) {
+      clearAdminSession();
+      queueMicrotask(() => {
+        setAuthed(false);
+        setToken("");
+        setReady(true);
+      });
       return;
     }
-    setAdminSession(token.trim() || undefined);
-    setLoggedIn(true);
+    const loggedIn = isAdminLoggedIn();
+    const savedToken = getGithubToken();
+    queueMicrotask(() => {
+      setAuthed(loggedIn);
+      setToken(savedToken);
+      setReady(true);
+    });
+  }, [configured]);
+
+  async function onLogin(event: React.FormEvent) {
+    event.preventDefault();
+    if (!configured) {
+      setLoginError("O painel está fechado neste build.");
+      return;
+    }
+    const ok = await verifyAdminPassword(password, passwordHash);
+    if (!ok) {
+      setLoginError("Senha incorreta.");
+      return;
+    }
+    setAdminSession();
+    setAuthed(true);
+    setLoginError("");
     setPassword("");
   }
 
   function logout() {
     clearAdminSession();
-    setLoggedIn(false);
-    setStatus("");
+    setAuthed(false);
+    setToken("");
   }
 
-  async function handlePublish() {
-    setBusy(true);
-    setError("");
-    setStatus("");
-    try {
-      const gh = token.trim() || getGithubToken();
-      if (!gh) {
-        throw new Error(
-          "Informe um token GitHub (repo) para publicar no repositório."
-        );
+  async function publish(nextItems: MediaItem[], options?: { includeDraft?: boolean }) {
+    const githubToken = token.trim();
+    if (!githubToken) {
+      throw new Error("Informe o token do GitHub para publicar.");
+    }
+    const target = { owner: owner.trim(), repo: repo.trim(), branch: branch.trim() };
+    if (!target.owner || !target.repo || !target.branch) {
+      throw new Error("Preencha dono, repositório e branch.");
+    }
+    setGithubToken(githubToken);
+    if (options?.includeDraft && file) {
+      if (file.size > 20 * 1024 * 1024) {
+        throw new Error("Arquivo acima de 20 MB. Use um link de vídeo.");
       }
-      setGithubToken(gh);
-      await publishSiteContent(draft, gh);
-      setStatus(
-        "Publicado. O GitHub Actions vai reconstruir o site em alguns minutos."
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Falha ao publicar.");
+      const path = newMediaPath(file.name);
+      await putGithubFile({
+        target,
+        token: githubToken,
+        path,
+        file,
+        message: `Adiciona mídia ${file.name}`,
+      });
+      const src = `/${path.replace(/^public\//, "")}`;
+      const kind = file.type.startsWith("video/") ? "video" : "image";
+      nextItems = [
+        {
+          id: newMediaId(),
+          kind,
+          title: title.trim() || file.name,
+          caption: caption.trim(),
+          src,
+          showOnHome,
+        },
+        ...nextItems,
+      ];
+    } else if (options?.includeDraft && videoUrl.trim()) {
+      nextItems = [
+        {
+          id: newMediaId(),
+          kind: "video",
+          title: title.trim() || "Vídeo",
+          caption: caption.trim(),
+          src: videoUrl.trim(),
+          showOnHome,
+        },
+        ...nextItems,
+      ];
+    }
+    await putGithubText({
+      target,
+      token: githubToken,
+      path: publishConfig.mediaPath,
+      text: `${JSON.stringify({ items: nextItems }, null, 2)}\n`,
+      message: "Atualiza a mídia do site",
+    });
+    await putGithubText({
+      target,
+      token: githubToken,
+      path: "content/publish.json",
+      text: `${JSON.stringify({ ...publishConfig, ...target }, null, 2)}\n`,
+      message: "Atualiza o destino de publicação",
+    });
+    return nextItems;
+  }
+
+  async function onAdd(event: React.FormEvent) {
+    event.preventDefault();
+    if (!file && !videoUrl.trim()) {
+      setStatus("Escolha uma imagem, um vídeo ou cole um link.");
+      return;
+    }
+    setBusy(true);
+    setStatus("Publicando…");
+    try {
+      const next = await publish(items, { includeDraft: true });
+      setItems(next);
+      setTitle("");
+      setCaption("");
+      setVideoUrl("");
+      setFile(null);
+      setStatus("Publicado. O site no ar atualiza quando o GitHub terminar de reconstruir.");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Não foi possível publicar.");
     } finally {
       setBusy(false);
     }
   }
 
-  async function handlePhotoUpload(
-    key: keyof SiteContent["photos"],
-    file: File | null
-  ) {
-    if (!file) return;
+  async function onRemove(id: string) {
     setBusy(true);
-    setError("");
-    setStatus("");
+    setStatus("Removendo…");
     try {
-      const gh = token.trim() || getGithubToken();
-      if (!gh) throw new Error("Token GitHub necessário para enviar foto.");
-      setGithubToken(gh);
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-      const relative = `public/photos/admin-${key}-${Date.now()}-${safeName}`;
-      const publicPath = await uploadPublicImage(
-        draft.github,
-        gh,
-        relative,
-        file
-      );
-      setDraft((prev) => ({
-        ...prev,
-        photos: { ...prev.photos, [key]: publicPath },
-      }));
-      setStatus(`Foto ${key} enviada: ${publicPath}`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Falha no upload.");
+      const next = items.filter((item) => item.id !== id);
+      const published = await publish(next);
+      setItems(published);
+      setStatus("Removido. O site no ar atualiza quando o GitHub terminar de reconstruir.");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Não foi possível remover.");
     } finally {
       setBusy(false);
     }
+  }
+
+  if (!configured) {
+    return (
+      <section className="mx-auto w-full max-w-md px-5 py-20">
+        <p className="kicker text-signal">Atualização</p>
+        <h1 className="type-display mt-4 text-4xl">Painel fechado</h1>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Este build não tem <span className="font-mono">ADMIN_PASSWORD_HASH</span>.
+          O login fica recusado até a variável existir no ambiente e o site ser
+          publicado de novo.
+        </p>
+      </section>
+    );
   }
 
   if (!ready) {
-    return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
-        Carregando…
-      </div>
-    );
+    return <p className="px-5 py-16 text-sm text-muted-foreground">Abrindo…</p>;
   }
 
-  if (!loggedIn) {
+  if (!authed) {
     return (
-      <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-16">
-        <p className="text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
-          Área logada
+      <section className="mx-auto w-full max-w-md px-5 py-20">
+        <p className="kicker text-signal">Atualização</p>
+        <h1 className="type-display mt-4 text-4xl">Entrar</h1>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Esta área publica imagens e vídeos no site. A senha abre o painel. O
+          token do GitHub, pedido depois, é o que grava a mudança no ar.
         </p>
-        <h1 className="font-heading mt-3 text-3xl">Admin OUVERT</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Edite textos, fotos e fontes. Para gravar no ar, use um token GitHub
-          com permissão repo.
-        </p>
-        <form onSubmit={handleLogin} className="mt-8 space-y-4">
-          <label className="block text-sm">
+        <form onSubmit={onLogin} className="mt-8">
+          <label htmlFor="senha" className="kicker text-steel">
             Senha
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
-              required
-            />
           </label>
-          <label className="block text-sm">
-            Token GitHub (obrigatório para publicar)
-            <input
-              type="password"
-              value={token}
-              onChange={(e) => setToken(e.target.value)}
-              className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono text-xs"
-              placeholder="ghp_…"
-            />
-          </label>
-          {error ? <p className="text-sm text-brand-red">{error}</p> : null}
-          <Button type="submit" className="h-11 w-full rounded-sm">
+          <input
+            id="senha"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className={fieldClass}
+          />
+          {loginError ? (
+            <p className="mt-3 text-sm text-signal">{loginError}</p>
+          ) : null}
+          <button
+            type="submit"
+            className="mt-6 inline-flex min-h-11 items-center border border-signal bg-signal px-4 font-mono text-[11px] tracking-[0.14em] text-background uppercase"
+          >
             Entrar
-          </Button>
+          </button>
         </form>
-        <Link
-          href="/"
-          className="mt-6 text-center text-sm text-brand hover:underline"
-        >
-          Voltar ao site
-        </Link>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section className="mx-auto w-full max-w-3xl px-5 py-16">
+      <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
-            Admin
-          </p>
-          <h1 className="font-heading mt-2 text-3xl">Conteúdo do site</h1>
+          <p className="kicker text-signal">Atualização</p>
+          <h1 className="type-display mt-4 text-4xl">Mídia</h1>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="/"
-            className="inline-flex h-10 items-center rounded-sm border border-border px-4 text-sm"
-          >
-            Ver site
-          </Link>
-          <button
-            type="button"
-            onClick={logout}
-            className="inline-flex h-10 items-center rounded-sm border border-border px-4 text-sm"
-          >
-            Sair
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={handlePublish}
-            className="inline-flex h-10 items-center rounded-sm bg-brand-red px-4 text-sm text-white disabled:opacity-60"
-          >
-            {busy ? "Publicando…" : "Publicar no GitHub"}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={logout}
+          className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
+        >
+          Sair
+        </button>
       </div>
+      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        Imagem, vídeo ou link do YouTube e do Vimeo. O que estiver marcado
+        aparece na Início. Publicar grava no GitHub e o site reconstruído
+        passa a servir o arquivo.
+      </p>
 
-      <label className="mt-6 block max-w-xl text-sm">
-        Token GitHub
+      <form onSubmit={onAdd} className="mt-10 border border-border p-5">
+        <label htmlFor="titulo" className="kicker text-steel">
+          Título
+        </label>
+        <input id="titulo" value={title} onChange={(event) => setTitle(event.target.value)} className={fieldClass} />
+        <label htmlFor="legenda" className="kicker mt-6 block text-steel">
+          Legenda
+        </label>
+        <textarea id="legenda" rows={3} value={caption} onChange={(event) => setCaption(event.target.value)} className={fieldClass} />
+        <label htmlFor="arquivo" className="kicker mt-6 block text-steel">
+          Arquivo
+        </label>
         <input
+          id="arquivo"
+          type="file"
+          accept="image/*,video/mp4,video/webm"
+          onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+          className="mt-2 block w-full text-sm"
+        />
+        <label htmlFor="url" className="kicker mt-6 block text-steel">
+          Ou link do vídeo
+        </label>
+        <input
+          id="url"
+          type="url"
+          placeholder="https://"
+          value={videoUrl}
+          onChange={(event) => setVideoUrl(event.target.value)}
+          className={fieldClass}
+        />
+        <label className="mt-6 flex items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={showOnHome}
+            onChange={(event) => setShowOnHome(event.target.checked)}
+          />
+          Mostrar na Início
+        </label>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <label className="kicker text-steel">
+            Dono
+            <input value={owner} onChange={(event) => setOwner(event.target.value)} className={fieldClass} />
+          </label>
+          <label className="kicker text-steel">
+            Repositório
+            <input value={repo} onChange={(event) => setRepo(event.target.value)} className={fieldClass} />
+          </label>
+          <label className="kicker text-steel">
+            Branch
+            <input value={branch} onChange={(event) => setBranch(event.target.value)} className={fieldClass} />
+          </label>
+        </div>
+        <label htmlFor="token" className="kicker mt-6 block text-steel">
+          Token do GitHub
+        </label>
+        <input
+          id="token"
           type="password"
+          autoComplete="off"
           value={token}
-          onChange={(e) => setToken(e.target.value)}
-          className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono text-xs"
-          placeholder="ghp_…"
+          onChange={(event) => setToken(event.target.value)}
+          className={fieldClass}
         />
-      </label>
+        <button
+          type="submit"
+          disabled={busy}
+          className="mt-6 inline-flex min-h-11 items-center border border-signal bg-signal px-4 font-mono text-[11px] tracking-[0.14em] text-background uppercase disabled:opacity-50"
+        >
+          Publicar
+        </button>
+      </form>
 
-      {error ? <p className="mt-4 text-sm text-brand-red">{error}</p> : null}
-      {status ? <p className="mt-4 text-sm text-brand">{status}</p> : null}
+      {status ? <p className="mt-4 text-sm text-muted-foreground">{status}</p> : null}
 
-      <div className="mt-8 flex flex-wrap gap-2">
-        {(
-          [
-            ["textos", "Textos"],
-            ["fotos", "Fotos"],
-            ["fontes", "Fontes"],
-            ["contato", "Contato"],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            className={`rounded-sm px-4 py-2 text-sm ${
-              tab === id
-                ? "bg-ink text-white"
-                : "border border-border bg-background text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-8 space-y-6 rounded-lg border border-border bg-background p-6">
-        {tab === "textos" ? (
-          <>
-            <Field
-              label="Título do hero"
-              value={draft.home.heroTitle}
-              onChange={(v) =>
-                setDraft({ ...draft, home: { ...draft.home, heroTitle: v } })
-              }
-              multiline
-            />
-            <Field
-              label="Lead do hero"
-              value={draft.home.heroLead}
-              onChange={(v) =>
-                setDraft({ ...draft, home: { ...draft.home, heroLead: v } })
-              }
-              multiline
-            />
-            <Field
-              label="Título Sobre"
-              value={draft.home.aboutTitle}
-              onChange={(v) =>
-                setDraft({ ...draft, home: { ...draft.home, aboutTitle: v } })
-              }
-            />
-            <Field
-              label="Destaque Sobre"
-              value={draft.home.aboutTitleAccent}
-              onChange={(v) =>
-                setDraft({
-                  ...draft,
-                  home: { ...draft.home, aboutTitleAccent: v },
-                })
-              }
-            />
-            <Field
-              label="Texto Sobre"
-              value={draft.home.aboutText}
-              onChange={(v) =>
-                setDraft({ ...draft, home: { ...draft.home, aboutText: v } })
-              }
-              multiline
-            />
-            <Field
-              label="Título CTA"
-              value={draft.home.ctaTitle}
-              onChange={(v) =>
-                setDraft({ ...draft, home: { ...draft.home, ctaTitle: v } })
-              }
-            />
-            <Field
-              label="Lead CTA"
-              value={draft.home.ctaLead}
-              onChange={(v) =>
-                setDraft({ ...draft, home: { ...draft.home, ctaLead: v } })
-              }
-              multiline
-            />
-            {draft.offers.map((offer, index) => (
-              <div key={offer.id} className="border-t border-border pt-5">
-                <p className="text-sm font-medium">{offer.title}</p>
-                <Field
-                  label="Preço"
-                  value={offer.price}
-                  onChange={(v) => {
-                    const offers = [...draft.offers];
-                    offers[index] = { ...offer, price: v };
-                    setDraft({ ...draft, offers });
-                  }}
-                />
-                <Field
-                  label="Para quem"
-                  value={offer.forWho}
-                  onChange={(v) => {
-                    const offers = [...draft.offers];
-                    offers[index] = { ...offer, forWho: v };
-                    setDraft({ ...draft, offers });
-                  }}
-                  multiline
-                />
-                <Field
-                  label="Entregável"
-                  value={offer.deliverable}
-                  onChange={(v) => {
-                    const offers = [...draft.offers];
-                    offers[index] = { ...offer, deliverable: v };
-                    setDraft({ ...draft, offers });
-                  }}
-                  multiline
-                />
+      <ul className="mt-10 divide-y divide-border border-y border-border">
+        {items.length === 0 ? (
+          <li className="py-6 text-sm text-muted-foreground">Nenhuma mídia publicada.</li>
+        ) : (
+          items.map((item) => (
+            <li key={item.id} className="flex items-start justify-between gap-4 py-5">
+              <div>
+                <p className="kicker text-signal">{item.kind}</p>
+                <p className="mt-2 text-base">{item.title}</p>
+                <p className="mt-1 break-all text-sm text-muted-foreground">{item.src}</p>
               </div>
-            ))}
-          </>
-        ) : null}
-
-        {tab === "fotos" ? (
-          <div className="grid gap-6 sm:grid-cols-2">
-            {photoEntries.map(([key, src]) => (
-              <div key={key} className="space-y-3">
-                <p className="text-sm font-medium capitalize">{key}</p>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-border bg-muted">
-                  <Image
-                    src={src}
-                    alt={key}
-                    fill
-                    className="object-cover"
-                    sizes="320px"
-                  />
-                </div>
-                <Field
-                  label="Caminho / URL"
-                  value={src}
-                  onChange={(v) =>
-                    setDraft({
-                      ...draft,
-                      photos: { ...draft.photos, [key]: v },
-                    })
-                  }
-                />
-                <input
-                  type="file"
-                  accept="image/*"
-                  disabled={busy}
-                  onChange={(e) =>
-                    handlePhotoUpload(key, e.target.files?.[0] || null)
-                  }
-                />
-              </div>
-            ))}
-          </div>
-        ) : null}
-
-        {tab === "fontes" ? (
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block text-sm">
-              Fonte de título
-              <select
-                className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
-                value={draft.fonts.display}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    fonts: { ...draft.fonts, display: e.target.value },
-                  })
-                }
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => onRemove(item.id)}
+                className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase"
               >
-                {FONT_OPTIONS.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-sm">
-              Fonte de corpo
-              <select
-                className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
-                value={draft.fonts.sans}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    fonts: { ...draft.fonts, sans: e.target.value },
-                  })
-                }
-              >
-                {FONT_OPTIONS.filter((f) =>
-                  (SANS_FONT_IDS as readonly string[]).includes(f.id)
-                ).map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <p className="text-sm text-muted-foreground sm:col-span-2">
-              Preferência do site: sem serifa (IBM Plex Sans). Serifas ficam
-              disponíveis só no título. Depois de publicar, o build aplica as
-              fontes no site público.
-            </p>
-          </div>
-        ) : null}
+                Remover
+              </button>
+            </li>
+          ))
+        )}
+      </ul>
 
-        {tab === "contato" ? (
-          <>
-            <Field
-              label="Pessoa"
-              value={draft.site.person}
-              onChange={(v) =>
-                setDraft({ ...draft, site: { ...draft.site, person: v } })
-              }
-            />
-            <Field
-              label="Base"
-              value={draft.site.base}
-              onChange={(v) =>
-                setDraft({ ...draft, site: { ...draft.site, base: v } })
-              }
-            />
-            <Field
-              label="Telefone (exibição)"
-              value={draft.site.contact.telefone}
-              onChange={(v) =>
-                setDraft({
-                  ...draft,
-                  site: {
-                    ...draft.site,
-                    contact: { ...draft.site.contact, telefone: v },
-                  },
-                })
-              }
-            />
-            <Field
-              label="Telefone (link tel:)"
-              value={draft.site.contact.telefoneHref}
-              onChange={(v) =>
-                setDraft({
-                  ...draft,
-                  site: {
-                    ...draft.site,
-                    contact: { ...draft.site.contact, telefoneHref: v },
-                  },
-                })
-              }
-            />
-            <Field
-              label="WhatsApp (exibição)"
-              value={draft.site.contact.whatsapp}
-              onChange={(v) =>
-                setDraft({
-                  ...draft,
-                  site: {
-                    ...draft.site,
-                    contact: { ...draft.site.contact, whatsapp: v },
-                  },
-                })
-              }
-            />
-            <Field
-              label="WhatsApp (link wa.me)"
-              value={draft.site.contact.whatsappHref}
-              onChange={(v) =>
-                setDraft({
-                  ...draft,
-                  site: {
-                    ...draft.site,
-                    contact: { ...draft.site.contact, whatsappHref: v },
-                  },
-                })
-              }
-            />
-            <Field
-              label="LinkedIn URL"
-              value={draft.site.social.linkedin}
-              onChange={(v) =>
-                setDraft({
-                  ...draft,
-                  site: {
-                    ...draft.site,
-                    social: { ...draft.site.social, linkedin: v },
-                  },
-                })
-              }
-            />
-            <Field
-              label="Instagram URL"
-              value={draft.site.social.instagram}
-              onChange={(v) =>
-                setDraft({
-                  ...draft,
-                  site: {
-                    ...draft.site,
-                    social: { ...draft.site.social, instagram: v },
-                  },
-                })
-              }
-            />
-          </>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-function Field({
-  label,
-  value,
-  onChange,
-  multiline = false,
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  multiline?: boolean;
-}) {
-  const className =
-    "mt-1 w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
-  return (
-    <label className="block text-sm">
-      {label}
-      {multiline ? (
-        <textarea
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className={`${className} min-h-24`}
-        />
-      ) : (
-        <input
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className={className}
-        />
-      )}
-    </label>
+      <p className="mt-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        A senha não fica no repositório. Para trocá-la, gere outro SHA-256,
+        atualize <span className="font-mono">ADMIN_PASSWORD_HASH</span> na
+        Vercel e publique de novo.
+      </p>
+    </section>
   );
 }

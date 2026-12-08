@@ -1,8 +1,10 @@
 # OUVERT Estratégias Corporativas
 
-Site institucional de **Luís Otávio Berti** — OUVERT Estratégias Corporativas. Página inicial em português, mobile-first, para inbound no LinkedIn (médio porte em alimentos e bebidas / vinícolas da Serra Gaúcha).
+Site de **OUVERT Estratégias Corporativas**. A firma conduz. Otávio Berti (Luís Otávio Berti) assina estudos, o short briefing e o livro.
 
-Nesta versão a Home segue o recorte editorial de consultoria (diagnóstico em duas perguntas, clientes nomeados, insights). A Oferta, Credencial, Estudos de caso, Insights e Contato estão no ar.
+A frase de abertura é «Estratégias que sobrevivem ao tempo.» A oferta que organiza a casa é **AI Driven Strategies**: planejamento estratégico de longo prazo, assistido por modelos avançados de IA. O adjetivo ainda em confirmação está isolado em `content/ai-claim.ts`.
+
+O site está em português. O inglês entra depois, no mesmo formato de dicionário — sem segunda língua publicada.
 
 ## Rodar localmente
 
@@ -15,62 +17,70 @@ npm run dev
 
 Abra [http://localhost:4317](http://localhost:4317).
 
-Outros comandos:
-
 ```bash
 npm run build    # export estático em out/
 npm run start    # servir out/ na porta 4317
 npm run lint
 ```
 
-## Área logada (`/admin`)
+## Páginas
 
-Edite textos, fotos e fontes sem mexer no código:
+| Rota | O que é |
+| --- | --- |
+| `/` | Início |
+| `/atuacao` | AI Driven Strategies, e abaixo as frentes de finanças, diagnóstico e M&A |
+| `/casos` | Caso anonimizado de sell-side de uma vinícola, sem nome de cliente |
+| `/estudos` | Artigos. LinkedIn agora, Substack quando o feed existir |
+| `/briefing` | Short briefing: posts curtos do LinkedIn |
+| `/livro` | *Hipóteses Sobrevivem à Decisão*, em breve, sem link de compra |
+| `/sobre` | A firma e a assinatura |
+| `/contato` | otavio.berti@ouvertestrategias.com.br |
 
-1. Abra [http://localhost:4317/admin](http://localhost:4317/admin) (ou `/admin` no domínio).
-2. Entre com a senha inicial `ouvert2026` (troque o hash em `content/admin.json` depois).
-3. Para **publicar** no ar, informe um Personal Access Token do GitHub com permissão `repo` no repositório [otavioai/Ouvert](https://github.com/otavioai/Ouvert).
-4. Ajuste as abas **Textos**, **Fotos**, **Fontes** ou **Contato** e clique em **Publicar no GitHub**.
+## Atualizar imagens e vídeos
 
-O publish grava `content/site.json` (e uploads em `public/photos/`) via GitHub Contents API. O Actions reconstrói o site estático em alguns minutos.
+Abra `/admin`. A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HASH`. Sem essa variável, o painel recusa o login. O painel pede um token do GitHub com permissão de escrita no repositório; o token permanece só na sessão do navegador. Publicar grava `content/media.json` e os arquivos em `public/media/`. Não grava senha. O site no ar muda quando a publicação estática reconstrói.
 
-Conteúdo editável vive em `content/site.json`. O site lê esse arquivo em build (`lib/site.ts`).
+## Senha do painel `/admin`
 
-## GitHub Pages + domínio
+`ADMIN_PASSWORD_HASH` é o SHA-256 da senha, em hexadecimal (64 caracteres). Não é a senha em texto. Se a variável falta, está vazia ou não tem esse formato, o painel recusa qualquer login.
 
-Produção: [https://www.ouvertestrategias.com.br/](https://www.ouvertestrategias.com.br/). O site é estático (`output: "export"`), sem `basePath`.
+O site é um export estático (`output: "export"`). O Next lê a variável na hora do `npm run build` e o hash entra na página gerada. Por isso:
 
-No repositório [otavioai/Ouvert](https://github.com/otavioai/Ouvert):
+- não commite a senha nem o hash (nem em `.env`, nem em JSON);
+- use uma senha nova — a que circulou em conversa não serve;
+- depois de mudar a variável, rode o build de novo.
 
-1. **Settings → Pages → Source:** GitHub Actions.
-2. **Custom domain:** `www.ouvertestrategias.com.br` (o arquivo `public/CNAME` já leva isso no deploy).
-3. Depois que o DNS resolver, marque **Enforce HTTPS**.
+Gerar o hash sem deixar a senha no histórico do shell (o Node pede no terminal):
 
-DNS no registrador do `.com.br`:
+```bash
+node --input-type=module -e 'import { createHash } from "node:crypto"; import { createInterface } from "node:readline/promises"; import { stdin, stdout, stderr } from "node:process"; const rl = createInterface({ input: stdin, output: stderr }); const senha = await rl.question("Senha: "); rl.close(); stdout.write(createHash("sha256").update(senha, "utf8").digest("hex") + "\n");'
+```
 
-| Tipo | Nome | Valor |
-| --- | --- | --- |
-| CNAME | `www` | `otavioai.github.io` |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
+Na Vercel: o projeto → Settings → Environment Variables. Nome: `ADMIN_PASSWORD_HASH`. Valor: só o hash. Marque Production e, se o painel precisar abrir em preview, Preview também. Salve e faça um deploy novo. No computador, o mesmo nome vai em `.env.local` (o Git ignora esse arquivo; há um modelo vazio em `.env.example`).
 
-Os registros A no apex (`ouvertestrategias.com.br`) mandam o domínio nu para o Pages; o CNAME `www` é o canônico.
+## O que editar
 
-`public/.nojekyll` evita que o Jekyll do Pages ignore a pasta `_next`.
+- **A palavra «proprietários».** Só existe em `content/ai-claim.ts`. Para tirá-la, deixe `AI_MODELS_PROPRIETARY_WORD` como `""`. A frase passa a «modelos avançados de IA».
+- **Posts.** `content/briefings.ts` e `content/estudos.ts`. Campos: `title`, `date`, `excerpt`, `url`, `source` (`linkedin` ou `substack`), `example`. A lista atual veio do perfil público. O LinkedIn não atualiza sozinho.
+- **Substack.** `content/feeds.ts`. `SUBSTACK_FEED_URL` vazia mantém o RSS desligado. Com uma URL http(s), o build busca o XML e acrescenta os itens em Estudos.
+- **Textos de interface.** `content/i18n/pt.ts`. O token `{modelos}` é trocado pela frase de `ai-claim.ts`.
+- **Preços.** Só os que já estavam na oferta de setembro, em `content/atuacao.ts`. AI Driven Strategies segue sem faixa: o campo vazio aparece como `[PENDENTE]`.
+- **Inglês, depois.** Passos em `content/i18n/index.ts`. Não publique `en` até o dicionário e os arquivos de conteúdo terem a mesma chave.
 
-## Contato
+O LinkedIn público está em `content/site.ts`. Retrato, datas de cada passagem, editora do livro e preço de AI Driven Strategies seguem `[PENDENTE]`. O caso não tem nome de cliente.
 
-- Telefone / WhatsApp: [11 97236 3032](https://wa.me/5511972363032)
-- LinkedIn: [linkedin.com/in/luisotavioberti](https://www.linkedin.com/in/luisotavioberti)
-- Instagram: [instagram.com/ouvert.consult](https://www.instagram.com/ouvert.consult/)
-- Base: Bento Gonçalves / Serra Gaúcha
+## Metadados
 
-Copy da Home vem dos arquivos de briefing (`eu` em primeira pessoa; preços e entregáveis visíveis).
+Título, descrição, canonical, Open Graph e Twitter saem do servidor, pelo objeto `metadata` de cada página. `app/sitemap.ts` e `app/robots.ts` geram os arquivos no build.
+
+## Publicação
+
+Produção prevista na Vercel: [https://www.ouvertestrategias.com.br/](https://www.ouvertestrategias.com.br/). O site é estático (`output: "export"`). O workflow em `.github/workflows/pages.yml` também publica o branch `main` no GitHub Pages, com `npm run build` e a pasta `out/`. Esse workflow não define `ADMIN_PASSWORD_HASH`, então o `/admin` da cópia no Pages recusa o login. A Vercel é o host do painel: a variável precisa estar lá no momento do build.
+
+`public/CNAME` leva o domínio. `public/.nojekyll` impede o Jekyll de ignorar `_next`.
 
 ## Stack
 
-Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui
+Next.js (App Router) · TypeScript · Tailwind CSS
 
-Marca: wordmark e selo em `public/brand/` (azul-aço `#3A7A92` e vermelho `#801818` sobre fundo branco).
+Marca: wordmark e selo em `public/brand/`.
