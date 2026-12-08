@@ -103,12 +103,14 @@ function SlotEditor({
   label,
   slot,
   file,
+  locale = "pt",
   onChange,
   onFile,
 }: {
   label: string;
   slot: VisualSlot;
   file?: File;
+  locale?: "pt" | "en" | "es" | "fr";
   onChange: (slot: VisualSlot) => void;
   onFile: (file: File | null) => void;
 }) {
@@ -142,7 +144,17 @@ function SlotEditor({
           })
         }
       />
-      <Field label="Descrição" value={slot.alt} onChange={(alt) => onChange({ ...slot, alt })} />
+      <Field
+        label="Descrição"
+        value={locale === "pt" ? slot.alt : slot.altI18n?.[locale] || ""}
+        onChange={(alt) =>
+          onChange(
+            locale === "pt"
+              ? { ...slot, alt }
+              : { ...slot, altI18n: { ...slot.altI18n, [locale]: alt } }
+          )
+        }
+      />
     </div>
   );
 }
@@ -493,7 +505,7 @@ export function Editor() {
       {page === "inicio" ? (
         <>
           <CopyGroup title="Início" fields={homeFields} values={copy.home} onChange={(key, value) => patchCopy("home", key, value)} />
-          <SlotEditor
+          <SlotEditor locale={editLocale}
             label="Imagem de abertura"
             slot={draft.visuals.homeHero}
             file={files.homeHero}
@@ -581,7 +593,7 @@ export function Editor() {
             values={copy.casos}
             onChange={(key, value) => patchCopy("casos", key, value)}
           />
-          <SlotEditor
+          <SlotEditor locale={editLocale}
             label="Imagem"
             slot={draft.visuals.casosImage}
             file={files.casosImage}
@@ -682,7 +694,7 @@ export function Editor() {
             values={copy.sobre}
             onChange={(key, value) => patchCopy("sobre", key, value)}
           />
-          <SlotEditor
+          <SlotEditor locale={editLocale}
             label="Retrato"
             slot={draft.visuals.portrait}
             file={files.portrait}
@@ -763,7 +775,7 @@ export function Editor() {
             values={copy.contato}
             onChange={(key, value) => patchCopy("contato", key, value)}
           />
-          <SlotEditor
+          <SlotEditor locale={editLocale}
             label="Imagem"
             slot={draft.visuals.contatoHero}
             file={files.contatoHero}
@@ -1095,6 +1107,26 @@ function FeedPage({
             <input type="checkbox" checked={item.hidden} onChange={(event) => onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, hidden: event.target.checked } : entry))} />
             Ocultar no site
           </label>
+          {locale !== "pt" ? (
+            <button
+              type="button"
+              onClick={() =>
+                onItems(items.map((entry, entryIndex) => {
+                  if (entryIndex !== index) return entry;
+                  const has = entry.pendingLocales.includes(locale);
+                  return {
+                    ...entry,
+                    pendingLocales: has
+                      ? entry.pendingLocales.filter((code) => code !== locale)
+                      : [...entry.pendingLocales, locale],
+                  };
+                }))
+              }
+              className="mt-4 font-mono text-[11px] tracking-[0.12em] text-signal uppercase"
+            >
+              {item.pendingLocales.includes(locale) ? "Tradução pendente — o site usa o português" : "Marcar que falta tradução"}
+            </button>
+          ) : null}
           <Field label="Título" value={locale === "pt" ? item.title : item.i18n[locale].title} onChange={(value) => onItems(items.map((entry, entryIndex) => entryIndex === index ? patchFeedText(entry, locale, { title: value }) : entry))} />
           <Field label="Data (AAAA-MM-DD)" value={item.date} onChange={(date) => onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, date } : entry))} />
           <Field label="Resumo" value={locale === "pt" ? item.excerpt : item.i18n[locale].excerpt} multiline onChange={(excerpt) => onItems(items.map((entry, entryIndex) => entryIndex === index ? patchFeedText(entry, locale, { excerpt }) : entry))} />

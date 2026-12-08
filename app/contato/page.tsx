@@ -27,6 +27,7 @@ export function ContatoView({ locale }: { locale: Locale }) {
         <SlotMedia
           slot={visuals.contatoHero}
           fallback="/visuals/hero-field.jpg"
+          locale={locale}
           alt=""
           fill
           sizes="100vw"

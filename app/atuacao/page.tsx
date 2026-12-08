@@ -106,6 +106,7 @@ export function AtuacaoView({ locale }: { locale: Locale }) {
                   ][index] ?? "/visuals/sector-tech.jpg"
                 }
                 alt=""
+                locale={locale}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"

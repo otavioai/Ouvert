@@ -1,13 +1,15 @@
 import Image from "next/image";
 
+import type { Locale } from "@/content/i18n";
 import type { VisualSlot } from "@/content/visuals";
-import { slotSrc } from "@/content/visuals";
+import { slotAlt, slotSrc } from "@/content/visuals";
 import { videoEmbed } from "@/lib/media";
 
 export function SlotMedia({
   slot,
   fallback,
   alt,
+  locale = "pt",
   fill,
   width,
   height,
@@ -18,6 +20,7 @@ export function SlotMedia({
   slot: VisualSlot;
   fallback: string;
   alt?: string;
+  locale?: Locale;
   fill?: boolean;
   width?: number;
   height?: number;
@@ -26,14 +29,15 @@ export function SlotMedia({
   priority?: boolean;
 }) {
   const src = slotSrc(slot, fallback);
-  const label = alt ?? slot.alt;
+  const label = alt ?? slotAlt(slot, locale);
+  const videoLabel = label || (locale === "en" ? "Video" : locale === "es" ? "Vídeo" : locale === "fr" ? "Vidéo" : "Vídeo");
   if (slot.kind === "video" && src) {
     const embed = videoEmbed(src);
     if (embed.type === "youtube" || embed.type === "vimeo") {
       return (
         <iframe
           src={embed.src}
-          title={label || "Vídeo"}
+          title={videoLabel}
           className={fill ? `absolute inset-0 h-full w-full ${className ?? ""}` : className}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen

@@ -27,6 +27,7 @@ export type VisualSlot = {
   kind: "image" | "video";
   src: string;
   alt: string;
+  altI18n?: Partial<Record<"en" | "es" | "fr", string>>;
 };
 
 export type PracticeDraft = {
@@ -63,6 +64,7 @@ export type FeedDraft = {
   hidden: boolean;
   image: string;
   needsManual: boolean;
+  pendingLocales: ("en" | "es" | "fr")[];
   body: FeedBlock[];
   bodyText: string;
   bodyEdited: boolean;
@@ -199,6 +201,7 @@ function toFeedDraft(item: FeedItem): FeedDraft {
     hidden: Boolean(item.hidden),
     image: item.image || "",
     needsManual: Boolean(item.needsManual),
+    pendingLocales: [...(item.pendingLocales ?? [])],
     body: item.body ? item.body.map((block) => ({ ...block })) : [],
     bodyText: bodyToText(item.body),
     bodyEdited: false,
@@ -234,6 +237,7 @@ function fromFeed(item: FeedDraft): FeedItem {
     ...(item.hidden ? { hidden: true } : {}),
     ...(item.image.trim() ? { image: item.image.trim() } : {}),
     ...(item.needsManual ? { needsManual: true } : {}),
+    ...(item.pendingLocales.length ? { pendingLocales: item.pendingLocales } : {}),
     ...(body.length ? { body } : {}),
     ...(Object.keys(i18n).length ? { i18n } : {}),
   };
@@ -551,6 +555,7 @@ export function emptyFeed(kind: "estudo" | "briefing"): FeedDraft {
     hidden: false,
     image: "",
     needsManual: false,
+    pendingLocales: [],
     body: [],
     bodyText: "",
     bodyEdited: true,

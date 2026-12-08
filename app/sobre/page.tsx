@@ -80,7 +80,7 @@ export function SobreView({ locale }: { locale: Locale }) {
             <SlotMedia
               slot={visuals.portrait}
               fallback="/portraits/otavio-linkedin.jpg"
-              alt="Otávio Berti, foto pública do LinkedIn"
+              locale={locale}
               width={200}
               height={200}
               className="h-auto w-[200px] max-w-full border border-border"

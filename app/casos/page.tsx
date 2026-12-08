@@ -39,7 +39,7 @@ export function CasosView({ locale }: { locale: Locale }) {
         <SlotMedia
           slot={visuals.casosImage}
           fallback="/photos/vineyard.jpg"
-          alt="Vinhedo, sem identificação de propriedade."
+          locale={locale}
           fill
           sizes="100vw"
           className="object-cover"

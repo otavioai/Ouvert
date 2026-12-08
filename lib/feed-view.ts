@@ -3,7 +3,7 @@ import type { FeedItem } from "@/content/types";
 
 export function presentFeed(item: FeedItem, locale: Locale): FeedItem {
   if (item.hidden) return item;
-  if (locale === "pt") return item;
+  if (locale === "pt" || item.pendingLocales?.includes(locale)) return item;
   const translated = item.i18n?.[locale];
   return {
     ...item,

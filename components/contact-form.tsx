@@ -17,7 +17,7 @@ export function ContactForm({
     const name = String(data.get("nome") ?? "").trim();
     const organization = String(data.get("organizacao") ?? "").trim();
     const message = String(data.get("mensagem") ?? "").trim();
-    const subject = `OUVERT — ${organization || name || "mensagem"}`;
+    const subject = `OUVERT — ${organization || name || copy.contato.message}`;
     const body = [message, "", name, organization].filter(Boolean).join("\n");
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }

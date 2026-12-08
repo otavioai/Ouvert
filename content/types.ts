@@ -30,6 +30,8 @@ export type FeedItem = {
   image?: string;
   /** True when automatic import could not read the public page. */
   needsManual?: boolean;
+  /** Locales that must stay in Portuguese until a translation is accepted. */
+  pendingLocales?: readonly ("en" | "es" | "fr")[];
   i18n?: Partial<Record<Exclude<Locale, "pt">, FeedLocaleText>>;
 };
 

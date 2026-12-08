@@ -68,6 +68,7 @@ export async function HomeView({ locale = defaultLocale }: { locale?: Locale }) 
         <SlotMedia
           slot={visuals.homeHero}
           fallback="/visuals/hero-field.jpg"
+          locale={locale}
           alt=""
           fill
           priority

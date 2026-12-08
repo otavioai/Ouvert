@@ -12,11 +12,21 @@
   "casosImage": {
     "kind": "image",
     "src": "/photos/vineyard.jpg",
-    "alt": "Vinhedo, sem identificação de propriedade."
+    "alt": "Vinhedo, sem identificação de propriedade.",
+    "altI18n": {
+      "en": "A vineyard, with no estate identified.",
+      "es": "Viñedo, sin identificación de la propiedad.",
+      "fr": "Un vignoble, sans identification de la propriété."
+    }
   },
   "portrait": {
     "kind": "image",
     "src": "/portraits/otavio-linkedin.jpg",
-    "alt": "Otávio Berti, foto pública do LinkedIn"
+    "alt": "Otávio Berti, foto pública do LinkedIn",
+    "altI18n": {
+      "en": "Otávio Berti, public LinkedIn photo",
+      "es": "Otávio Berti, foto pública de LinkedIn",
+      "fr": "Otávio Berti, photo publique de LinkedIn"
+    }
   }
 }
