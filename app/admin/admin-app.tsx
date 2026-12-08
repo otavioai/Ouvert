@@ -370,8 +370,8 @@ export function AdminApp({ passwordHash }: { passwordHash: string }) {
 
       <p className="mt-12 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         A senha não fica no repositório. Para trocá-la, gere outro SHA-256,
-        atualize <span className="font-mono">ADMIN_PASSWORD_HASH</span> na
-        Vercel e publique de novo.
+        atualize <span className="font-mono">ADMIN_PASSWORD_HASH</span> no
+        secret de Actions ou na Vercel e publique de novo.
       </p>
     </section>
   );

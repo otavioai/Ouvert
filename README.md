@@ -42,19 +42,21 @@ Abra `/admin`. A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HA
 
 ## Senha do painel `/admin`
 
-`ADMIN_PASSWORD_HASH` é o SHA-256 da senha, em hexadecimal (64 caracteres). Não é a senha em texto. Se a variável falta, está vazia ou não tem esse formato, o painel recusa qualquer login.
+`ADMIN_PASSWORD_HASH` é o SHA-256 da senha, em hexadecimal (64 caracteres). Não é a senha em texto. Se a variável falta, está vazia ou não tem esse formato, o painel recusa qualquer login e o build segue com o painel fechado.
 
-O site é um export estático (`output: "export"`). O Next lê a variável na hora do `npm run build` e o hash entra na página gerada. Por isso:
+O site é um export estático (`output: "export"`). O Next lê a variável na hora do `npm run build` e, quando ela existe, o hash entra na página gerada. Por isso:
 
-- não commite a senha nem o hash (nem em `.env`, nem em JSON);
+- não commite a senha nem o hash (nem em `.env`, nem em JSON, nem no workflow);
 - use uma senha nova — a que circulou em conversa não serve;
 - depois de mudar a variável, rode o build de novo.
 
-Gerar o hash sem deixar a senha no histórico do shell (o Node pede no terminal):
+Gerar o hash sem deixar a senha no histórico do shell. O valor do secret são os 64 caracteres hexadecimais; ignore o traço no fim da linha:
 
 ```bash
-node --input-type=module -e 'import { createHash } from "node:crypto"; import { createInterface } from "node:readline/promises"; import { stdin, stdout, stderr } from "node:process"; const rl = createInterface({ input: stdin, output: stderr }); const senha = await rl.question("Senha: "); rl.close(); stdout.write(createHash("sha256").update(senha, "utf8").digest("hex") + "\n");'
+read -s P; printf '%s' "$P" | shasum -a 256; unset P
 ```
+
+No GitHub Pages: o repositório → Settings → Secrets and variables → Actions → New repository secret. Nome: `ADMIN_PASSWORD_HASH`. Valor: só o hash. O passo de build em `.github/workflows/pages.yml` recebe `secrets.ADMIN_PASSWORD_HASH`. Se o secret ainda não existir, o build conclui e o `/admin` fica fechado. Depois de gravar o secret, abra a aba Actions, escolha **Deploy GitHub Pages** e use **Run workflow**, ou envie qualquer commit para o `main`.
 
 Na Vercel: o projeto → Settings → Environment Variables. Nome: `ADMIN_PASSWORD_HASH`. Valor: só o hash. Marque Production e, se o painel precisar abrir em preview, Preview também. Salve e faça um deploy novo. No computador, o mesmo nome vai em `.env.local` (o Git ignora esse arquivo; há um modelo vazio em `.env.example`).
 
@@ -75,7 +77,7 @@ Título, descrição, canonical, Open Graph e Twitter saem do servidor, pelo obj
 
 ## Publicação
 
-Produção prevista na Vercel: [https://www.ouvertestrategias.com.br/](https://www.ouvertestrategias.com.br/). O site é estático (`output: "export"`). O workflow em `.github/workflows/pages.yml` também publica o branch `main` no GitHub Pages, com `npm run build` e a pasta `out/`. Esse workflow não define `ADMIN_PASSWORD_HASH`, então o `/admin` da cópia no Pages recusa o login. A Vercel é o host do painel: a variável precisa estar lá no momento do build.
+Produção: [https://www.ouvertestrategias.com.br/](https://www.ouvertestrategias.com.br/). O site é estático (`output: "export"`). O workflow em `.github/workflows/pages.yml` publica o branch `main` no GitHub Pages, com `npm run build` e a pasta `out/`. O passo de build lê `ADMIN_PASSWORD_HASH` do secret de Actions. Sem esse secret, o build conclui e o `/admin` do Pages recusa o login. Na Vercel, a mesma variável entra em Settings → Environment Variables e também é lida no build.
 
 `public/CNAME` leva o domínio. `public/.nojekyll` impede o Jekyll de ignorar `_next`.
 

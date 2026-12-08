@@ -32,6 +32,8 @@ jobs:
 
       - name: Build static export
         run: npm run build
+        env:
+          ADMIN_PASSWORD_HASH: ${{ secrets.ADMIN_PASSWORD_HASH }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
