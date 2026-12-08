@@ -1,5 +1,560 @@
 [
   {
+    "id": "estudo-1796756831713",
+    "title": "Split payment: como a reforma tributária pode mudar o fluxo de caixa das empresas",
+    "date": "2026-12-07",
+    "excerpt": "O recolhimento automático de IBS e CBS promete simplificar a arrecadação, mas exigirá uma revisão da gestão financeira, dos sistemas e dos processos operacionais. O impacto pode ser especialmente relevante para empresas que trabalham com margens estreitas, vendas parceladas, estoques elevados e prazos longos de recebimento.",
+    "url": "https://www.linkedin.com/pulse/split-payment-como-reforma-tribut%C3%A1ria-pode-mudar-o-fluxo-berti-sh1lf/",
+    "source": "linkedin",
+    "example": false,
+    "body": [
+      {
+        "kind": "p",
+        "text": "A reforma tributária brasileira começa a introduzir uma mudança importante na maneira como as empresas recolhem impostos sobre o consumo. Entre os mecanismos previstos, um dos que merece maior atenção dos empresários e gestores financeiros é o chamado split payment, ou pagamento dividido."
+      },
+      {
+        "kind": "p",
+        "text": "Embora o nome sugira uma alteração restrita ao processamento dos pagamentos, seus efeitos podem alcançar praticamente toda a gestão financeira de uma empresa."
+      },
+      {
+        "kind": "p",
+        "text": "O mecanismo altera o caminho percorrido pelo dinheiro entre o consumidor, o vendedor e o Fisco. Com isso, muda também a disponibilidade dos recursos que as empresas utilizam para pagar fornecedores, funcionários, despesas operacionais e financiar suas atividades."
+      },
+      {
+        "kind": "p",
+        "text": "Para entender o impacto, é preciso começar pelo funcionamento do sistema."
+      },
+      {
+        "kind": "p",
+        "text": "1. O que é o split payment?\nSplit payment significa, literalmente, pagamento dividido."
+      },
+      {
+        "kind": "p",
+        "text": "No modelo tradicional, quando uma empresa vende um produto ou serviço, o cliente paga o valor total da operação. O dinheiro é recebido pelo fornecedor, que posteriormente apura os tributos devidos e realiza o recolhimento ao governo, conforme os prazos aplicáveis."
+      },
+      {
+        "kind": "p",
+        "text": "Com o split payment, essa dinâmica muda."
+      },
+      {
+        "kind": "p",
+        "text": "No momento em que o pagamento é processado pelo sistema financeiro, a parcela correspondente aos tributos é identificada, separada e direcionada ao Fisco. O fornecedor recebe o valor líquido da operação."
+      },
+      {
+        "kind": "p",
+        "text": "A lógica é permitir que o IBS (Imposto sobre Bens e Serviços) e a CBS (Contribuição sobre Bens e Serviços), os dois tributos que compõem o novo modelo de tributação sobre o consumo, sejam recolhidos diretamente na liquidação financeira da transação."
+      },
+      {
+        "kind": "p",
+        "text": "Vamos imaginar uma situação simplificada."
+      },
+      {
+        "kind": "p",
+        "text": "Uma loja vende um produto por R$ 1.000. Para fins exclusivamente ilustrativos, suponhamos que R$ 200 correspondam aos tributos incidentes naquela operação."
+      },
+      {
+        "kind": "p",
+        "text": "No modelo tradicional, a loja recebe os R$ 1.000 e posteriormente recolhe os tributos devidos, considerando sua apuração e os créditos a que tenha direito."
+      },
+      {
+        "kind": "p",
+        "text": "Com o split payment, na hipótese simplificada, o sistema separaria os R$ 200 destinados aos tributos e transferiria R$ 800 à loja."
+      },
+      {
+        "kind": "p",
+        "text": "Destinação do pagamentoValorValor pago pelo consumidorR$ 1.000Tributos segregadosR$ 200Valor recebido pela empresaR$ 800"
+      },
+      {
+        "kind": "p",
+        "text": "O consumidor continua pagando R$ 1.000. O que muda é a distribuição do dinheiro."
+      },
+      {
+        "kind": "p",
+        "text": "É importante destacar que os R$ 200 são apenas um exemplo didático, e não uma alíquota oficial ou uma estimativa da tributação efetiva. Na operação real, o cálculo dependerá dos tributos incidentes, dos créditos e dos débitos já extintos, além do procedimento de split payment aplicável."
+      },
+      {
+        "kind": "p",
+        "text": "O objetivo do mecanismo é reduzir a possibilidade de que recursos correspondentes a tributos sejam utilizados pelo contribuinte para outras finalidades antes de seu recolhimento."
+      },
+      {
+        "kind": "p",
+        "text": "2. Como o sistema identifica e recolhe os tributos?\nPara que a separação aconteça corretamente, será necessário integrar informações fiscais e financeiras."
+      },
+      {
+        "kind": "p",
+        "text": "A operação começa com a emissão do documento fiscal eletrônico, que identifica a venda, o fornecedor, o comprador e os tributos incidentes."
+      },
+      {
+        "kind": "p",
+        "text": "Quando o pagamento é realizado, as informações da transação precisam ser vinculadas à operação fiscal correspondente."
+      },
+      {
+        "kind": "p",
+        "text": "No procedimento padrão, o sistema consulta a plataforma pública responsável pelo intercâmbio de informações entre a Receita Federal, o Comitê Gestor do IBS e os participantes do sistema de pagamentos. A partir dessas informações, é determinado o valor a ser segregado."
+      },
+      {
+        "kind": "p",
+        "text": "O procedimento simplificado também está previsto na legislação. Nesse caso, a segregação pode utilizar percentuais preestabelecidos, em vez de calcular individualmente o valor exato de cada operação."
+      },
+      {
+        "kind": "p",
+        "text": "Essa distinção é relevante porque o procedimento simplificado tem regras específicas de extinção dos débitos e não gera, para o adquirente contribuinte do regime regular, direito ao crédito pelo valor segregado e recolhido nessa modalidade."
+      },
+      {
+        "kind": "p",
+        "text": "Na prática, o sistema dependerá da comunicação adequada entre:"
+      },
+      {
+        "kind": "p",
+        "text": "Sistemas de gestão empresarial (ERP).\nEmissão de notas fiscais.\nPlataformas de comércio eletrônico.\nInstituições financeiras e bancos.\nAdquirentes e operadoras de cartões.\nGateways e intermediadores de pagamento.\nReceita Federal e Comitê Gestor do IBS."
+      },
+      {
+        "kind": "p",
+        "text": "Uma divergência entre o documento fiscal e a transação financeira poderá gerar dificuldades de identificação e conciliação."
+      },
+      {
+        "kind": "p",
+        "text": "Portanto, a qualidade dos dados e a integração entre sistemas passarão a ter consequências financeiras ainda mais diretas."
+      },
+      {
+        "kind": "p",
+        "text": "3. O principal impacto: capital de giro\nAqui está, provavelmente, uma das questões mais importantes para os gestores financeiros."
+      },
+      {
+        "kind": "p",
+        "text": "Capital de giro é o conjunto de recursos necessários para manter a empresa funcionando enquanto existe um intervalo entre o pagamento das despesas e o recebimento das vendas."
+      },
+      {
+        "kind": "p",
+        "text": "Uma indústria, por exemplo, pode precisar comprar matéria-prima, pagar salários, produzir, armazenar e transportar seus produtos antes de receber do cliente."
+      },
+      {
+        "kind": "p",
+        "text": "Um supermercado precisa financiar estoques e despesas operacionais diariamente, enquanto recebe suas vendas por diferentes meios e prazos."
+      },
+      {
+        "kind": "p",
+        "text": "Uma empresa de serviços pode executar um projeto durante semanas e receber somente depois de sua conclusão."
+      },
+      {
+        "kind": "p",
+        "text": "Em todos esses casos, a disponibilidade de caixa é fundamental."
+      },
+      {
+        "kind": "p",
+        "text": "Historicamente, o intervalo entre o recebimento de uma venda e o recolhimento posterior dos tributos podia representar uma fonte temporária de financiamento para a operação. Não se trata de receita ou lucro adicional, mas de disponibilidade financeira até o vencimento da obrigação tributária."
+      },
+      {
+        "kind": "p",
+        "text": "Com o split payment, essa disponibilidade tende a diminuir, pois a parcela correspondente aos tributos será segregada no momento da liquidação financeira."
+      },
+      {
+        "kind": "p",
+        "text": "Isso pode aumentar a necessidade de capital de giro, especialmente em empresas que operam com margens reduzidas ou dependem de financiamento de curto prazo."
+      },
+      {
+        "kind": "p",
+        "text": "Um exemplo prático\nImagine uma distribuidora que vende R$ 500 mil por mês."
+      },
+      {
+        "kind": "p",
+        "text": "Ela recebe seus clientes em 30 dias, mas precisa pagar fornecedores em 15 dias. Também tem despesas com salários, aluguel, transporte e armazenagem."
+      },
+      {
+        "kind": "p",
+        "text": "No modelo tradicional, os recursos recebidos pela venda permanecem temporariamente disponíveis até o recolhimento dos tributos, respeitados os prazos legais."
+      },
+      {
+        "kind": "p",
+        "text": "Com o split payment, parte do valor já será direcionada ao Fisco na liquidação financeira."
+      },
+      {
+        "kind": "p",
+        "text": "A empresa continuará tendo as mesmas obrigações operacionais, mas contará com menos dinheiro disponível entre o recebimento das vendas e o pagamento das despesas."
+      },
+      {
+        "kind": "p",
+        "text": "Se essa diferença não estiver prevista no planejamento financeiro, poderá ser necessário recorrer a crédito bancário, antecipação de recebíveis ou renegociação de prazos com fornecedores."
+      },
+      {
+        "kind": "p",
+        "text": "O problema pode ser particularmente relevante para empresas que já operam com pouco caixa disponível."
+      },
+      {
+        "kind": "p",
+        "text": "Uma mudança aparentemente tributária poderá, portanto, afetar a estrutura de financiamento da operação."
+      },
+      {
+        "kind": "p",
+        "text": "4. Os impactos variam conforme o setor\nEmbora o mecanismo seja o mesmo, seus efeitos financeiros podem ser bastante diferentes entre comércio, indústria e serviços."
+      },
+      {
+        "kind": "p",
+        "text": "Comércio: margens estreitas e financiamento de estoques\nO comércio é particularmente sensível à disponibilidade de capital de giro."
+      },
+      {
+        "kind": "p",
+        "text": "Supermercados, distribuidores, lojas de materiais de construção e varejistas trabalham frequentemente com grandes volumes de mercadorias e margens relativamente reduzidas."
+      },
+      {
+        "kind": "p",
+        "text": "Considere uma loja que precisa comprar mercadorias, pagar seus fornecedores em 20 dias e recebe parte significativa das vendas por cartão de crédito, em 30 ou mais dias."
+      },
+      {
+        "kind": "p",
+        "text": "A empresa já precisa financiar o intervalo entre a compra do estoque e o recebimento das vendas."
+      },
+      {
+        "kind": "p",
+        "text": "Com o split payment, o valor correspondente aos tributos será segregado conforme a liquidação financeira. Isso pode reduzir a disponibilidade de recursos que antes permaneciam temporariamente no caixa."
+      },
+      {
+        "kind": "p",
+        "text": "O impacto dependerá da estrutura tributária, do perfil dos créditos, dos prazos de recebimento e pagamento e da margem operacional."
+      },
+      {
+        "kind": "p",
+        "text": "Empresas com grande volume de vendas e baixa margem de contribuição merecem atenção especial. Pequenas alterações na necessidade de financiamento podem representar uma parcela relevante do resultado."
+      },
+      {
+        "kind": "p",
+        "text": "Indústria: ciclos longos e sincronização de créditos\nNa indústria, a questão apresenta uma complexidade adicional."
+      },
+      {
+        "kind": "p",
+        "text": "Uma indústria pode comprar matéria-prima, componentes, embalagens e energia, transformar esses insumos em produtos e somente depois realizar a venda."
+      },
+      {
+        "kind": "p",
+        "text": "Entre a compra dos insumos e o recebimento do produto vendido, podem transcorrer semanas ou meses."
+      },
+      {
+        "kind": "p",
+        "text": "O novo sistema prevê a apropriação de créditos de IBS e CBS, observadas as condições legais, entre elas a extinção dos débitos correspondentes às operações anteriores."
+      },
+      {
+        "kind": "p",
+        "text": "Isso significa que a disponibilidade do crédito tributário passa a depender também do que aconteceu na etapa anterior da cadeia."
+      },
+      {
+        "kind": "p",
+        "text": "Imagine uma indústria que compra R$ 100 mil em insumos de um fornecedor. O valor do crédito potencialmente apropriável dependerá da tributação da operação e do cumprimento dos requisitos legais."
+      },
+      {
+        "kind": "p",
+        "text": "Se o débito correspondente ainda não tiver sido extinto, o crédito poderá não estar disponível naquele momento."
+      },
+      {
+        "kind": "p",
+        "text": "Em cadeias produtivas extensas, esse sincronismo merece atenção. Uma empresa pode estar cumprindo corretamente suas obrigações, mas depender da regularidade e do processamento das operações de seus fornecedores para aproveitar os créditos."
+      },
+      {
+        "kind": "p",
+        "text": "O desafio será acompanhar não apenas os próprios recolhimentos, mas também a situação tributária das aquisições."
+      },
+      {
+        "kind": "p",
+        "text": "Serviços: atenção à estrutura de custos\nO setor de serviços apresenta uma característica particular."
+      },
+      {
+        "kind": "p",
+        "text": "Empresas intensivas em mão de obra, como consultorias, escritórios profissionais, empresas de tecnologia e prestadores de serviços especializados, podem ter uma proporção elevada de seus custos concentrada em salários e encargos."
+      },
+      {
+        "kind": "p",
+        "text": "Essas despesas não geram, em regra, créditos de IBS e CBS como ocorre com determinadas aquisições de bens e serviços tributados."
+      },
+      {
+        "kind": "p",
+        "text": "Isso pode produzir uma estrutura de créditos diferente daquela observada em uma indústria ou distribuidora."
+      },
+      {
+        "kind": "p",
+        "text": "O resultado dependerá da atividade, do regime tributário, da composição dos custos e das regras específicas aplicáveis."
+      },
+      {
+        "kind": "p",
+        "text": "Para essas empresas, será importante avaliar conjuntamente a carga tributária efetiva, a formação de preços, a margem operacional e a necessidade de capital de giro."
+      },
+      {
+        "kind": "p",
+        "text": "Uma análise baseada apenas na alíquota nominal pode produzir conclusões equivocadas."
+      },
+      {
+        "kind": "p",
+        "text": "5. Comércio eletrônico: onde a complexidade operacional aumenta\nO comércio eletrônico merece atenção especial porque uma venda aparentemente simples pode envolver diversos participantes."
+      },
+      {
+        "kind": "p",
+        "text": "Considere uma compra realizada em um marketplace."
+      },
+      {
+        "kind": "p",
+        "text": "O consumidor escolhe o produto, realiza o pagamento em uma plataforma, utiliza um cartão de crédito, recebe a mercadoria de um vendedor independente e, eventualmente, solicita a devolução."
+      },
+      {
+        "kind": "p",
+        "text": "O dinheiro pode passar por um marketplace, um intermediador de pagamento, uma adquirente e uma instituição financeira antes de chegar ao vendedor."
+      },
+      {
+        "kind": "p",
+        "text": "Ao mesmo tempo, a operação fiscal precisa estar corretamente vinculada à transação financeira."
+      },
+      {
+        "kind": "p",
+        "text": "O desafio será garantir que todos esses participantes reconheçam a mesma operação e identifiquem corretamente os valores de IBS e CBS."
+      },
+      {
+        "kind": "p",
+        "text": "Há algumas situações que merecem atenção:"
+      },
+      {
+        "kind": "p",
+        "text": "Vendas parceladas"
+      },
+      {
+        "kind": "p",
+        "text": "Se uma loja vende um produto por R$ 1.200 em seis parcelas de R$ 200, o split payment ocorre proporcionalmente à liquidação financeira das parcelas."
+      },
+      {
+        "kind": "p",
+        "text": "Isso significa que o recolhimento acompanha o pagamento realizado pelo consumidor."
+      },
+      {
+        "kind": "p",
+        "text": "Um detalhe importante: mesmo quando a loja antecipa os recebíveis junto a uma instituição financeira, a legislação determina que a segregação tributária continue seguindo a liquidação das parcelas pelo comprador."
+      },
+      {
+        "kind": "p",
+        "text": "Portanto, antecipar o recebimento não elimina o efeito do split payment."
+      },
+      {
+        "kind": "p",
+        "text": "Comissões de marketplaces"
+      },
+      {
+        "kind": "p",
+        "text": "Em uma venda intermediada, será necessário identificar corretamente a operação principal, os valores destinados ao vendedor e as remunerações dos intermediários."
+      },
+      {
+        "kind": "p",
+        "text": "Uma falha na vinculação entre documentos fiscais e pagamentos pode gerar inconsistências na segregação dos tributos e na conciliação financeira."
+      },
+      {
+        "kind": "p",
+        "text": "Cancelamentos e devoluções"
+      },
+      {
+        "kind": "p",
+        "text": "Esse talvez seja um dos pontos mais sensíveis do comércio eletrônico."
+      },
+      {
+        "kind": "p",
+        "text": "Imagine que um consumidor compre um produto por R$ 1.000. O pagamento é processado e os tributos são segregados. Alguns dias depois, o cliente devolve a mercadoria."
+      },
+      {
+        "kind": "p",
+        "text": "A empresa precisa devolver o dinheiro ao consumidor, registrar corretamente o cancelamento ou a devolução e ajustar os efeitos tributários da operação."
+      },
+      {
+        "kind": "p",
+        "text": "Mas o tributo já pode ter sido recolhido."
+      },
+      {
+        "kind": "p",
+        "text": "A Lei Complementar 227/2026 incluiu previsão de que a regulamentação poderá permitir a transferência total ou parcial ao fornecedor dos valores anteriormente recolhidos pelo split payment, em até três dias úteis contados do evento previsto na lei."
+      },
+      {
+        "kind": "p",
+        "text": "É importante observar que a legislação atribui ao regulamento a definição dos procedimentos. Portanto, não se deve presumir que qualquer devolução resultará automaticamente em reembolso imediato e sem condições."
+      },
+      {
+        "kind": "p",
+        "text": "Para empresas que trabalham com alto volume de devoluções, trocas e cancelamentos, a eficiência desse processo poderá ter consequências importantes sobre o caixa."
+      },
+      {
+        "kind": "p",
+        "text": "Uma operação de comércio eletrônico precisa controlar o pedido, a nota fiscal, o pagamento, o estorno, a devolução física e a recuperação tributária como partes de um mesmo processo."
+      },
+      {
+        "kind": "p",
+        "text": "6. Créditos tributários: o outro lado da equação\nO split payment não pode ser analisado isoladamente do sistema de créditos da reforma tributária."
+      },
+      {
+        "kind": "p",
+        "text": "O novo modelo de IBS e CBS adota a lógica de tributação sobre o valor agregado. Em termos simplificados, a empresa apura os tributos incidentes sobre suas vendas e pode descontar os créditos relativos às aquisições que atendam aos requisitos legais."
+      },
+      {
+        "kind": "p",
+        "text": "A diferença entre débitos e créditos determina o saldo tributário da operação ou do período."
+      },
+      {
+        "kind": "p",
+        "text": "Imagine uma empresa que tenha R$ 50 mil em débitos de IBS e CBS nas vendas e R$ 30 mil em créditos apropriáveis nas compras."
+      },
+      {
+        "kind": "p",
+        "text": "Em uma situação simplificada, seu saldo devedor seria de R$ 20 mil."
+      },
+      {
+        "kind": "p",
+        "text": "O split payment pode recolher valores diretamente nas transações de venda. Os créditos, por sua vez, dependem das aquisições e da efetiva extinção dos débitos correspondentes, conforme as regras legais."
+      },
+      {
+        "kind": "p",
+        "text": "Isso cria uma questão de sincronização financeira."
+      },
+      {
+        "kind": "p",
+        "text": "A empresa pode ter um valor de crédito a reconhecer, mas ainda não dispor dele para compensação naquele momento."
+      },
+      {
+        "kind": "p",
+        "text": "A legislação prevê diferentes modalidades de extinção dos débitos, incluindo compensação, pagamento e split payment. A apropriação dos créditos depende do atendimento dos requisitos legais."
+      },
+      {
+        "kind": "p",
+        "text": "Além disso, IBS e CBS são tributos distintos. Seus créditos e débitos não podem ser simplesmente misturados em uma única conta de compensação."
+      },
+      {
+        "kind": "p",
+        "text": "O controle deverá ser individualizado."
+      },
+      {
+        "kind": "p",
+        "text": "Para os gestores, isso significa que a análise tributária precisará estar conectada ao planejamento de caixa. Não basta saber quanto a empresa tem a pagar ou a recuperar. Será necessário saber quando esses valores estarão efetivamente disponíveis."
+      },
+      {
+        "kind": "p",
+        "text": "7. Onde podem surgir os maiores problemas?\nA combinação dos fatores anteriores permite identificar alguns pontos de risco."
+      },
+      {
+        "kind": "p",
+        "text": "1. Descasamento entre recebimentos e pagamentos"
+      },
+      {
+        "kind": "p",
+        "text": "Empresas que recebem em prazos longos e pagam fornecedores, salários e despesas em prazos menores podem enfrentar maior necessidade de financiamento."
+      },
+      {
+        "kind": "p",
+        "text": "2. Créditos tributários indisponíveis no momento esperado"
+      },
+      {
+        "kind": "p",
+        "text": "O aproveitamento dos créditos depende da extinção dos débitos anteriores e do cumprimento dos requisitos legais. Falhas ou atrasos na cadeia podem afetar o planejamento financeiro."
+      },
+      {
+        "kind": "p",
+        "text": "3. Devoluções e cancelamentos"
+      },
+      {
+        "kind": "p",
+        "text": "A empresa poderá precisar devolver recursos ao cliente enquanto aguarda o ajuste financeiro e tributário da operação original."
+      },
+      {
+        "kind": "p",
+        "text": "4. Erros de integração entre sistemas"
+      },
+      {
+        "kind": "p",
+        "text": "Diferenças entre notas fiscais, pedidos, pagamentos, parcelamentos e estornos podem gerar recolhimentos incorretos e dificuldades de conciliação."
+      },
+      {
+        "kind": "p",
+        "text": "5. Antecipação de recebíveis"
+      },
+      {
+        "kind": "p",
+        "text": "A antecipação continuará sendo uma alternativa de financiamento, mas não elimina a segregação proporcional dos tributos nas vendas parceladas pelo fornecedor."
+      },
+      {
+        "kind": "p",
+        "text": "6. Precificação inadequada"
+      },
+      {
+        "kind": "p",
+        "text": "Empresas que não revisarem suas margens, seus custos financeiros e suas condições comerciais poderão descobrir que o preço de venda aparentemente rentável não remunera adequadamente a necessidade de capital de giro."
+      },
+      {
+        "kind": "p",
+        "text": "8. O que as empresas deveriam começar a fazer?\nA preparação para o split payment precisa envolver diferentes áreas da organização."
+      },
+      {
+        "kind": "p",
+        "text": "O departamento fiscal deverá revisar a apuração dos tributos e os procedimentos de apropriação de créditos."
+      },
+      {
+        "kind": "p",
+        "text": "A área de tecnologia precisará avaliar a integração entre ERP, faturamento, plataformas de venda e instituições de pagamento."
+      },
+      {
+        "kind": "p",
+        "text": "O financeiro deverá revisar as projeções de fluxo de caixa, os prazos de recebimento e pagamento, a política de antecipação de recebíveis e a necessidade de financiamento."
+      },
+      {
+        "kind": "p",
+        "text": "A área comercial também precisará participar, pois prazos, parcelamentos, descontos e condições de pagamento podem produzir efeitos financeiros diferentes no novo sistema."
+      },
+      {
+        "kind": "p",
+        "text": "Uma medida especialmente útil será construir simulações para diferentes cenários."
+      },
+      {
+        "kind": "p",
+        "text": "Por exemplo:"
+      },
+      {
+        "kind": "p",
+        "text": "Qual será a necessidade de capital de giro se os tributos forem segregados na liquidação das vendas?\nQual o impacto de um aumento no prazo médio de recebimento?\nQuanto a empresa precisará financiar se houver atraso na disponibilidade de créditos?\nComo o fluxo de caixa será afetado por devoluções e cancelamentos?\nQual será o efeito de diferentes políticas de parcelamento e antecipação de recebíveis?"
+      },
+      {
+        "kind": "p",
+        "text": "Essas simulações devem considerar a estrutura tributária real da empresa, os créditos efetivamente aproveitáveis e o cronograma de implantação do sistema."
+      },
+      {
+        "kind": "p",
+        "text": "Article content"
+      },
+      {
+        "kind": "p",
+        "text": "Article content"
+      },
+      {
+        "kind": "p",
+        "text": "Conclusão: uma mudança tributária que exige uma nova visão financeira\nO split payment representa uma mudança importante na relação entre empresas, sistema financeiro e administração tributária."
+      },
+      {
+        "kind": "p",
+        "text": "Sua implementação pode reduzir a inadimplência tributária e aumentar a rastreabilidade das operações. Também pode simplificar determinadas etapas do recolhimento."
+      },
+      {
+        "kind": "p",
+        "text": "Entretanto, seus efeitos sobre a gestão financeira não devem ser subestimados."
+      },
+      {
+        "kind": "p",
+        "text": "Empresas com margens reduzidas, estoques elevados, ciclos longos de produção, vendas parceladas e grande volume de devoluções precisarão avaliar cuidadosamente suas necessidades de financiamento."
+      },
+      {
+        "kind": "p",
+        "text": "O impacto não será necessariamente igual para todos. A estrutura de custos, o volume de créditos, os prazos comerciais e a qualidade dos processos internos serão determinantes."
+      },
+      {
+        "kind": "p",
+        "text": "Uma empresa poderá continuar crescendo em faturamento e apresentando resultado operacional positivo, mas enfrentar maior pressão sobre sua liquidez."
+      },
+      {
+        "kind": "p",
+        "text": "Essa é uma questão que merece atenção desde já: a capacidade de financiar a operação continuará sendo tão importante quanto a capacidade de vender."
+      },
+      {
+        "kind": "p",
+        "text": "A pergunta que fica para empresários e gestores financeiros é simples: sua empresa já sabe quanto capital de giro precisará para operar no novo sistema tributário?"
+      }
+    ]
+  },
+  {
     "id": "byd-503-2026-11-09",
     "title": "BYD a 503 km/h: o que um recorde de velocidade revela sobre estratégia, tecnologia e visão de longo prazo",
     "date": "2026-11-09",
