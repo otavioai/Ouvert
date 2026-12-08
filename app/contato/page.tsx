@@ -1,10 +1,10 @@
-import Image from "next/image";
-
 import { ContactForm } from "@/components/contact-form";
+import { SlotMedia } from "@/components/slot-media";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { defaultLocale, getDictionary } from "@/content/i18n";
 import { site } from "@/content/site";
+import { visuals } from "@/content/visuals";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = getDictionary();
@@ -27,8 +27,9 @@ export default function ContatoPage() {
         lede={dict.contato.lede}
       />
       <section className="relative border-b border-border">
-        <Image
-          src="/visuals/hero-field.jpg"
+        <SlotMedia
+          slot={visuals.contatoHero}
+          fallback="/visuals/hero-field.jpg"
           alt=""
           fill
           sizes="100vw"

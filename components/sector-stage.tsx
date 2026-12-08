@@ -100,7 +100,7 @@ export function SectorStage({
         {sectors.map((sector, index) => (
           <Image
             key={sector.id}
-            src={sector.image}
+            src={sector.image.trim() || "/visuals/sector-agro.jpg"}
             alt={index === active ? sector.imageAlt : ""}
             fill
             sizes="(min-width: 1024px) 66vw, 100vw"

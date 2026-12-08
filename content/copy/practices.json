@@ -1,0 +1,23 @@
+[
+  {
+    "id": "antes",
+    "index": "01",
+    "title": "Antes do gasto",
+    "text": "Mostrar como, quanto e onde a IA gera resultado. O investimento fica baixo até essa conta existir.",
+    "image": "/visuals/sector-finance.jpg"
+  },
+  {
+    "id": "comercial",
+    "index": "02",
+    "title": "Comercial e resultado",
+    "text": "O plano conversa com receita, margem e caixa. A ferramenta não entra solta da decisão.",
+    "image": "/visuals/sector-agro.jpg"
+  },
+  {
+    "id": "fluxo",
+    "index": "03",
+    "title": "Fluxo contínuo",
+    "text": "Consolidação, rastreamento, controle, dashboards e decisão. O ciclo se repete para otimizar o resultado.",
+    "image": "/visuals/sector-tech.jpg"
+  }
+]

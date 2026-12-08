@@ -11,6 +11,11 @@ const frames = [
   "/visuals/sector-tech.jpg",
 ] as const;
 
+function frameOf(item: Practice, index: number) {
+  const src = item.image?.trim();
+  return src || frames[index] || frames[0];
+}
+
 export function PracticeSequence({ items }: { items: readonly Practice[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -48,7 +53,7 @@ export function PracticeSequence({ items }: { items: readonly Practice[] }) {
       <ol className="mt-12 grid gap-6">
         {items.map((item, i) => (
           <li key={item.id} className="border border-border bg-card">
-            <PracticePanel item={item} image={frames[i] ?? frames[0]} />
+            <PracticePanel item={item} image={frameOf(item, i)} />
           </li>
         ))}
       </ol>
@@ -66,7 +71,7 @@ export function PracticeSequence({ items }: { items: readonly Practice[] }) {
               className={`practice-frame absolute inset-0 ${state}`}
               aria-hidden={i !== index}
             >
-              <PracticePanel item={item} image={frames[i] ?? frames[0]} />
+              <PracticePanel item={item} image={frameOf(item, i)} />
             </article>
           );
         })}

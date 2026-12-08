@@ -38,7 +38,7 @@ npm run lint
 
 ## Atualizar imagens e vídeos
 
-Abra `/admin`. A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HASH`. Sem essa variável, o painel recusa o login. O painel pede um token do GitHub com permissão de escrita no repositório; o token permanece só na sessão do navegador. Publicar grava `content/media.json` e os arquivos em `public/media/`. Não grava senha. O site no ar muda quando a publicação estática reconstrói.
+Abra `/admin`. A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HASH`. Sem essa variável, o painel recusa o login. Dentro do painel dá para editar os textos visíveis de cada página, os preços e as imagens ou vídeos de cada lugar, inclusive acrescentar ou tirar Estudos e posts do Short briefing. O painel pede um token do GitHub com permissão de escrita no repositório; o token permanece só na sessão do navegador. Publicar grava os JSON em `content/copy/` e os arquivos em `public/media/`. Não grava senha. O site no ar muda quando a publicação estática reconstrói.
 
 ## Senha do painel `/admin`
 

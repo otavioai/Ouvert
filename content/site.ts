@@ -1,17 +1,19 @@
+import identity from "@/content/copy/identity.json";
+
 export const site = {
-  name: "OUVERT",
-  legalName: "OUVERT Estratégias Corporativas",
+  name: identity.name,
+  legalName: identity.legalName,
   url: "https://www.ouvertestrategias.com.br",
   locale: "pt-BR",
   ogLocale: "pt_BR",
-  person: "Otávio Berti",
-  personFull: "Luís Otávio Berti",
-  email: "otavio.berti@ouvertestrategias.com.br",
-  linkedin: "https://www.linkedin.com/in/luisotavioberti/",
-  linkedinLabel: "linkedin.com/in/luisotavioberti",
-  base: "Bento Gonçalves / Serra Gaúcha",
-  bookTitle: "Hipóteses Sobrevivem à Decisão",
-  offerName: "AI Driven Strategies",
+  person: identity.person,
+  personFull: identity.personFull,
+  email: identity.email,
+  linkedin: identity.linkedin,
+  linkedinLabel: identity.linkedinLabel,
+  base: identity.base,
+  bookTitle: identity.bookTitle,
+  offerName: identity.offerName,
 } as const;
 
 export const pages = [

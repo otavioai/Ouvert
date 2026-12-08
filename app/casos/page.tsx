@@ -1,9 +1,9 @@
-import Image from "next/image";
-
 import { Container } from "@/components/container";
+import { SlotMedia } from "@/components/slot-media";
 import { PageHeader } from "@/components/page-header";
 import { TextLink } from "@/components/text-link";
 import { cases } from "@/content/casos";
+import { visuals } from "@/content/visuals";
 import { defaultLocale, getDictionary } from "@/content/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,6 +20,16 @@ export default function CasosPage() {
   const dict = getDictionary(defaultLocale);
   const dossier = cases[defaultLocale][0];
 
+  if (!dossier) {
+    return (
+      <PageHeader
+        index={dict.casos.index}
+        title={dict.casos.title}
+        lede={dict.casos.lede}
+      />
+    );
+  }
+
   return (
     <>
       <PageHeader
@@ -28,8 +38,9 @@ export default function CasosPage() {
         lede={dict.casos.lede}
       />
       <section className="relative min-h-[18rem] border-b border-border sm:min-h-[26rem]">
-        <Image
-          src="/photos/vineyard.jpg"
+        <SlotMedia
+          slot={visuals.casosImage}
+          fallback="/photos/vineyard.jpg"
           alt="Vinhedo, sem identificação de propriedade."
           fill
           sizes="100vw"

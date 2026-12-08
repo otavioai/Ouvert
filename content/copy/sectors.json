@@ -1,0 +1,62 @@
+[
+  {
+    "id": "agro",
+    "title": "Agro",
+    "image": "/visuals/sector-agro.jpg",
+    "imageAlt": "Campo ao amanhecer, em luz baixa.",
+    "text": "Safra, custo e caixa. A IA entra onde muda o número, não onde só ilustra o campo.",
+    "points": [
+      "Cenário de safra",
+      "Custo por driver",
+      "Caixa antes de automatizar"
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "Tech",
+    "image": "/visuals/sector-tech.jpg",
+    "imageAlt": "Sala de dados em luz fria.",
+    "text": "Onde um modelo muda prazo, custo ou decisão — e onde ainda é só gasto.",
+    "points": [
+      "Consolidação",
+      "Rastreamento",
+      "Dashboard antes de escalar"
+    ]
+  },
+  {
+    "id": "financas",
+    "title": "Finanças",
+    "image": "/visuals/sector-finance.jpg",
+    "imageAlt": "Sala de mercado vazia, à noite.",
+    "text": "Consolidação, controle e a decisão que um terceiro ainda vai examinar.",
+    "points": [
+      "O que entra no exame",
+      "Controle contínuo",
+      "Decisão com lastro"
+    ]
+  },
+  {
+    "id": "auto",
+    "title": "Auto",
+    "image": "/visuals/sector-auto.jpg",
+    "imageAlt": "Linha de montagem sem marca, à noite.",
+    "text": "Ciclo, custo e a promessa do produto. A IA entra na operação, não no discurso.",
+    "points": [
+      "Custo do ciclo",
+      "O que o número sustenta",
+      "Onde ainda não investir"
+    ]
+  },
+  {
+    "id": "alimentos",
+    "title": "Alimentos e bebidas",
+    "image": "/photos/vineyard.jpg",
+    "imageAlt": "Vinhedo, luz de fim de tarde.",
+    "text": "Vertical com experiência real e ligação à Serra Gaúcha. O caso publicado segue sem nome.",
+    "points": [
+      "Margem por linha",
+      "Exame de venda",
+      "Sem nome de cliente"
+    ]
+  }
+]

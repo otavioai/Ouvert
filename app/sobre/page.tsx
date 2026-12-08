@@ -1,12 +1,12 @@
-import Image from "next/image";
-
 import { Container } from "@/components/container";
+import { SlotMedia } from "@/components/slot-media";
 import { PageHeader } from "@/components/page-header";
 import { TextLink } from "@/components/text-link";
 import { credentialNotes, credentials } from "@/content/credenciais";
 import { defaultLocale, fill, getDictionary } from "@/content/i18n";
 import { recommendations } from "@/content/recomendacoes";
 import { site } from "@/content/site";
+import { visuals } from "@/content/visuals";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = getDictionary();
@@ -80,8 +80,9 @@ export default function SobrePage() {
             </dl>
           </div>
           <div className="lg:col-span-5">
-            <Image
-              src="/portraits/otavio-linkedin.jpg"
+            <SlotMedia
+              slot={visuals.portrait}
+              fallback="/portraits/otavio-linkedin.jpg"
               alt="Otávio Berti, foto pública do LinkedIn"
               width={200}
               height={200}

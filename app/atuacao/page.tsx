@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import { Container } from "@/components/container";
+import { SlotMedia } from "@/components/slot-media";
 import { PageHeader } from "@/components/page-header";
 import { TextLink } from "@/components/text-link";
 import { offers } from "@/content/atuacao";
@@ -94,8 +93,9 @@ export default function AtuacaoPage() {
             className="grid border-t border-border lg:grid-cols-2"
           >
             <div className="relative h-64 lg:h-auto lg:min-h-80">
-              <Image
-                src={
+              <SlotMedia
+                slot={{ kind: "image", src: item.image, alt: "" }}
+                fallback={
                   [
                     "/visuals/sector-finance.jpg",
                     "/visuals/sector-agro.jpg",

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-
 import { Container } from "@/components/container";
+import { SlotMedia } from "@/components/slot-media";
 import { HomeMedia } from "@/components/home-media";
 import { PracticeSequence } from "@/components/practice-sequence";
 import { SectorStage } from "@/components/sector-stage";
@@ -15,6 +14,7 @@ import { defaultLocale, fill, getDictionary } from "@/content/i18n";
 import { practices, sectors } from "@/content/mapa";
 import { book } from "@/content/livro";
 import { site } from "@/content/site";
+import { visuals } from "@/content/visuals";
 import { mergeFeeds, loadSubstackItems } from "@/lib/feeds";
 
 const copy = getDictionary();
@@ -56,8 +56,9 @@ export default async function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
-        <Image
-          src="/visuals/hero-field.jpg"
+        <SlotMedia
+          slot={visuals.homeHero}
+          fallback="/visuals/hero-field.jpg"
           alt=""
           fill
           priority
@@ -211,6 +212,7 @@ export default async function HomePage() {
               <TextLink href="/casos">{dict.home.caseLink}</TextLink>
             </div>
           </div>
+          {dossier ? (
           <article className="border border-border px-5 py-8 sm:px-8 lg:col-span-7">
             <p className="kicker text-steel">{dossier.classification}</p>
             <h3 className="mt-4 text-2xl font-medium tracking-[-0.02em]">
@@ -230,6 +232,7 @@ export default async function HomePage() {
               ))}
             </dl>
           </article>
+          ) : null}
         </Container>
       </section>
 

@@ -1,0 +1,22 @@
+{
+  "homeHero": {
+    "kind": "image",
+    "src": "/visuals/hero-field.jpg",
+    "alt": ""
+  },
+  "contatoHero": {
+    "kind": "image",
+    "src": "/visuals/hero-field.jpg",
+    "alt": ""
+  },
+  "casosImage": {
+    "kind": "image",
+    "src": "/photos/vineyard.jpg",
+    "alt": "Vinhedo, sem identificação de propriedade."
+  },
+  "portrait": {
+    "kind": "image",
+    "src": "/portraits/otavio-linkedin.jpg",
+    "alt": "Otávio Berti, foto pública do LinkedIn"
+  }
+}
