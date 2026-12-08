@@ -6,8 +6,8 @@ import { getDictionary } from "@/content/i18n";
 const copy = getDictionary();
 
 export const metadata: Metadata = {
-  title: copy.meta.titleNotFound,
-  description: copy.meta.descriptionNotFound,
+  title: copy.meta.notFoundTitle,
+  description: copy.meta.notFoundDescription,
   robots: { index: false, follow: false },
 };
 

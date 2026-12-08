@@ -1,10 +1,8 @@
 # OUVERT Estratégias Corporativas
 
-Site de **OUVERT Estratégias Corporativas**. A firma conduz. Otávio Berti (Luís Otávio Berti) assina estudos, o short briefing e o livro.
+Site da Ouvert. A firma se apresenta como boutique de estratégia e inteligência operacional. A frase de abertura é «Transforme inteligência em resultado operacional.»
 
-A frase de abertura é «Estratégias que sobrevivem ao tempo.» A oferta que organiza a casa é **AI Driven Strategies**: planejamento estratégico de longo prazo, assistido por modelos avançados de IA. O adjetivo ainda em confirmação está isolado em `content/ai-claim.ts`.
-
-O site está em português. O inglês entra depois, no mesmo formato de dicionário — sem segunda língua publicada.
+Não há página de casos nem faixa de preço. O livro aparece em Sobre, como «em breve», sem editora e sem data.
 
 ## Rodar localmente
 
@@ -25,36 +23,58 @@ npm run lint
 
 ## Idiomas
 
-O português fica nas URLs atuais (`/`, `/atuacao/`, …). Inglês, espanhol e francês usam o prefixo: `/en/`, `/es/`, `/fr/`, e o mesmo caminho da página. O seletor PT · EN · ES · FR no topo mantém a página. `AI Driven Strategies` não se traduz. Se um campo de outro idioma estiver vazio, o site mostra o português. `/clientes/vallontano/` não entra na tradução.
+Português nas rotas sem prefixo. Inglês, espanhol e francês usam `/en/`, `/es/` e `/fr/`, com o caminho daquele idioma. O seletor PT · EN · ES · FR no topo permanece na mesma página. Campo vazio em outro idioma cai no português. `/clientes/vallontano/` não entra na tradução. O site não afirma atendimento internacional.
 
-No `/admin`, os botões PT EN ES FR escolhem o idioma que está sendo editado.
+| Página | PT | EN | ES | FR |
+| --- | --- | --- | --- | --- |
+| Início | `/` | `/en/` | `/es/` | `/fr/` |
+| O que fazemos | `/o-que-fazemos/` | `/en/what-we-do/` | `/es/que-hacemos/` | `/fr/ce-que-nous-faisons/` |
+| Como trabalhamos | `/como-trabalhamos/` | `/en/how-we-work/` | `/es/como-trabajamos/` | `/fr/comment-nous-travaillons/` |
+| Ideias | `/ideias/` | `/en/ideas/` | `/es/ideas/` | `/fr/idees/` |
+| Sobre | `/sobre/` | `/en/about/` | `/es/acerca/` | `/fr/a-propos/` |
+| Conversar | `/contato/` | `/en/contact/` | `/es/contacto/` | `/fr/contact/` |
+
+As rotas antigas (`/atuacao/`, `/estudos/`, `/briefing/`, `/casos/`, `/livro/` e os equivalentes com prefixo) respondem com uma página que aponta para o endereço novo, com canonical. Não devolvem 404.
+
+## Ideias
+
+Artigos e posts ficam na mesma lista, em `content/copy/estudos.json` e `content/copy/briefings.json`. Cada item tem `format` (`artigo` ou `post`), `theme` (`estrategia`, `ia`, `financas`, `governanca`, `setores`), `status` (`published` ou `draft`) e `hostFullText`.
+
+O cartão mostra formato, data, título, trecho e tema, com link para o original. O corpo fica nos dados. A página de leitura no site só é gerada quando `hostFullText` está ligado. Item sem `status` continua publicado. Item `draft` não entra no site.
 
 ## Importar do LinkedIn
 
-O LinkedIn não tem API pública para posts de perfil. O painel não busca a página no navegador. Ele grava `content/linkedin-queue.json`; a Action `Import LinkedIn` lê a fila no push (e uma vez por dia), pega os metadados públicos e commita o item em Estudos ou Short briefing. O token fino atual (Contents: Read and write, Actions: Read) basta: quem dispara o rebuild do Pages é o token da própria Action.
+O LinkedIn não tem API pública para posts de perfil. O painel não busca a página no navegador. Ele grava `content/linkedin-queue.json`. A Action `Import LinkedIn` lê a fila no push, no disparo manual e uma vez por dia, pega os metadados públicos e grava o item como **rascunho**. O token fino atual (Contents: Read and write, Actions: Read) basta.
 
-1. Entre no `/admin`.
-2. Em Importar do LinkedIn, escolha Estudos ou Short briefing e cole as URLs.
-3. Clique em Colocar na fila. Quando a Action terminar, o item aparece na lista. Se a busca falhar, o item fica com a URL e a marca de preenchimento manual.
+1. Entre no `/admin`, em Publicações, e cole as URLs em Importar do LinkedIn.
+2. Escolha Artigos ou Posts e clique em Colocar na fila.
+3. Quando a Action terminar, o item aparece em Rascunhos. Ele só vai ao ar depois de «Aprovar e publicar» e de «Publicar».
 
-Um feed RSS opcional vai em “URL de feed RSS” e só entra no cron se for gravado com Publicar. Vazio significa desligado.
+Se a busca falhar, o item fica com a URL e a marca de preenchimento manual, ainda como rascunho. Um feed RSS opcional vai no campo do formulário no painel e só entra no cron se for gravado com Publicar.
 
-## Páginas
+## Referências
 
-| Rota | O que é |
-| --- | --- |
-| `/` | Início |
-| `/atuacao` | AI Driven Strategies, e abaixo as frentes de finanças, diagnóstico e M&A |
-| `/casos` | Caso anonimizado de sell-side de uma vinícola, sem nome de cliente |
-| `/estudos` | Artigos. LinkedIn agora, Substack quando o feed existir |
-| `/briefing` | Short briefing: posts curtos do LinkedIn |
-| `/livro` | *Hipóteses Sobrevivem à Decisão*, em breve, sem link de compra |
-| `/sobre` | A firma e a assinatura |
-| `/contato` | otavio.berti@ouvertestrategias.com.br |
+`content/copy/references.json` começa vazio. A faixa da home e de Sobre só aparece quando há um item com `authorized: true` e nome preenchido. Cada item tem nome, logo, relação (`experiencia`, `projeto` ou `cliente`) e o flag de autorização. Não preencha nome nem logo sem autorização.
 
-## Atualizar imagens e vídeos
+## Formulário de contato
 
-Abra `/admin`. A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HASH`. Sem essa variável, o painel recusa o login. Dentro do painel dá para editar os textos visíveis de cada página, os preços e as imagens ou vídeos de cada lugar, inclusive acrescentar ou tirar Estudos e posts do Short briefing. O painel pede um token do GitHub com permissão de escrita no repositório; o token permanece só na sessão do navegador. Publicar grava os JSON em `content/copy/` e os arquivos em `public/media/`. Não grava senha. O site no ar muda quando a publicação estática reconstrói.
+O site é estático e não envia e-mail sozinho. `content/copy/form.json` tem `endpoint` e `accessKey`. Enquanto o endpoint estiver vazio, a página mostra o aviso e o e-mail `otavio.berti@ouvertestrategias.com.br`.
+
+Para ligar o envio, crie a conta você mesmo em um destes serviços e cole o endereço https no painel (Conversar não: a aba Formulário) ou direto no JSON:
+
+- Formspree: o endpoint é `https://formspree.io/f/xxxxxxxx`.
+- FormSubmit: o endpoint é `https://formsubmit.co/ajax/seu@email`.
+- Web3Forms: o endpoint é `https://api.web3forms.com/submit` e a access key vai no campo ao lado.
+
+Nenhuma conta foi criada neste repositório.
+
+Telefone e WhatsApp ficam em `content/copy/identity.json`. Vazios, não aparecem. Texto com `[PENDENTE]` também não aparece.
+
+## Painel `/admin`
+
+A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HASH`. Sem essa variável, o painel recusa o login. No painel dá para editar a copy nos quatro idiomas, os temas, os flags de cada publicação, a aprovação de rascunhos, as referências e o endpoint do formulário.
+
+O painel pede um token do GitHub com escrita no repositório. O token fica só no navegador. Publicar grava os JSON em `content/copy/`. Não grava senha.
 
 ## Senha do painel `/admin`
 
@@ -74,24 +94,17 @@ O valor são os 64 caracteres hexadecimais. Ignore o traço no fim da linha.
 - **Vercel.** O projeto → Settings → Environment Variables. Nome: `ADMIN_PASSWORD_HASH`. Valor: só o hash. Marque Production e, se o painel precisar abrir em preview, Preview também. Salve e faça um deploy novo.
 - **No computador.** O mesmo nome vai em `.env.local` (o Git ignora esse arquivo; há um modelo vazio em `.env.example`).
 
-## O que editar
+## Medição
 
-- **A palavra «proprietários».** Só existe em `content/ai-claim.ts`. Para tirá-la, deixe `AI_MODELS_PROPRIETARY_WORD` como `""`. A frase passa a «modelos avançados de IA».
-- **Posts.** `content/briefings.ts` e `content/estudos.ts`. Campos: `title`, `date`, `excerpt`, `url`, `source` (`linkedin` ou `substack`), `example`. A lista atual veio do perfil público. O LinkedIn não atualiza sozinho.
-- **Substack.** `content/feeds.ts`. `SUBSTACK_FEED_URL` vazia mantém o RSS desligado. Com uma URL http(s), o build busca o XML e acrescenta os itens em Estudos.
-- **Textos de interface.** `content/i18n/pt.ts`. O token `{modelos}` é trocado pela frase de `ai-claim.ts`.
-- **Preços.** Só os que já estavam na oferta de setembro, em `content/atuacao.ts`. AI Driven Strategies segue sem faixa: o campo vazio aparece como `[PENDENTE]`.
-- **Inglês, depois.** Passos em `content/i18n/index.ts`. Não publique `en` até o dicionário e os arquivos de conteúdo terem a mesma chave.
-
-O LinkedIn público está em `content/site.ts`. Retrato, datas de cada passagem, editora do livro e preço de AI Driven Strategies seguem `[PENDENTE]`. O caso não tem nome de cliente.
+Cliques em LinkedIn, no pedido de conversa e no menu disparam o evento de navegador `ouvert:event`, com `detail.name`. Não há script de analytics de terceiros.
 
 ## Metadados
 
-Título, descrição, canonical, Open Graph e Twitter saem do servidor, pelo objeto `metadata` de cada página. `app/sitemap.ts` e `app/robots.ts` geram os arquivos no build.
+Título e descrição saem do dicionário de cada idioma. `app/sitemap.ts` lista as rotas novas nos quatro idiomas. `app/robots.ts` libera o site e fecha `/admin`.
 
 ## Publicação
 
-Produção: [https://www.ouvertestrategias.com.br/](https://www.ouvertestrategias.com.br/). O site é estático (`output: "export"`). O workflow em `.github/workflows/pages.yml` publica o branch `main` no GitHub Pages, com `npm run build` e a pasta `out/`. O passo de build lê `ADMIN_PASSWORD_HASH` do secret de Actions. Se o secret não existir, usa o hash escrito em `.github/workflows/pages.yml`. Na Vercel, a mesma variável entra em Settings → Environment Variables e também é lida no build.
+Produção: [https://www.ouvertestrategias.com.br/](https://www.ouvertestrategias.com.br/). O workflow em `.github/workflows/pages.yml` publica o branch `main` no GitHub Pages. O backup anterior a esta versão está no branch `pre-v2-2026-12-08`.
 
 `public/CNAME` leva o domínio. `public/.nojekyll` impede o Jekyll de ignorar `_next`.
 

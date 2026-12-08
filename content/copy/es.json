@@ -1,33 +1,26 @@
 {
   "meta": {
-    "titleDefault": "OUVERT Estratégias Corporativas — Estrategias que resisten al tiempo.",
-    "description": "OUVERT Estratégias Corporativas. La entrada en la IA con baja inversión: dónde genera resultado, antes de que la empresa gaste. Planificación comercial y de resultados.",
-    "titleAtuacao": "Actuación",
-    "descriptionAtuacao": "AI Driven Strategies muestra cómo, cuánto y dónde la IA genera resultado. Consolidación, seguimiento, control, tableros y decisión. Debajo, las prácticas de finanzas ya publicadas.",
-    "titleCasos": "Casos",
-    "descriptionCasos": "Caso anonimizado de preparación sell-side de una bodega. Sin nombre de cliente. Sin cifra que no haya sido validada.",
-    "titleEstudos": "Estudios",
-    "descriptionEstudos": "Artículos de Otávio Berti en LinkedIn. Substack cuando exista el feed.",
-    "titleBriefing": "Short briefing",
-    "descriptionBriefing": "Short briefing: las publicaciones más recientes de Otávio Berti, en una lista curada. LinkedIn no ofrece una API pública para publicaciones personales.",
-    "titleLivro": "Las hipótesis sobreviven a la decisión",
-    "descriptionLivro": "Las hipótesis sobreviven a la decisión, de Otávio Berti. Próximamente. Sin enlace de compra.",
-    "titleSobre": "Acerca de",
-    "descriptionSobre": "OUVERT Estratégias Corporativas conduce. Otávio Berti firma los estudios, los briefings y el libro. Credencial en due diligence, Panamby, Votorantim, Safra y alimentos y bebidas.",
-    "titleContato": "Contacto",
-    "descriptionContato": "Escriba a otavio.berti@ouvertestrategias.com.br.",
-    "titleNotFound": "Página no encontrada",
-    "descriptionNotFound": "Esta dirección no está en el mapa del sitio."
+    "homeTitle": "OUVERT — Transforme inteligencia en resultado operacional.",
+    "homeDescription": "Ouvert ayuda a las direcciones a decidir dónde la IA y la automatización pueden mejorar el negocio, diseñar el camino y acompañar el resultado.",
+    "practiceTitle": "Qué hacemos",
+    "practiceDescription": "Estrategia e inteligencia operacional para transformar la forma de trabajar. Tres frentes, sin vender la IA como herramienta aislada.",
+    "methodTitle": "Cómo trabajamos",
+    "methodDescription": "De la escucha al seguimiento: cinco etapas, con el cliente en las decisiones y controles proporcionales al riesgo.",
+    "ideasTitle": "Ideas",
+    "ideasDescription": "Artículos y posts de Otávio Berti sobre estrategia, operaciones, inteligencia artificial, finanzas y gobernanza, con enlace al original en LinkedIn.",
+    "aboutTitle": "Sobre Ouvert",
+    "aboutDescription": "Una boutique de estrategia e inteligencia operacional. La firma conduce. Otávio Berti firma lo que la casa publica.",
+    "contactTitle": "Conversar",
+    "contactDescription": "Cuente el contexto y el resultado que tiene que cambiar. La conversación empieza por el problema.",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundDescription": "Esta dirección no está en el mapa del sitio."
   },
   "nav": {
-    "inicio": "Inicio",
-    "atuacao": "Actuación",
-    "casos": "Casos",
-    "estudos": "Estudios",
-    "briefing": "Briefing",
-    "livro": "Libro",
-    "sobre": "Acerca de",
-    "contato": "Contacto"
+    "practice": "Qué hacemos",
+    "method": "Cómo trabajamos",
+    "ideas": "Ideas",
+    "about": "Sobre",
+    "talk": "Conversar"
   },
   "a11y": {
     "skip": "Ir al contenido",
@@ -35,151 +28,164 @@
     "mobileNav": "Menú",
     "openMenu": "Abrir menú",
     "footerNav": "Mapa del sitio",
-    "logo": "OUVERT Estratégias Corporativas — Inicio"
-  },
-  "common": {
-    "pending": "[PENDIENTE]",
-    "comingSoon": "Próximamente",
-    "email": "Correo",
-    "backHome": "Volver al inicio",
-    "firm": "OUVERT Estratégias Corporativas",
-    "seeAll": "Ver todos",
-    "noBuyLink": "No hay enlace de compra.",
-    "system": "Sistema",
+    "logo": "OUVERT Estratégias Corporativas — Inicio",
     "language": "Idioma"
   },
-  "feed": {
-    "example": "Ejemplo",
-    "exampleNote": "Las entradas de abajo son ejemplos. Ninguna fue publicada.",
-    "urlPending": "URL [PENDIENTE]",
-    "empty": "Todavía no hay entradas.",
-    "substackOff": "Substack apagado, hasta que se defina la URL del feed.",
-    "substackOn": "Substack encendido. Los artículos del feed entran después de la lista curada.",
-    "curatedNote": "Lista curada en un archivo. LinkedIn no ofrece una API pública para publicaciones personales.",
-    "onLinkedIn": "En LinkedIn",
-    "sourceLinkedin": "LinkedIn",
-    "sourceSubstack": "Substack"
+  "common": {
+    "email": "Correo",
+    "linkedin": "LinkedIn",
+    "system": "Sistema",
+    "firm": "OUVERT Estratégias Corporativas",
+    "language": "Idioma",
+    "backHome": "Volver al inicio"
+  },
+  "themes": {
+    "estrategia": "Estrategia",
+    "ia": "IA y operaciones",
+    "financas": "Finanzas",
+    "governanca": "Gobernanza",
+    "setores": "Sectores"
+  },
+  "formats": { "artigo": "Artículo", "post": "Post" },
+  "ideasUi": {
+    "all": "Todo",
+    "articles": "Artículos",
+    "posts": "Posts",
+    "search": "Buscar",
+    "searchLabel": "Buscar por título o tema",
+    "empty": "Ninguna publicación con estos filtros.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página",
+    "readArticle": "Leer el artículo en LinkedIn",
+    "openPost": "Abrir el post en LinkedIn",
+    "context": "Lectura en el sitio"
   },
   "home": {
     "index": "00  /  Inicio",
-    "kicker": "Entrada en la IA",
-    "title": "Estrategias que\nresisten al tiempo.",
-    "offer": "AI Driven Strategies",
-    "lede": "Ouvert ayuda a la empresa a entrar en la IA con conocimiento, modelos y técnica, y con baja inversión. El trabajo muestra dónde la IA genera resultado — cómo, cuánto y dónde — antes de que salga el dinero.",
-    "byline": "Eso conversa con la planificación comercial y de resultados. La automatización de procesos de Otávio Berti viene de más de 20 años antes de la IA.",
-    "ctaAtuacao": "Ver la actuación",
-    "ctaContato": "Escribir",
-    "practiceEyebrow": "Qué hacemos",
-    "practiceTitle": "Tres frentes. Un criterio.",
-    "practiceLede": "La firma no vende una herramienta. Muestra dónde entra la IA en el resultado y monta el flujo que sostiene esa decisión.",
-    "sectorEyebrow": "Dónde podemos actuar",
-    "sectorTitle": "El método es el mismo. El sector cambia la primera mirada.",
-    "sectorLede": "No es una lista de clientes. Es donde el mismo trabajo — cómo, cuánto y dónde — encuentra un negocio distinto.",
-    "sectorLabel": "Sector",
-    "credEyebrow": "Credencial",
-    "credTitle": "Lo que ya se hizo, con nombre y número.",
-    "atuacaoEyebrow": "01  /  Actuación",
-    "atuacaoTitle": "La oferta que conduce, y las que continúan.",
-    "atuacaoLede": "AI Driven Strategies evita la inversión a ciegas en IA. Finanzas, diagnóstico y preparación para M&A continúan abajo, con el precio ya publicado.",
-    "atuacaoLink": "Abrir la actuación",
-    "caseEyebrow": "02  /  Casos",
-    "caseTitle": "Un caso. Sin nombre.",
-    "caseLede": "Preparación sell-side de una bodega. El cliente no se publica. Lo que aún no fue validado permanece [PENDIENTE].",
-    "caseLink": "Abrir el caso",
-    "briefEyebrow": "04  /  Short briefing",
-    "briefTitle": "Lo último que salió, en corto.",
-    "briefLede": "Las tres publicaciones más recientes. La página del briefing guarda la lista entera, cada una con su enlace.",
-    "briefLink": "Abrir el briefing",
-    "studyEyebrow": "03  /  Estudios",
-    "studyTitle": "Artículos firmados.",
-    "studyLede": "Los artículos de LinkedIn, con el enlace de cada uno. Substack cuando exista el feed. Quien firma es Otávio Berti.",
-    "studyLink": "Abrir los estudios",
-    "bookEyebrow": "05  /  Libro",
-    "bookTitle": "Las hipótesis sobreviven a la decisión",
-    "bookLede": "En preparación. La decisión pasa; la hipótesis sigue disponible para ser puesta a prueba.",
-    "bookLink": "Sobre el libro",
-    "aboutEyebrow": "06  /  Acerca de",
-    "aboutTitle": "La firma adelante. La firma personal, visible.",
-    "aboutLede": "OUVERT Estratégias Corporativas es quien conduce. Otávio Berti es el autor de lo que la casa publica: estudios, briefings y el libro.",
-    "aboutLink": "Acerca de Ouvert",
-    "contactEyebrow": "07  /  Contacto",
-    "contactTitle": "Un mensaje llega a la mesa correcta.",
-    "contactLede": "El correo es de Otávio Berti, en Ouvert.",
-    "contactLink": "Ir al contacto"
+    "eyebrow": "Estrategia · Operaciones · Inteligencia artificial",
+    "title": "Transforme inteligencia en resultado operacional.",
+    "lede": "Ouvert ayuda a las direcciones a decidir dónde la IA y la automatización pueden mejorar el negocio, diseñar el camino para capturar ese valor y acompañar el resultado. Estrategia, operación, disciplina financiera y gobernanza trabajan juntas desde la primera decisión.",
+    "ctaPrimary": "Conversar sobre un desafío",
+    "ctaSecondary": "Ver cómo trabajamos",
+    "support": "Empezamos por el problema del negocio. La tecnología entra cuando la hipótesis de valor tiene sentido.",
+    "challengeTitle": "La oportunidad de usar IA crece. La claridad sobre por dónde empezar, no siempre.",
+    "challengeLede": "Datos dispersos, procesos fragmentados e iniciativas aisladas dificultan saber qué priorizar. Sin una hipótesis económica clara, la empresa corre el riesgo de automatizar una rutina mala o de invertir antes de entender el retorno.",
+    "situations": [
+      { "title": "Qué automatizar primero", "text": "Hay tareas repetitivas, pero nadie sabe cuál conviene automatizar primero." },
+      { "title": "Datos que no llegan a la decisión", "text": "Hay datos y sistemas, pero no llegan juntos a la decisión operacional." },
+      { "title": "Avanzar sin perder el control", "text": "La dirección necesita avanzar con IA sin perder control, trazabilidad ni responsabilidad." }
+    ],
+    "doesTitle": "De la decisión a la operación, con el resultado en el centro.",
+    "does": [
+      { "title": "Elegir dónde actuar", "text": "Identificar oportunidades y evaluar impacto, esfuerzo, riesgos y dependencias." },
+      { "title": "Diseñar el cambio", "text": "Conectar estrategia, procesos, datos, personas y tecnología en un camino viable." },
+      { "title": "Conducir y acompañar", "text": "Apoyar la implantación, establecer gobernanza y medir lo que cambió." }
+    ],
+    "doesCta": "Conocer la actuación",
+    "pathTitle": "Un camino claro antes de escalar.",
+    "pathSteps": ["Entender", "Priorizar", "Diseñar", "Implantar", "Acompañar"],
+    "pathLede": "Cada etapa reduce una incertidumbre y prepara la siguiente. El trabajo empieza por el diagnóstico y, cuando tiene sentido y hay decisión del cliente, avanza hacia la transformación.",
+    "ideasTitle": "La estrategia también se construye en público.",
+    "ideasCta": "Ver artículos y posts",
+    "closeTitle": "¿Qué decisión necesita tomar ahora su empresa?",
+    "closeLede": "Cuente el contexto. La conversación empieza por el problema y por el resultado que tiene que cambiar.",
+    "closeCta": "Conversar con Ouvert"
   },
-  "atuacao": {
-    "index": "01  /  Actuación",
-    "title": "Actuación",
-    "lede": "La consultoría lleva a la empresa a la IA sin pedir una inversión alta antes de que cierre la cuenta. El punto es comercial y de resultado: dónde la IA paga, y dónde todavía no. Las frentes anteriores continúan, con tarifa solo donde ya fue publicada.",
-    "price": "Tarifa",
-    "term": "Plazo",
-    "includes": "Qué entra",
-    "forWho": "Para quién",
-    "earlier": "Frentes anteriores",
-    "earlierLede": "Finanzas, diagnóstico y preparación para M&A. Los precios vienen de la oferta ya publicada. Nada aquí fue repreciado."
+  "practice": {
+    "index": "01  /  Qué hacemos",
+    "title": "Estrategia e inteligencia operacional para transformar la forma de trabajar.",
+    "lede": "Ouvert conecta objetivos de negocio con oportunidades de mejora, datos, procesos e inteligencia artificial. La recomendación empieza por la economía de la decisión. La implantación se diseña para caber en la realidad operacional y de gobernanza de la empresa.",
+    "fronts": [
+      { "title": "Estrategia y priorización", "text": "Decidir dónde concentrar recursos, qué hipótesis probar y cómo comparar oportunidades de crecimiento, eficiencia y riesgo.", "delivers": "Entregables posibles: diagnóstico, mapa de oportunidades, hipótesis de valor, criterios de priorización y plan ejecutivo." },
+      { "title": "Inteligencia operacional e IA", "text": "Identificar cómo los datos y la IA pueden apoyar decisiones y flujos de trabajo, y mapear dependencias de datos, sistemas, personas y controles.", "delivers": "Entregables posibles: diseño de proceso, arquitectura funcional de la solución, casos de uso priorizados, criterios de desempeño y plan de implantación." },
+      { "title": "Transformación y gobernanza", "text": "Preparar a la organización para cambiar procesos y responsabilidades con control, medición y supervisión apropiados.", "delivers": "Entregables posibles: modelo operacional futuro, roles y aprobaciones, políticas y controles de IA, plan de transición e indicadores de seguimiento." }
+    ],
+    "entryTitle": "Diagnóstico de oportunidades y camino",
+    "entryLede": "En un alcance corto, aclarar dónde hay oportunidad, qué hay que resolver primero y qué camino conviene probar. La duración y la inversión solo aparecen aquí cuando el alcance y la capacidad de entrega están definidos.",
+    "entryIncludes": [
+      "Conversación con la dirección y comprensión del objetivo.",
+      "Lectura de los procesos, datos e iniciativas existentes.",
+      "Evaluación inicial de valor, viabilidad, riesgos y dependencias.",
+      "Mapa priorizado de oportunidades.",
+      "Recomendación de próximos pasos, con indicadores y responsables."
+    ],
+    "portfolioTitle": "Planificación estratégica y presupuesto",
+    "portfolioLede": "Permanecen en el portafolio, junto al recorrido de diagnóstico y transformación. La planificación define prioridades e hipótesis. El presupuesto traduce las elecciones en recursos, metas y seguimiento.",
+    "sequenceTitle": "Dos etapas, una a la vez",
+    "sequence": [
+      { "title": "Diagnóstico y priorización", "text": "Entender contexto, objetivos, procesos, datos, restricciones y oportunidades. Evaluar valor, viabilidad, riesgos y dependencias. Entregar un mapa priorizado y una recomendación de qué hacer primero." },
+      { "title": "Transformación", "text": "Cuando tiene sentido y hay decisión del cliente, avanzar al diseño y la conducción del cambio operacional: procesos, datos, tecnología, personas, gobernanza y seguimiento." }
+    ],
+    "sequenceNote": "El diagnóstico es la entrada. La transformación es la etapa siguiente. La continuidad está explicada. Nada obliga a contratar las dos a la vez."
   },
-  "casos": {
-    "index": "02  /  Casos",
-    "title": "Casos",
-    "lede": "Un caso en el aire, anonimizado. Sin nombre de cliente. Sin cifra, plazo o resultado que todavía no se haya cerrado."
+  "method": {
+    "index": "02  /  Cómo trabajamos",
+    "title": "Cómo trabajamos",
+    "lede": "La secuencia es visible. El cliente participa en las decisiones. Los controles siguen el riesgo de lo que se está cambiando.",
+    "steps": [
+      { "title": "Entender el contexto", "text": "Objetivos, restricciones, procesos, indicadores y decisiones actuales." },
+      { "title": "Mapear oportunidades y riesgos", "text": "Hipótesis de valor, datos disponibles, esfuerzo, impacto y exposición." },
+      { "title": "Priorizar y diseñar", "text": "Elegir qué probar. Definir el proceso futuro, las responsabilidades, los controles y las métricas." },
+      { "title": "Implantar con el cliente", "text": "Coordinar el cambio, los socios y las herramientas. Acompañar la adopción y la integración según el alcance." },
+      { "title": "Medir y ajustar", "text": "Verificar resultados, revisar hipótesis y decidir qué ampliar, corregir o interrumpir." }
+    ],
+    "principlesTitle": "Principios",
+    "principles": [
+      "Valor económico explícito.",
+      "Responsabilidad humana definida.",
+      "Gobernanza proporcional al riesgo.",
+      "Evidencias trazables.",
+      "Adopción real por la operación."
+    ],
+    "scopeTitle": "Quién hace qué",
+    "scopeLede": "En cada trabajo queda dicho qué ejecuta Ouvert, qué diseña o coordina, y qué depende de proveedores o de los equipos del cliente. El alcance no queda implícito."
   },
-  "estudos": {
-    "index": "03  /  Estudios",
-    "title": "Estudios",
-    "lede": "El texto de cada artículo está en esta página. El enlace abre el original en LinkedIn. Substack sigue apagado hasta que haya un feed."
+  "ideas": {
+    "index": "03  /  Ideas",
+    "title": "Ideas",
+    "lede": "Artículos y briefings de Otávio Berti sobre estrategia, transformación operacional, inteligencia artificial, finanzas y gobernanza. Cada publicación mantiene el vínculo con su original en LinkedIn."
   },
-  "briefing": {
-    "index": "04  /  Short briefing",
-    "title": "Short briefing",
-    "lede": "El texto de cada publicación está en esta página. El enlace abre el original en LinkedIn. La lista va de la más reciente a la más antigua."
+  "about": {
+    "index": "04  /  Sobre",
+    "title": "Una boutique para decisiones que tienen que llegar a la operación.",
+    "lede": "OUVERT Estratégias Corporativas trabaja con direcciones que necesitan transformar estrategia, datos y tecnología en cambio operacional y valor acompañado. La actuación combina experiencia ejecutiva en finanzas, riesgo, gobernanza y transformación de procesos.",
+    "acceptTitle": "Qué problema acepta la firma",
+    "acceptLede": "Dónde invertir, cómo mejorar una operación, cómo preparar el crecimiento o cómo responder a un cambio relevante. Ouvert no se presenta como agencia genérica de IA, fábrica de software o revendedora de herramientas.",
+    "founderTitle": "Quién firma",
+    "founderLede": "Otávio Berti — Luís Otávio Berti — conduce la firma. La experiencia en finanzas, riesgo, gobernanza y procesos informa la práctica. No es un currículo completo, ni una promesa de resultado.",
+    "bookTitle": "Libro",
+    "bookLede": "Hipótesis sobreviven a la decisión, de Otávio Berti, está en breve.",
+    "channelsTitle": "Base y canales"
   },
-  "livro": {
-    "index": "05  /  Libro",
-    "title": "Las hipótesis sobreviven a la decisión",
-    "lede": "Otávio Berti. Próximamente.",
-    "noLink": "Esta página no lleva a una tienda. No hay botón de compra.",
-    "criterion": "Criterio",
-    "criterionBody": "Las estrategias que resisten al tiempo piden una hipótesis que sobreviva a la decisión. El libro lleva ese criterio en el título. El texto aún no está a la venta."
-  },
-  "sobre": {
-    "index": "06  /  Acerca de",
-    "title": "La firma, y quien firma.",
-    "lede": "OUVERT Estratégias Corporativas conduce el trabajo. La capa personal de Otávio Berti queda visible, y en segundo plano: autor, no vitrina.",
-    "firmTitle": "La firma",
-    "firmBody": "Ouvert entra con la empresa en el universo de la IA. El método junta conocimiento, modelos y técnica para mostrar, con baja inversión, dónde la IA genera resultado. La IA apoya consolidación, seguimiento, control, tableros y decisión. Lo que se monta es un flujo continuo para optimizar el resultado, alineado con la planificación comercial.",
-    "personTitle": "Quien firma",
-    "personBody": "Otávio Berti — Luís Otávio Berti — firma los estudios, el short briefing y el libro. El retrato y las fechas de cada etapa siguen abiertos.",
-    "portrait": "Foto pública de LinkedIn, en baja. Archivo en alta [PENDIENTE].",
-    "dates": "Fechas de actuación [PENDIENTE]",
-    "linkedin": "LinkedIn",
-    "languages": "Idiomas",
-    "quotes": "Recomendaciones publicadas en LinkedIn",
-    "base": "Base",
-    "history": "Historial"
-  },
-  "contato": {
-    "index": "07  /  Contacto",
-    "title": "Contacto",
-    "lede": "Escriba a Ouvert. El mensaje llega a Otávio Berti.",
-    "direct": "Directo",
-    "formTitle": "Mensaje",
-    "formLede": "El formulario abre su programa de correo, con el destino ya completado. Nada queda almacenado en el sitio.",
+  "contact": {
+    "index": "05  /  Conversar",
+    "title": "Empecemos por la decisión que su empresa necesita tomar.",
+    "lede": "Cuente brevemente el contexto, el resultado que tiene que cambiar y quién debe participar de la conversación.",
     "name": "Nombre",
-    "organization": "Organización",
-    "message": "Mensaje",
-    "submit": "Abrir correo",
-    "namePlaceholder": "Su nombre",
-    "organizationPlaceholder": "Empresa o grupo",
-    "messagePlaceholder": "El horizonte, la pregunta, lo que tiene que resistir al tiempo.",
-    "pendingChannels": "Teléfono y WhatsApp [PENDIENTE]",
-    "noscript": "Si el botón no abre el correo, use la dirección de arriba."
-  },
-  "notFound": {
-    "title": "Esta dirección no está en el mapa.",
-    "lede": "La página no existe, o salió en el cambio de posicionamiento."
+    "company": "Empresa",
+    "email": "Correo",
+    "role": "Papel",
+    "challenge": "Desafío",
+    "horizon": "Horizonte de decisión",
+    "submit": "Solicitar una conversación",
+    "lgpd": "Los datos de este formulario sirven solo para responder a su contacto. No se venden ni se usan para otra finalidad.",
+    "mailto": "Si lo prefiere, escriba directo a",
+    "sent": "El mensaje fue enviado.",
+    "missingEndpoint": "El envío por formulario todavía no está conectado. Use el correo de abajo.",
+    "required": "Complete los campos obligatorios."
   },
   "footer": {
     "rights": "OUVERT Estratégias Corporativas",
-    "note": "Estrategias que resisten al tiempo."
+    "note": "Estrategia, operación e inteligencia artificial, con el resultado en el centro."
+  },
+  "notFound": {
+    "title": "Esta dirección no está en el mapa.",
+    "lede": "La página no existe, o cambió de lugar."
+  },
+  "relations": {
+    "experiencia": "Experiencia profesional",
+    "projeto": "Proyecto",
+    "cliente": "Cliente"
   }
 }

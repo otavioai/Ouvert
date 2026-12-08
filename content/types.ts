@@ -2,9 +2,29 @@ import type { Locale } from "@/content/i18n";
 
 export type FeedSource = "linkedin" | "substack";
 
+export type FeedTheme = "estrategia" | "ia" | "financas" | "governanca" | "setores";
+export type FeedFormat = "artigo" | "post";
+export type FeedStatus = "draft" | "published";
+export type ReferenceKind = "experiencia" | "projeto" | "cliente";
+
+export type ReferenceItem = {
+  id: string;
+  name: string;
+  logo: string;
+  kind: ReferenceKind;
+  authorized: boolean;
+};
+
+export type FormConfig = {
+  provider: string;
+  endpoint: string;
+  accessKey: string;
+};
+
 export type FeedLocaleText = {
   title?: string;
   excerpt?: string;
+  lead?: string;
   body?: readonly FeedBlock[];
 };
 
@@ -33,6 +53,13 @@ export type FeedItem = {
   /** Locales that must stay in Portuguese until a translation is accepted. */
   pendingLocales?: readonly ("en" | "es" | "fr")[];
   i18n?: Partial<Record<Exclude<Locale, "pt">, FeedLocaleText>>;
+  format?: FeedFormat;
+  theme?: FeedTheme;
+  /** Missing status means already published. New imports arrive as draft. */
+  status?: FeedStatus;
+  /** When true, the site hosts a context page with the full text. */
+  hostFullText?: boolean;
+  lead?: string;
 };
 
 export type Offer = {

@@ -1,4 +1,5 @@
 import { locales, type Locale } from "@/content/i18n";
+import { hrefFor, routeKeyFromPath } from "@/lib/routes";
 
 export const prefixedLocales = ["en", "es", "fr"] as const;
 
@@ -27,11 +28,10 @@ export function localizeHref(path: string, locale: Locale) {
 }
 
 export function languageAlternates(path: string) {
-  const bare = stripLocale(path);
-  const languages: Record<string, string> = { "x-default": localizeHref(bare, "pt") };
+  const key = routeKeyFromPath(path) ?? "home";
+  const languages: Record<string, string> = { "x-default": hrefFor(key, "pt") };
   for (const locale of locales) {
-    const href = localizeHref(bare, locale);
-    languages[locale === "pt" ? "pt-BR" : locale] = href;
+    languages[locale === "pt" ? "pt-BR" : locale] = hrefFor(key, locale);
   }
   return languages;
 }

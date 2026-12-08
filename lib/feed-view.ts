@@ -9,10 +9,15 @@ export function presentFeed(item: FeedItem, locale: Locale): FeedItem {
     ...item,
     title: translated?.title?.trim() || item.title,
     excerpt: translated?.excerpt?.trim() || item.excerpt,
+    lead: translated?.lead?.trim() || translated?.excerpt?.trim() || item.lead || item.excerpt,
     body: translated?.body && translated.body.length > 0 ? translated.body : item.body,
   };
 }
 
+export function isPublished(item: FeedItem) {
+  return !item.hidden && item.status !== "draft";
+}
+
 export function visibleFeeds(items: readonly FeedItem[], locale: Locale) {
-  return items.filter((item) => !item.hidden).map((item) => presentFeed(item, locale));
+  return items.filter(isPublished).map((item) => presentFeed(item, locale));
 }

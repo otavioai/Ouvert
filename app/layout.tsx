@@ -20,12 +20,12 @@ const geistMono = Geist_Mono({
 });
 
 const copy = getDictionary();
-const description = fill(copy.meta.description);
+const description = fill(copy.meta.homeDescription);
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: copy.meta.titleDefault,
+    default: copy.meta.homeTitle,
     template: `%s · ${site.name}`,
   },
   description,
@@ -43,12 +43,12 @@ export const metadata: Metadata = {
     locale: site.ogLocale,
     url: "/",
     siteName: site.legalName,
-    title: copy.meta.titleDefault,
+    title: copy.meta.homeTitle,
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: copy.meta.titleDefault,
+    title: copy.meta.homeTitle,
     description,
   },
 };

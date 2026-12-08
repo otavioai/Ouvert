@@ -6,7 +6,8 @@ import { Container } from "@/components/container";
 import { TextLink } from "@/components/text-link";
 import { getDictionary } from "@/content/i18n";
 import { normalizePath } from "@/lib/format";
-import { localizeHref, localeFromPath } from "@/lib/i18n-path";
+import { localeFromPath } from "@/lib/i18n-path";
+import { hrefFor } from "@/lib/routes";
 
 export function NotFoundView() {
   const locale = localeFromPath(normalizePath(usePathname() || "/"));
@@ -23,7 +24,7 @@ export function NotFoundView() {
           {copy.notFound.lede}
         </p>
         <div className="mt-10">
-          <TextLink href={localizeHref("/", locale)}>{copy.common.backHome}</TextLink>
+          <TextLink href={hrefFor("home", locale)}>{copy.common.backHome}</TextLink>
         </div>
       </Container>
     </section>

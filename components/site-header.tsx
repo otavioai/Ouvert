@@ -8,7 +8,9 @@ import { Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { getDictionary, locales, navigation, type Locale } from "@/content/i18n";
 import { normalizePath } from "@/lib/format";
-import { localizeHref, localeFromPath, stripLocale } from "@/lib/i18n-path";
+import { localeFromPath, stripLocale } from "@/lib/i18n-path";
+import { hrefFor, siblingHref } from "@/lib/routes";
+import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 const codes: Record<Locale, string> = { pt: "PT", en: "EN", es: "ES", fr: "FR" };
@@ -16,7 +18,6 @@ const codes: Record<Locale, string> = { pt: "PT", en: "EN", es: "ES", fr: "FR" }
 export function SiteHeader() {
   const pathname = normalizePath(usePathname() || "/");
   const locale = localeFromPath(pathname);
-  const bare = stripLocale(pathname);
   const [pending, setPending] = useState<string | null>(null);
   const menuRef = useRef<HTMLDetailsElement>(null);
 
@@ -24,10 +25,7 @@ export function SiteHeader() {
     queueMicrotask(() => setPending(null));
   }, [pathname]);
   const copy = getDictionary(locale);
-  const items = navigation(copy).map((item) => ({
-    ...item,
-    href: localizeHref(item.href, locale),
-  }));
+  const items = navigation(copy, locale);
 
   const closeMenu = () => {
     if (menuRef.current) menuRef.current.open = false;
@@ -39,7 +37,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:h-[4.5rem] sm:px-8">
         <Link
-          href={localizeHref("/", locale)}
+          href={hrefFor("home", locale)}
           className="shrink-0"
           aria-label={copy.a11y.logo}
           onClick={closeMenu}
@@ -64,10 +62,16 @@ export function SiteHeader() {
                 href={item.href}
                 hrefLang={locale === "pt" ? "pt-BR" : locale}
                 aria-current={current ? "page" : undefined}
-                onClick={() => setPending(item.href)}
+                onClick={() => {
+                  setPending(item.href);
+                  if (item.cta) track("conversation_start", { from: "nav" });
+                }}
                 className={cn(
-                  "px-2.5 py-2 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground",
-                  current && "border-b border-signal text-signal"
+                  "px-2.5 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors duration-150",
+                  item.cta
+                    ? "ml-2 border border-signal bg-signal text-background hover:bg-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                  current && !item.cta && "border-b border-signal text-signal"
                 )}
               >
                 {item.label}
@@ -76,7 +80,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <LanguageSwitch bare={bare} locale={locale} label={copy.common.language} />
+        <LanguageSwitch pathname={pathname} locale={locale} label={copy.a11y.language} />
 
         <p className="ml-2 hidden items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-signal uppercase xl:flex">
           <span className="live-dot" aria-hidden="true" />
@@ -96,7 +100,7 @@ export function SiteHeader() {
             aria-label={copy.a11y.mobileNav}
           >
             <div className="mx-auto flex max-w-6xl flex-col px-3 py-2 sm:px-6">
-              <LanguageSwitch bare={bare} locale={locale} label={copy.common.language} compact />
+              <LanguageSwitch pathname={pathname} locale={locale} label={copy.a11y.language} compact />
               {items.map((item) => {
                 const target = stripLocale(item.href);
                 const current = target === "/" ? here === "/" : here === target;
@@ -106,11 +110,13 @@ export function SiteHeader() {
                     href={item.href}
                     onClick={() => {
                       setPending(item.href);
+                      if (item.cta) track("conversation_start", { from: "nav" });
                       closeMenu();
                     }}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "flex min-h-11 items-center justify-between border-b border-border px-2 font-mono text-[12px] tracking-[0.14em] text-muted-foreground uppercase last:border-b-0",
+                      "flex min-h-11 items-center justify-between border-b border-border px-2 font-mono text-[12px] tracking-[0.14em] uppercase last:border-b-0",
+                      item.cta ? "text-signal" : "text-muted-foreground",
                       current && "text-foreground"
                     )}
                   >
@@ -128,12 +134,12 @@ export function SiteHeader() {
 }
 
 function LanguageSwitch({
-  bare,
+  pathname,
   locale,
   label,
   compact,
 }: {
-  bare: string;
+  pathname: string;
   locale: Locale;
   label: string;
   compact?: boolean;
@@ -150,7 +156,7 @@ function LanguageSwitch({
         <span key={code} className="flex items-center gap-1">
           {index > 0 ? <span className="text-foreground/30">·</span> : null}
           <Link
-            href={localizeHref(bare, code)}
+            href={siblingHref(pathname, code)}
             hrefLang={code === "pt" ? "pt-BR" : code}
             aria-current={code === locale ? "true" : undefined}
             className={cn(

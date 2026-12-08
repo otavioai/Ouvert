@@ -132,16 +132,29 @@ async function saveImage(imageUrl, id) {
   return `/linkedin/${filename}`;
 }
 
+function leadOf(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  const match = clean.match(/^(.*?[.!?…]["'”’»]?)(?:\s+|$)/);
+  return (match && match[1].trim()) || clean;
+}
+
 function itemFrom(entry, metaResult, image) {
   const manual = !metaResult.title;
+  const excerpt = leadOf(metaResult.description || "");
+  const format = entry.target === "estudos" ? "artigo" : "post";
   return {
     id: entry.id,
     title: metaResult.title || entry.url,
     date: metaResult.date,
-    excerpt: metaResult.description || "",
+    excerpt,
+    lead: excerpt,
     url: entry.url,
     source: "linkedin",
     example: false,
+    format,
+    theme: "estrategia",
+    status: "draft",
+    hostFullText: false,
     ...(image ? { image } : {}),
     ...(manual ? { needsManual: true } : {}),
     body: metaResult.description ? [{ kind: "p", text: metaResult.description }] : [],
@@ -171,14 +184,20 @@ async function importRss(config, lists) {
     const dateRaw = (block.match(/<pubDate>([^<]+)<\/pubDate>/i) || block.match(/<updated>([^<]+)<\/updated>/i) || [])[1] || "";
     const parsed = new Date(dateRaw);
     const date = Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+    const excerpt = leadOf(description);
     list.unshift({
       id: `rss-${Date.now()}-${list.length}`,
       title: title || link,
       date,
-      excerpt: description.slice(0, 320),
+      excerpt,
+      lead: excerpt,
       url: link,
       source: "substack",
       example: false,
+      format: target === "estudos" ? "artigo" : "post",
+      theme: "estrategia",
+      status: "draft",
+      hostFullText: false,
       body: description ? [{ kind: "p", text: description }] : [],
     });
     added = true;

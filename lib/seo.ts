@@ -1,47 +1,34 @@
 import type { Metadata } from "next";
 
-import { fill, type Dictionary, type Locale } from "@/content/i18n";
+import type { Dictionary, Locale } from "@/content/i18n";
 import { site } from "@/content/site";
-import { languageAlternates, localizeHref, ogLocale } from "@/lib/i18n-path";
+import { hrefFor, type RouteKey } from "@/lib/routes";
+import { languageAlternates, ogLocale } from "@/lib/i18n-path";
 
-type PageKey =
-  | "titleAtuacao"
-  | "titleCasos"
-  | "titleEstudos"
-  | "titleBriefing"
-  | "titleLivro"
-  | "titleSobre"
-  | "titleContato";
+const keys: Record<Exclude<RouteKey, "home"> | "home", [keyof Dictionary["meta"], keyof Dictionary["meta"]]> = {
+  home: ["homeTitle", "homeDescription"],
+  practice: ["practiceTitle", "practiceDescription"],
+  method: ["methodTitle", "methodDescription"],
+  ideas: ["ideasTitle", "ideasDescription"],
+  about: ["aboutTitle", "aboutDescription"],
+  contact: ["contactTitle", "contactDescription"],
+};
 
-type DescriptionKey =
-  | "descriptionAtuacao"
-  | "descriptionCasos"
-  | "descriptionEstudos"
-  | "descriptionBriefing"
-  | "descriptionLivro"
-  | "descriptionSobre"
-  | "descriptionContato";
-
-export function pageMetadata(
-  copy: Dictionary,
-  path: `/${string}`,
-  titleKey: PageKey,
-  descriptionKey: DescriptionKey,
-  locale: Locale = "pt"
-): Metadata {
+export function pageMetadata(copy: Dictionary, key: RouteKey, locale: Locale = "pt"): Metadata {
+  const [titleKey, descriptionKey] = keys[key];
   const title = copy.meta[titleKey];
-  const description = fill(copy.meta[descriptionKey]);
-  const canonical = localizeHref(path, locale);
+  const description = copy.meta[descriptionKey];
+  const canonical = hrefFor(key, locale);
 
   return {
-    title,
+    title: key === "home" ? { absolute: title } : title,
     description,
     alternates: {
       canonical,
-      languages: languageAlternates(path),
+      languages: languageAlternates(canonical),
     },
     openGraph: {
-      title: `${title} · ${site.name}`,
+      title: key === "home" ? title : `${title} · ${site.name}`,
       description,
       url: canonical,
       locale: ogLocale[locale],
@@ -50,7 +37,7 @@ export function pageMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} · ${site.name}`,
+      title: key === "home" ? title : `${title} · ${site.name}`,
       description,
     },
   };

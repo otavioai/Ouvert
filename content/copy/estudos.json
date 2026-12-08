@@ -3,7 +3,7 @@
     "id": "estudo-1796756831713",
     "title": "Split payment: como a reforma tributária pode mudar o fluxo de caixa das empresas",
     "date": "2026-12-07",
-    "excerpt": "O recolhimento automático de IBS e CBS promete simplificar a arrecadação, mas exigirá uma revisão da gestão financeira, dos sistemas e dos processos operacionais. O impacto pode ser especialmente relevante para empresas que trabalham com margens estreitas, vendas parceladas, estoques elevados e prazos longos de recebimento.",
+    "excerpt": "A reforma tributária brasileira começa a introduzir uma mudança importante na maneira como as empresas recolhem impostos sobre o consumo.",
     "url": "https://www.linkedin.com/pulse/split-payment-como-reforma-tribut%C3%A1ria-pode-mudar-o-fluxo-berti-sh1lf/",
     "source": "linkedin",
     "example": false,
@@ -26,7 +26,7 @@
       },
       {
         "kind": "p",
-        "text": "1. O que é o split payment?\nSplit payment significa, literalmente, pagamento dividido."
+        "text": "1. O que é o split payment? Split payment significa, literalmente, pagamento dividido."
       },
       {
         "kind": "p",
@@ -62,7 +62,7 @@
       },
       {
         "kind": "p",
-        "text": "Destinação do pagamentoValorValor pago pelo consumidorR$ 1.000Tributos segregadosR$ 200Valor recebido pela empresaR$ 800"
+        "text": "Num exemplo simples, de um pagamento de R$ 1.000 feito pelo consumidor, R$ 200 seguem segregados como tributos e R$ 800 chegam à empresa."
       },
       {
         "kind": "p",
@@ -78,7 +78,7 @@
       },
       {
         "kind": "p",
-        "text": "2. Como o sistema identifica e recolhe os tributos?\nPara que a separação aconteça corretamente, será necessário integrar informações fiscais e financeiras."
+        "text": "2. Como o sistema identifica e recolhe os tributos? Para que a separação aconteça corretamente, será necessário integrar informações fiscais e financeiras."
       },
       {
         "kind": "p",
@@ -106,7 +106,7 @@
       },
       {
         "kind": "p",
-        "text": "Sistemas de gestão empresarial (ERP).\nEmissão de notas fiscais.\nPlataformas de comércio eletrônico.\nInstituições financeiras e bancos.\nAdquirentes e operadoras de cartões.\nGateways e intermediadores de pagamento.\nReceita Federal e Comitê Gestor do IBS."
+        "text": "Sistemas de gestão empresarial (ERP). Emissão de notas fiscais. Plataformas de comércio eletrônico. Instituições financeiras e bancos. Adquirentes e operadoras de cartões. Gateways e intermediadores de pagamento. Receita Federal e Comitê Gestor do IBS."
       },
       {
         "kind": "p",
@@ -118,7 +118,7 @@
       },
       {
         "kind": "p",
-        "text": "3. O principal impacto: capital de giro\nAqui está, provavelmente, uma das questões mais importantes para os gestores financeiros."
+        "text": "3. O principal impacto: capital de giro Aqui está, provavelmente, uma das questões mais importantes para os gestores financeiros."
       },
       {
         "kind": "p",
@@ -154,7 +154,7 @@
       },
       {
         "kind": "p",
-        "text": "Um exemplo prático\nImagine uma distribuidora que vende R$ 500 mil por mês."
+        "text": "Um exemplo prático Imagine uma distribuidora que vende R$ 500 mil por mês."
       },
       {
         "kind": "p",
@@ -186,11 +186,11 @@
       },
       {
         "kind": "p",
-        "text": "4. Os impactos variam conforme o setor\nEmbora o mecanismo seja o mesmo, seus efeitos financeiros podem ser bastante diferentes entre comércio, indústria e serviços."
+        "text": "4. Os impactos variam conforme o setor Embora o mecanismo seja o mesmo, seus efeitos financeiros podem ser bastante diferentes entre comércio, indústria e serviços."
       },
       {
         "kind": "p",
-        "text": "Comércio: margens estreitas e financiamento de estoques\nO comércio é particularmente sensível à disponibilidade de capital de giro."
+        "text": "Comércio: margens estreitas e financiamento de estoques O comércio é particularmente sensível à disponibilidade de capital de giro."
       },
       {
         "kind": "p",
@@ -218,7 +218,7 @@
       },
       {
         "kind": "p",
-        "text": "Indústria: ciclos longos e sincronização de créditos\nNa indústria, a questão apresenta uma complexidade adicional."
+        "text": "Indústria: ciclos longos e sincronização de créditos Na indústria, a questão apresenta uma complexidade adicional."
       },
       {
         "kind": "p",
@@ -254,7 +254,7 @@
       },
       {
         "kind": "p",
-        "text": "Serviços: atenção à estrutura de custos\nO setor de serviços apresenta uma característica particular."
+        "text": "Serviços: atenção à estrutura de custos O setor de serviços apresenta uma característica particular."
       },
       {
         "kind": "p",
@@ -282,7 +282,7 @@
       },
       {
         "kind": "p",
-        "text": "5. Comércio eletrônico: onde a complexidade operacional aumenta\nO comércio eletrônico merece atenção especial porque uma venda aparentemente simples pode envolver diversos participantes."
+        "text": "5. Comércio eletrônico: onde a complexidade operacional aumenta O comércio eletrônico merece atenção especial porque uma venda aparentemente simples pode envolver diversos participantes."
       },
       {
         "kind": "p",
@@ -378,7 +378,7 @@
       },
       {
         "kind": "p",
-        "text": "6. Créditos tributários: o outro lado da equação\nO split payment não pode ser analisado isoladamente do sistema de créditos da reforma tributária."
+        "text": "6. Créditos tributários: o outro lado da equação O split payment não pode ser analisado isoladamente do sistema de créditos da reforma tributária."
       },
       {
         "kind": "p",
@@ -426,7 +426,7 @@
       },
       {
         "kind": "p",
-        "text": "7. Onde podem surgir os maiores problemas?\nA combinação dos fatores anteriores permite identificar alguns pontos de risco."
+        "text": "7. Onde podem surgir os maiores problemas? A combinação dos fatores anteriores permite identificar alguns pontos de risco."
       },
       {
         "kind": "p",
@@ -478,7 +478,7 @@
       },
       {
         "kind": "p",
-        "text": "8. O que as empresas deveriam começar a fazer?\nA preparação para o split payment precisa envolver diferentes áreas da organização."
+        "text": "8. O que as empresas deveriam começar a fazer? A preparação para o split payment precisa envolver diferentes áreas da organização."
       },
       {
         "kind": "p",
@@ -506,7 +506,7 @@
       },
       {
         "kind": "p",
-        "text": "Qual será a necessidade de capital de giro se os tributos forem segregados na liquidação das vendas?\nQual o impacto de um aumento no prazo médio de recebimento?\nQuanto a empresa precisará financiar se houver atraso na disponibilidade de créditos?\nComo o fluxo de caixa será afetado por devoluções e cancelamentos?\nQual será o efeito de diferentes políticas de parcelamento e antecipação de recebíveis?"
+        "text": "Qual será a necessidade de capital de giro se os tributos forem segregados na liquidação das vendas? Qual o impacto de um aumento no prazo médio de recebimento? Quanto a empresa precisará financiar se houver atraso na disponibilidade de créditos? Como o fluxo de caixa será afetado por devoluções e cancelamentos? Qual será o efeito de diferentes políticas de parcelamento e antecipação de recebíveis?"
       },
       {
         "kind": "p",
@@ -522,7 +522,7 @@
       },
       {
         "kind": "p",
-        "text": "Conclusão: uma mudança tributária que exige uma nova visão financeira\nO split payment representa uma mudança importante na relação entre empresas, sistema financeiro e administração tributária."
+        "text": "Conclusão: uma mudança tributária que exige uma nova visão financeira O split payment representa uma mudança importante na relação entre empresas, sistema financeiro e administração tributária."
       },
       {
         "kind": "p",
@@ -556,7 +556,7 @@
     "i18n": {
       "en": {
         "title": "Split payment: how tax reform may change companies' cash flow",
-        "excerpt": "Automatic remittance of IBS and CBS promises to simplify tax collection, but it will require a review of financial management, systems, and operating processes. The impact may be especially relevant for companies that work with narrow margins, installment sales, high inventories, and long collection periods.",
+        "excerpt": "Brazil's tax reform is beginning to introduce an important change in the way companies remit taxes on consumption.",
         "body": [
           {
             "kind": "p",
@@ -576,7 +576,7 @@
           },
           {
             "kind": "p",
-            "text": "1. What is split payment?\nSplit payment means, literally, divided payment."
+            "text": "1. What is split payment? Split payment means, literally, divided payment."
           },
           {
             "kind": "p",
@@ -612,7 +612,7 @@
           },
           {
             "kind": "p",
-            "text": "Allocation of the paymentAmountAmount paid by the consumerR$ 1.000Segregated taxesR$ 200Amount received by the companyR$ 800"
+            "text": "In a simple example, out of a R$ 1,000 payment made by the consumer, R$ 200 stay segregated as tax and R$ 800 reach the company."
           },
           {
             "kind": "p",
@@ -628,7 +628,7 @@
           },
           {
             "kind": "p",
-            "text": "2. How does the system identify and collect the taxes?\nFor the separation to take place correctly, tax and financial information will need to be integrated."
+            "text": "2. How does the system identify and collect the taxes? For the separation to take place correctly, tax and financial information will need to be integrated."
           },
           {
             "kind": "p",
@@ -656,7 +656,7 @@
           },
           {
             "kind": "p",
-            "text": "Enterprise management systems (ERP).\nIssuance of tax invoices.\nE-commerce platforms.\nFinancial institutions and banks.\nCard acquirers and card operators.\nGateways and payment intermediaries.\nReceita Federal and Comitê Gestor do IBS."
+            "text": "Enterprise management systems (ERP). Issuance of tax invoices. E-commerce platforms. Financial institutions and banks. Card acquirers and card operators. Gateways and payment intermediaries. Receita Federal and Comitê Gestor do IBS."
           },
           {
             "kind": "p",
@@ -668,7 +668,7 @@
           },
           {
             "kind": "p",
-            "text": "3. The main impact: working capital\nThis is likely one of the most important issues for finance managers."
+            "text": "3. The main impact: working capital This is likely one of the most important issues for finance managers."
           },
           {
             "kind": "p",
@@ -704,7 +704,7 @@
           },
           {
             "kind": "p",
-            "text": "A practical example\nImagine a distributor that sells R$ 500 mil a month."
+            "text": "A practical example Imagine a distributor that sells R$ 500 mil a month."
           },
           {
             "kind": "p",
@@ -736,11 +736,11 @@
           },
           {
             "kind": "p",
-            "text": "4. The impacts vary by sector\nAlthough the mechanism is the same, its financial effects can be quite different across commerce, manufacturing, and services."
+            "text": "4. The impacts vary by sector Although the mechanism is the same, its financial effects can be quite different across commerce, manufacturing, and services."
           },
           {
             "kind": "p",
-            "text": "Commerce: narrow margins and inventory financing\nCommerce is particularly sensitive to the availability of working capital."
+            "text": "Commerce: narrow margins and inventory financing Commerce is particularly sensitive to the availability of working capital."
           },
           {
             "kind": "p",
@@ -768,7 +768,7 @@
           },
           {
             "kind": "p",
-            "text": "Manufacturing: long cycles and synchronization of credits\nIn manufacturing, the issue presents an additional degree of complexity."
+            "text": "Manufacturing: long cycles and synchronization of credits In manufacturing, the issue presents an additional degree of complexity."
           },
           {
             "kind": "p",
@@ -804,7 +804,7 @@
           },
           {
             "kind": "p",
-            "text": "Services: attention to the cost structure\nThe services sector has a particular characteristic."
+            "text": "Services: attention to the cost structure The services sector has a particular characteristic."
           },
           {
             "kind": "p",
@@ -832,7 +832,7 @@
           },
           {
             "kind": "p",
-            "text": "5. E-commerce: where operational complexity increases\nE-commerce deserves particular attention because a sale that looks simple can involve several participants."
+            "text": "5. E-commerce: where operational complexity increases E-commerce deserves particular attention because a sale that looks simple can involve several participants."
           },
           {
             "kind": "p",
@@ -928,7 +928,7 @@
           },
           {
             "kind": "p",
-            "text": "6. Tax credits: the other side of the equation\nSplit payment cannot be analyzed in isolation from the credit system of the tax reform."
+            "text": "6. Tax credits: the other side of the equation Split payment cannot be analyzed in isolation from the credit system of the tax reform."
           },
           {
             "kind": "p",
@@ -976,7 +976,7 @@
           },
           {
             "kind": "p",
-            "text": "7. Where can the largest problems arise?\nThe combination of the preceding factors makes it possible to identify a number of risk points."
+            "text": "7. Where can the largest problems arise? The combination of the preceding factors makes it possible to identify a number of risk points."
           },
           {
             "kind": "p",
@@ -1028,7 +1028,7 @@
           },
           {
             "kind": "p",
-            "text": "8. What should companies start doing?\nPreparation for split payment needs to involve different areas of the organization."
+            "text": "8. What should companies start doing? Preparation for split payment needs to involve different areas of the organization."
           },
           {
             "kind": "p",
@@ -1056,7 +1056,7 @@
           },
           {
             "kind": "p",
-            "text": "What will the working capital requirement be if taxes are segregated at the settlement of sales?\nWhat is the impact of an increase in the average collection period?\nHow much will the company need to finance if there is a delay in the availability of credits?\nHow will cash flow be affected by returns and cancellations?\nWhat will be the effect of different policies on installment sales and on anticipation of receivables?"
+            "text": "What will the working capital requirement be if taxes are segregated at the settlement of sales? What is the impact of an increase in the average collection period? How much will the company need to finance if there is a delay in the availability of credits? How will cash flow be affected by returns and cancellations? What will be the effect of different policies on installment sales and on anticipation of receivables?"
           },
           {
             "kind": "p",
@@ -1072,7 +1072,7 @@
           },
           {
             "kind": "p",
-            "text": "Conclusion: a tax change that calls for a new financial perspective\nSplit payment represents an important change in the relationship among companies, the financial system, and the tax administration."
+            "text": "Conclusion: a tax change that calls for a new financial perspective Split payment represents an important change in the relationship among companies, the financial system, and the tax administration."
           },
           {
             "kind": "p",
@@ -1102,11 +1102,12 @@
             "kind": "p",
             "text": "The question that remains for business owners and finance managers is a simple one: does your company already know how much working capital it will need in order to operate under the new tax system?"
           }
-        ]
+        ],
+        "lead": "Brazil's tax reform is beginning to introduce an important change in the way companies remit taxes on consumption."
       },
       "es": {
         "title": "Split payment: cómo la reforma tributaria puede cambiar el flujo de caja de las empresas",
-        "excerpt": "El recaudo automático del IBS y de la CBS promete simplificar la recaudación, pero exigirá una revisión de la gestión financiera, de los sistemas y de los procesos operativos. El impacto puede ser especialmente relevante para las empresas que trabajan con márgenes estrechos, ventas a plazos, inventarios elevados y plazos largos de cobro.",
+        "excerpt": "La reforma tributaria brasileña comienza a introducir un cambio importante en la forma en que las empresas ingresan los impuestos sobre el consumo.",
         "body": [
           {
             "kind": "p",
@@ -1126,7 +1127,7 @@
           },
           {
             "kind": "p",
-            "text": "1. ¿Qué es el split payment?\nSplit payment significa, literalmente, pago dividido."
+            "text": "1. ¿Qué es el split payment? Split payment significa, literalmente, pago dividido."
           },
           {
             "kind": "p",
@@ -1162,7 +1163,7 @@
           },
           {
             "kind": "p",
-            "text": "Destino del pagoValorValor pagado por el consumidorR$ 1.000Tributos segregadosR$ 200Valor recibido por la empresaR$ 800"
+            "text": "En un ejemplo simple, de un pago de R$ 1.000 hecho por el consumidor, R$ 200 quedan segregados como tributos y R$ 800 llegan a la empresa."
           },
           {
             "kind": "p",
@@ -1178,7 +1179,7 @@
           },
           {
             "kind": "p",
-            "text": "2. ¿Cómo identifica y recauda el sistema los tributos?\nPara que la separación se produzca correctamente, será necesario integrar la información fiscal y la financiera."
+            "text": "2. ¿Cómo identifica y recauda el sistema los tributos? Para que la separación se produzca correctamente, será necesario integrar la información fiscal y la financiera."
           },
           {
             "kind": "p",
@@ -1206,7 +1207,7 @@
           },
           {
             "kind": "p",
-            "text": "Sistemas de gestión empresarial (ERP).\nEmisión de facturas.\nPlataformas de comercio electrónico.\nInstituciones financieras y bancos.\nAdquirentes y operadoras de tarjetas.\nGateways e intermediarios de pago.\nReceita Federal y Comitê Gestor do IBS."
+            "text": "Sistemas de gestión empresarial (ERP). Emisión de facturas. Plataformas de comercio electrónico. Instituciones financieras y bancos. Adquirentes y operadoras de tarjetas. Gateways e intermediarios de pago. Receita Federal y Comitê Gestor do IBS."
           },
           {
             "kind": "p",
@@ -1218,7 +1219,7 @@
           },
           {
             "kind": "p",
-            "text": "3. El principal impacto: capital de trabajo\nAquí reside, probablemente, una de las cuestiones más importantes para los responsables financieros."
+            "text": "3. El principal impacto: capital de trabajo Aquí reside, probablemente, una de las cuestiones más importantes para los responsables financieros."
           },
           {
             "kind": "p",
@@ -1254,7 +1255,7 @@
           },
           {
             "kind": "p",
-            "text": "Un ejemplo práctico\nImagine una distribuidora que vende R$ 500 mil por mes."
+            "text": "Un ejemplo práctico Imagine una distribuidora que vende R$ 500 mil por mes."
           },
           {
             "kind": "p",
@@ -1286,11 +1287,11 @@
           },
           {
             "kind": "p",
-            "text": "4. Los impactos varían según el sector\nAunque el mecanismo sea el mismo, sus efectos financieros pueden ser bastante diferentes entre el comercio, la industria y los servicios."
+            "text": "4. Los impactos varían según el sector Aunque el mecanismo sea el mismo, sus efectos financieros pueden ser bastante diferentes entre el comercio, la industria y los servicios."
           },
           {
             "kind": "p",
-            "text": "Comercio: márgenes estrechos y financiamiento de inventarios\nEl comercio es particularmente sensible a la disponibilidad de capital de trabajo."
+            "text": "Comercio: márgenes estrechos y financiamiento de inventarios El comercio es particularmente sensible a la disponibilidad de capital de trabajo."
           },
           {
             "kind": "p",
@@ -1318,7 +1319,7 @@
           },
           {
             "kind": "p",
-            "text": "Industria: ciclos largos y sincronización de créditos\nEn la industria, la cuestión presenta una complejidad adicional."
+            "text": "Industria: ciclos largos y sincronización de créditos En la industria, la cuestión presenta una complejidad adicional."
           },
           {
             "kind": "p",
@@ -1354,7 +1355,7 @@
           },
           {
             "kind": "p",
-            "text": "Servicios: atención a la estructura de costos\nEl sector de servicios presenta una característica particular."
+            "text": "Servicios: atención a la estructura de costos El sector de servicios presenta una característica particular."
           },
           {
             "kind": "p",
@@ -1382,7 +1383,7 @@
           },
           {
             "kind": "p",
-            "text": "5. Comercio electrónico: donde aumenta la complejidad operativa\nEl comercio electrónico merece atención especial porque una venta aparentemente simple puede involucrar a diversos participantes."
+            "text": "5. Comercio electrónico: donde aumenta la complejidad operativa El comercio electrónico merece atención especial porque una venta aparentemente simple puede involucrar a diversos participantes."
           },
           {
             "kind": "p",
@@ -1478,7 +1479,7 @@
           },
           {
             "kind": "p",
-            "text": "6. Créditos tributarios: el otro lado de la ecuación\nEl split payment no puede analizarse de forma aislada respecto del sistema de créditos de la reforma tributaria."
+            "text": "6. Créditos tributarios: el otro lado de la ecuación El split payment no puede analizarse de forma aislada respecto del sistema de créditos de la reforma tributaria."
           },
           {
             "kind": "p",
@@ -1526,7 +1527,7 @@
           },
           {
             "kind": "p",
-            "text": "7. ¿Dónde pueden surgir los mayores problemas?\nLa combinación de los factores anteriores permite identificar algunos puntos de riesgo."
+            "text": "7. ¿Dónde pueden surgir los mayores problemas? La combinación de los factores anteriores permite identificar algunos puntos de riesgo."
           },
           {
             "kind": "p",
@@ -1578,7 +1579,7 @@
           },
           {
             "kind": "p",
-            "text": "8. ¿Qué deberían comenzar a hacer las empresas?\nLa preparación para el split payment debe involucrar a distintas áreas de la organización."
+            "text": "8. ¿Qué deberían comenzar a hacer las empresas? La preparación para el split payment debe involucrar a distintas áreas de la organización."
           },
           {
             "kind": "p",
@@ -1606,7 +1607,7 @@
           },
           {
             "kind": "p",
-            "text": "¿Cuál será la necesidad de capital de trabajo si los tributos se segregan en la liquidación de las ventas?\n¿Cuál es el impacto de un aumento en el plazo medio de cobro?\n¿Cuánto necesitará financiar la empresa si hay un retraso en la disponibilidad de los créditos?\n¿Cómo se verá afectado el flujo de caja por las devoluciones y las cancelaciones?\n¿Cuál será el efecto de distintas políticas de pago en cuotas y de anticipación de cuentas por cobrar?"
+            "text": "¿Cuál será la necesidad de capital de trabajo si los tributos se segregan en la liquidación de las ventas? ¿Cuál es el impacto de un aumento en el plazo medio de cobro? ¿Cuánto necesitará financiar la empresa si hay un retraso en la disponibilidad de los créditos? ¿Cómo se verá afectado el flujo de caja por las devoluciones y las cancelaciones? ¿Cuál será el efecto de distintas políticas de pago en cuotas y de anticipación de cuentas por cobrar?"
           },
           {
             "kind": "p",
@@ -1622,7 +1623,7 @@
           },
           {
             "kind": "p",
-            "text": "Conclusión: un cambio tributario que exige una nueva visión financiera\nEl split payment representa un cambio importante en la relación entre las empresas, el sistema financiero y la administración tributaria."
+            "text": "Conclusión: un cambio tributario que exige una nueva visión financiera El split payment representa un cambio importante en la relación entre las empresas, el sistema financiero y la administración tributaria."
           },
           {
             "kind": "p",
@@ -1652,11 +1653,12 @@
             "kind": "p",
             "text": "La pregunta que queda para los empresarios y los responsables financieros es simple: ¿su empresa ya sabe cuánto capital de trabajo necesitará para operar en el nuevo sistema tributario?"
           }
-        ]
+        ],
+        "lead": "La reforma tributaria brasileña comienza a introducir un cambio importante en la forma en que las empresas ingresan los impuestos sobre el consumo."
       },
       "fr": {
         "title": "Split payment : comment la réforme fiscale peut modifier le flux de trésorerie des entreprises",
-        "excerpt": "Le versement automatique de l'IBS et de la CBS promet de simplifier le recouvrement de l'impôt, mais il exigera une révision de la gestion financière, des systèmes et des processus opérationnels. L'impact peut être particulièrement pertinent pour les entreprises qui travaillent avec des marges étroites, des ventes à tempérament, des stocks élevés et des délais d'encaissement longs.",
+        "excerpt": "La réforme fiscale brésilienne commence à introduire un changement important dans la manière dont les entreprises versent les impôts sur la consommation.",
         "body": [
           {
             "kind": "p",
@@ -1676,7 +1678,7 @@
           },
           {
             "kind": "p",
-            "text": "1. Qu'est-ce que le split payment ?\nSplit payment signifie, littéralement, paiement divisé."
+            "text": "1. Qu'est-ce que le split payment ? Split payment signifie, littéralement, paiement divisé."
           },
           {
             "kind": "p",
@@ -1712,7 +1714,7 @@
           },
           {
             "kind": "p",
-            "text": "Affectation du paiementMontantMontant payé par le consommateurR$ 1.000Impôts isolésR$ 200Montant reçu par l'entrepriseR$ 800"
+            "text": "Dans un exemple simple, sur un paiement de 1 000 R$ fait par le consommateur, 200 R$ restent isolés comme impôts et 800 R$ parviennent à l'entreprise."
           },
           {
             "kind": "p",
@@ -1728,7 +1730,7 @@
           },
           {
             "kind": "p",
-            "text": "2. Comment le système identifie-t-il et recouvre-t-il les impôts ?\nPour que la séparation s'effectue correctement, il faudra intégrer les informations fiscales et financières."
+            "text": "2. Comment le système identifie-t-il et recouvre-t-il les impôts ? Pour que la séparation s'effectue correctement, il faudra intégrer les informations fiscales et financières."
           },
           {
             "kind": "p",
@@ -1756,7 +1758,7 @@
           },
           {
             "kind": "p",
-            "text": "Systèmes de gestion d'entreprise (ERP).\nÉmission de factures.\nPlateformes de commerce électronique.\nÉtablissements financiers et banques.\nAcquéreurs et opérateurs de cartes.\nGateways et intermédiaires de paiement.\nReceita Federal et Comitê Gestor do IBS."
+            "text": "Systèmes de gestion d'entreprise (ERP). Émission de factures. Plateformes de commerce électronique. Établissements financiers et banques. Acquéreurs et opérateurs de cartes. Gateways et intermédiaires de paiement. Receita Federal et Comitê Gestor do IBS."
           },
           {
             "kind": "p",
@@ -1768,7 +1770,7 @@
           },
           {
             "kind": "p",
-            "text": "3. L'impact principal : le fonds de roulement\nC'est, selon toute vraisemblance, l'une des questions les plus importantes pour les responsables financiers."
+            "text": "3. L'impact principal : le fonds de roulement C'est, selon toute vraisemblance, l'une des questions les plus importantes pour les responsables financiers."
           },
           {
             "kind": "p",
@@ -1804,7 +1806,7 @@
           },
           {
             "kind": "p",
-            "text": "Un exemple pratique\nImaginons un distributeur qui vend R$ 500 mil par mois."
+            "text": "Un exemple pratique Imaginons un distributeur qui vend R$ 500 mil par mois."
           },
           {
             "kind": "p",
@@ -1836,11 +1838,11 @@
           },
           {
             "kind": "p",
-            "text": "4. Les impacts varient selon le secteur\nBien que le mécanisme soit le même, ses effets financiers peuvent être très différents entre le commerce, l'industrie et les services."
+            "text": "4. Les impacts varient selon le secteur Bien que le mécanisme soit le même, ses effets financiers peuvent être très différents entre le commerce, l'industrie et les services."
           },
           {
             "kind": "p",
-            "text": "Commerce : marges étroites et financement des stocks\nLe commerce est particulièrement sensible à la disponibilité du fonds de roulement."
+            "text": "Commerce : marges étroites et financement des stocks Le commerce est particulièrement sensible à la disponibilité du fonds de roulement."
           },
           {
             "kind": "p",
@@ -1868,7 +1870,7 @@
           },
           {
             "kind": "p",
-            "text": "Industrie : cycles longs et synchronisation des crédits\nDans l'industrie, la question présente une complexité supplémentaire."
+            "text": "Industrie : cycles longs et synchronisation des crédits Dans l'industrie, la question présente une complexité supplémentaire."
           },
           {
             "kind": "p",
@@ -1904,7 +1906,7 @@
           },
           {
             "kind": "p",
-            "text": "Services : attention à la structure de coûts\nLe secteur des services présente une caractéristique particulière."
+            "text": "Services : attention à la structure de coûts Le secteur des services présente une caractéristique particulière."
           },
           {
             "kind": "p",
@@ -1932,7 +1934,7 @@
           },
           {
             "kind": "p",
-            "text": "5. Commerce électronique : là où la complexité opérationnelle augmente\nLe commerce électronique mérite une attention particulière, parce qu'une vente en apparence simple peut impliquer plusieurs participants."
+            "text": "5. Commerce électronique : là où la complexité opérationnelle augmente Le commerce électronique mérite une attention particulière, parce qu'une vente en apparence simple peut impliquer plusieurs participants."
           },
           {
             "kind": "p",
@@ -2028,7 +2030,7 @@
           },
           {
             "kind": "p",
-            "text": "6. Crédits d'impôt : l'autre versant de l'équation\nLe split payment ne peut pas être analysé isolément du système de crédits de la réforme fiscale."
+            "text": "6. Crédits d'impôt : l'autre versant de l'équation Le split payment ne peut pas être analysé isolément du système de crédits de la réforme fiscale."
           },
           {
             "kind": "p",
@@ -2076,7 +2078,7 @@
           },
           {
             "kind": "p",
-            "text": "7. Où les problèmes les plus importants peuvent-ils surgir ?\nLa combinaison des facteurs précédents permet d'identifier quelques points de risque."
+            "text": "7. Où les problèmes les plus importants peuvent-ils surgir ? La combinaison des facteurs précédents permet d'identifier quelques points de risque."
           },
           {
             "kind": "p",
@@ -2128,7 +2130,7 @@
           },
           {
             "kind": "p",
-            "text": "8. Que devraient commencer à faire les entreprises ?\nLa préparation au split payment doit impliquer différents secteurs de l'organisation."
+            "text": "8. Que devraient commencer à faire les entreprises ? La préparation au split payment doit impliquer différents secteurs de l'organisation."
           },
           {
             "kind": "p",
@@ -2156,7 +2158,7 @@
           },
           {
             "kind": "p",
-            "text": "Quel sera le besoin de fonds de roulement si les impôts sont isolés lors du règlement des ventes ?\nQuel est l'impact d'un allongement du délai moyen d'encaissement ?\nCombien l'entreprise devra-t-elle financer en cas de retard dans la disponibilité des crédits ?\nComment le flux de trésorerie sera-t-il affecté par les retours et les annulations ?\nQuel sera l'effet de différentes politiques de paiement échelonné et d'anticipation des créances ?"
+            "text": "Quel sera le besoin de fonds de roulement si les impôts sont isolés lors du règlement des ventes ? Quel est l'impact d'un allongement du délai moyen d'encaissement ? Combien l'entreprise devra-t-elle financer en cas de retard dans la disponibilité des crédits ? Comment le flux de trésorerie sera-t-il affecté par les retours et les annulations ? Quel sera l'effet de différentes politiques de paiement échelonné et d'anticipation des créances ?"
           },
           {
             "kind": "p",
@@ -2172,7 +2174,7 @@
           },
           {
             "kind": "p",
-            "text": "Conclusion : un changement fiscal qui exige une nouvelle vision financière\nLe split payment représente un changement important dans la relation entre les entreprises, le système financier et l'administration fiscale."
+            "text": "Conclusion : un changement fiscal qui exige une nouvelle vision financière Le split payment représente un changement important dans la relation entre les entreprises, le système financier et l'administration fiscale."
           },
           {
             "kind": "p",
@@ -2202,15 +2204,21 @@
             "kind": "p",
             "text": "La question qui demeure pour les dirigeants d'entreprise et les responsables financiers est simple : votre entreprise sait-elle déjà de quel fonds de roulement elle aura besoin pour fonctionner dans le nouveau système fiscal ?"
           }
-        ]
+        ],
+        "lead": "La réforme fiscale brésilienne commence à introduire un changement important dans la manière dont les entreprises versent les impôts sur la consommation."
       }
-    }
+    },
+    "lead": "A reforma tributária brasileira começa a introduzir uma mudança importante na maneira como as empresas recolhem impostos sobre o consumo.",
+    "format": "artigo",
+    "theme": "financas",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "byd-503-2026-11-09",
     "title": "BYD a 503 km/h: o que um recorde de velocidade revela sobre estratégia, tecnologia e visão de longo prazo",
     "date": "2026-11-09",
-    "excerpt": "A conquista do Yangwang U9 Xtreme vai muito além de um número impressionante. Ela ajuda a compreender como a BYD está construindo sua posição na indústria automotiva global, em um momento em que enfrenta desafios importantes em seu próprio mercado.",
+    "excerpt": "A conquista do Yangwang U9 Xtreme vai muito além de um número impressionante.",
     "url": "https://www.linkedin.com/pulse/byd-503-kmh-o-que-um-recorde-de-velocidade-revela-sobre-berti-0fl0f/",
     "source": "linkedin",
     "example": false,
@@ -2447,7 +2455,7 @@
     "i18n": {
       "en": {
         "title": "BYD at 503 km/h: what a speed record reveals about strategy, technology, and long-term vision",
-        "excerpt": "The Yangwang U9 Xtreme's achievement goes well beyond an impressive number. It helps explain how BYD is building its position in the global automotive industry at a moment when it faces significant challenges in its home market.",
+        "excerpt": "The Yangwang U9 Xtreme's achievement goes well beyond an impressive number.",
         "body": [
           {
             "kind": "p",
@@ -2677,11 +2685,12 @@
             "kind": "p",
             "text": "The question that remains is this: how many companies are investing today in the competencies that will determine their competitive position ten years from now?"
           }
-        ]
+        ],
+        "lead": "The Yangwang U9 Xtreme's achievement goes well beyond an impressive number."
       },
       "es": {
         "title": "BYD a 503 km/h: lo que un récord de velocidad revela sobre estrategia, tecnología y visión de largo plazo",
-        "excerpt": "El logro del Yangwang U9 Xtreme va mucho más allá de una cifra impresionante. Ayuda a comprender cómo BYD está construyendo su posición en la industria automotriz global, en un momento en que enfrenta desafíos importantes en su propio mercado.",
+        "excerpt": "El logro del Yangwang U9 Xtreme va mucho más allá de una cifra impresionante.",
         "body": [
           {
             "kind": "p",
@@ -2911,11 +2920,12 @@
             "kind": "p",
             "text": "La pregunta que queda es: ¿cuántas empresas están invirtiendo hoy en las competencias que determinarán su posición competitiva dentro de diez años?"
           }
-        ]
+        ],
+        "lead": "El logro del Yangwang U9 Xtreme va mucho más allá de una cifra impresionante."
       },
       "fr": {
         "title": "BYD à 503 km/h : ce qu'un record de vitesse révèle sur la stratégie, la technologie et la vision de long terme",
-        "excerpt": "La performance de la Yangwang U9 Xtreme va bien au-delà d'un chiffre impressionnant. Elle aide à comprendre comment BYD construit sa position dans l'industrie automobile mondiale, à un moment où l'entreprise fait face à des défis importants sur son propre marché.",
+        "excerpt": "La performance de la Yangwang U9 Xtreme va bien au-delà d'un chiffre impressionnant.",
         "body": [
           {
             "kind": "p",
@@ -3145,9 +3155,15 @@
             "kind": "p",
             "text": "La question qui demeure est celle-ci : combien d'entreprises investissent aujourd'hui dans les compétences qui détermineront leur position concurrentielle dans dix ans ?"
           }
-        ]
+        ],
+        "lead": "La performance de la Yangwang U9 Xtreme va bien au-delà d'un chiffre impressionnant."
       }
-    }
+    },
+    "lead": "A conquista do Yangwang U9 Xtreme vai muito além de um número impressionante.",
+    "format": "artigo",
+    "theme": "setores",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "mercedes-campeao-2026-11-01",
@@ -3692,7 +3708,8 @@
             "kind": "p",
             "text": "Because, sometimes, an organization's next great name is still only an 11-year-old boy. And someone has to have enough vision to see him."
           }
-        ]
+        ],
+        "lead": "Behind every major result there is a story that rarely appears on the podium."
       },
       "es": {
         "title": "El sueño de un niño, la apuesta de una familia y € 10 millones de Mercedes: cómo se construye un campeón",
@@ -3962,7 +3979,8 @@
             "kind": "p",
             "text": "Porque, a veces, el próximo gran nombre de una organización todavía es solo un niño de 11 años. Y alguien necesita tener visión suficiente para verlo."
           }
-        ]
+        ],
+        "lead": "Detrás de cada gran resultado hay una historia que rara vez aparece en el podio."
       },
       "fr": {
         "title": "Le rêve d'un garçon, le pari d'une famille et € 10 millions de Mercedes : comment se construit un champion",
@@ -4232,9 +4250,15 @@
             "kind": "p",
             "text": "Parce que, parfois, le prochain grand nom d'une organisation n'est encore qu'un garçon de 11 ans. Et quelqu'un doit avoir assez de vision pour le voir."
           }
-        ]
+        ],
+        "lead": "Derrière chaque grand résultat, il y a une histoire qui apparaît rarement sur le podium."
       }
-    }
+    },
+    "lead": "Existe uma história por trás de cada grande resultado que raramente aparece no pódio.",
+    "format": "artigo",
+    "theme": "setores",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "orcamento-2026-10-07",
@@ -4643,7 +4667,8 @@
             "kind": "p",
             "text": "Ouvert Estratégias Corporativas. https://www.ouvertestrategias.com.br"
           }
-        ]
+        ],
+        "lead": "A cold reading, without taking sides, drawn from the numbers and the rules of the game."
       },
       "es": {
         "title": "Cuatro años, tres escenarios: lo que la primera vuelta de 2026 decidió sobre el Presupuesto",
@@ -4845,7 +4870,8 @@
             "kind": "p",
             "text": "Ouvert Estratégias Corporativas. https://www.ouvertestrategias.com.br"
           }
-        ]
+        ],
+        "lead": "Una lectura fría, sin tomar partido, a partir de los números y de las reglas del juego."
       },
       "fr": {
         "title": "Quatre ans, trois scénarios : ce que le premier tour de 2026 a décidé sur le Budget",
@@ -5047,9 +5073,15 @@
             "kind": "p",
             "text": "Ouvert Estratégias Corporativas. https://www.ouvertestrategias.com.br"
           }
-        ]
+        ],
+        "lead": "Une lecture froide, sans prendre parti, à partir des chiffres et des règles du jeu."
       }
-    }
+    },
+    "lead": "Uma leitura fria, sem torcida, a partir de números e de regras do jogo.",
+    "format": "artigo",
+    "theme": "financas",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "ferrari-luce-2026-05-26",
@@ -5226,7 +5258,8 @@
             "kind": "p",
             "text": "But I have the impression that, in fifteen or twenty years, we will look at it the way we look today at the 959: not necessarily as the most passionate car of its time, but as one of the cars that saw earlier where the market was going."
           }
-        ]
+        ],
+        "lead": "The number of people declaring \"the end of Ferrari\" because of the Luce reminds me of several other debates in the automotive industry that have aged very badly."
       },
       "es": {
         "title": "Guste o no, ha nacido un clásico: por qué Ferrari tiene razón con la Luce",
@@ -5312,7 +5345,8 @@
             "kind": "p",
             "text": "Pero tengo la impresión de que dentro de unos quince o veinte años vamos a mirarla del mismo modo que miramos hoy el 959: no necesariamente como el más apasionante de su época, pero como uno de los autos que percibieron antes hacia dónde iba el mercado."
           }
-        ]
+        ],
+        "lead": "La cantidad de gente que decreta “el fin de Ferrari” por causa de la Luce me recuerda varias otras discusiones de la industria automotriz que envejecieron muy mal."
       },
       "fr": {
         "title": "Qu'on l'aime ou non, un classique est né : pourquoi Ferrari a raison avec la Luce",
@@ -5398,234 +5432,240 @@
             "kind": "p",
             "text": "Mais j'ai l'impression que, dans quinze ou vingt ans, nous la regarderons comme nous regardons aujourd'hui la 959 : pas nécessairement comme la plus passionnante de son époque, mais comme l'une des voitures qui ont vu plus tôt vers où le marché allait."
           }
-        ]
+        ],
+        "lead": "Le nombre de gens qui décrètent « la fin de Ferrari » à cause de la Luce me rappelle plusieurs autres débats de l'industrie automobile qui ont très mal vieilli."
       }
-    }
+    },
+    "lead": "A quantidade de gente decretando “o fim da Ferrari” por causa do Luce está me lembrando várias outras discussões da indústria automotiva que envelheceram muito mal.",
+    "format": "artigo",
+    "theme": "setores",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "iphone-2008-2026-03-11",
-    "title": "What if you had bought every iPhone since 2008?",
+    "title": "E se você tivesse comprado todos os iPhones desde 2008?",
     "date": "2026-03-11",
-    "excerpt": "In July 2008, Apple released the iPhone 3G in the United States for $599.",
+    "excerpt": "Em julho de 2008, a Apple lançou o iPhone 3G nos Estados Unidos por US$ 599.",
     "url": "https://www.linkedin.com/pulse/what-you-had-bought-every-iphone-since-2008-luis-otavio-berti-n727f/",
     "source": "linkedin",
     "example": false,
     "body": [
       {
         "kind": "p",
-        "text": "In July 2008, Apple released the iPhone 3G in the United States for $599."
+        "text": "Em julho de 2008, a Apple lançou o iPhone 3G nos Estados Unidos por US$ 599."
       },
       {
         "kind": "p",
-        "text": "At the time, it felt expensive. Today, it feels almost quaint."
+        "text": "Na época, parecia caro. Hoje, parece quase singelo."
       },
       {
         "kind": "p",
-        "text": "Since then, the iPhone has quietly become one of the most successful consumer products in history. New model after new model. New camera, faster chip, better screen. A rhythm the market learned to expect every year."
+        "text": "Desde então, o iPhone se tornou, sem alarde, um dos produtos de consumo mais bem-sucedidos da história. Modelo novo atrás de modelo novo. Câmera nova, chip mais rápido, tela melhor. Um ritmo que o mercado aprendeu a esperar todo ano."
       },
       {
         "kind": "p",
-        "text": "Seventeen years later, we’ve had 18 flagship generations."
+        "text": "Dezessete anos depois, foram 18 gerações de topo de linha."
       },
       {
         "kind": "p",
-        "text": "That rhythm inspired a simple thought experiment."
+        "text": "Esse ritmo inspirou um experimento simples."
       },
       {
         "kind": "p",
-        "text": "Imagine three different people who all lived through this same period. All three liked technology. All three had the same purchasing power."
+        "text": "Imagine três pessoas que viveram o mesmo período. As três gostavam de tecnologia. As três tinham o mesmo poder de compra."
       },
       {
         "kind": "p",
-        "text": "And, over those seventeen years, all three spent exactly the same amount of money: $14,782."
+        "text": "E, ao longo desses dezessete anos, as três gastaram exatamente a mesma quantia: US$ 14.782."
       },
       {
         "kind": "p",
-        "text": "The only difference was what they did in the years when they didn’t upgrade their phone."
+        "text": "A única diferença foi o que fizeram nos anos em que não trocaram o telefone."
       },
       {
         "kind": "p",
-        "text": "Profile 1 — The Enthusiast"
+        "text": "Perfil 1 — O entusiasta"
       },
       {
         "kind": "p",
-        "text": "This person upgraded every single time."
+        "text": "Essa pessoa trocou o aparelho todas as vezes."
       },
       {
         "kind": "p",
-        "text": "From the iPhone 3G all the way to the iPhone 17 Pro."
+        "text": "Do iPhone 3G até o iPhone 17 Pro."
       },
       {
         "kind": "p",
-        "text": "Seventeen years later, the result is simple: a beautiful device in the pocket… and $14,782 spent on hardware."
+        "text": "Dezessete anos depois, o resultado é simples: um aparelho bonito no bolso e US$ 14.782 gastos em hardware."
       },
       {
         "kind": "p",
-        "text": "Financial assets from that decision: $0"
+        "text": "Ativos financeiros dessa decisão: US$ 0."
       },
       {
         "kind": "p",
-        "text": "Profile 2 — The Balanced One"
+        "text": "Perfil 2 — O equilibrado"
       },
       {
         "kind": "p",
-        "text": "This person enjoyed technology too, but upgraded every other generation."
+        "text": "Essa pessoa também gostava de tecnologia, mas trocava a cada duas gerações."
       },
       {
         "kind": "p",
-        "text": "In the years without a new phone, the same $599 went into Apple stock (AAPL)."
+        "text": "Nos anos sem telefone novo, os mesmos US$ 599 iam para ações da Apple (AAPL)."
       },
       {
         "kind": "p",
-        "text": "Today that person is using an iPhone 16 Pro, released in 2024. Still fast. Still excellent."
+        "text": "Hoje essa pessoa usa um iPhone 16 Pro, lançado em 2024. Ainda rápido. Ainda excelente."
       },
       {
         "kind": "p",
-        "text": "Total spending: $14,782, exactly the same as the enthusiast."
+        "text": "Gasto total: US$ 14.782, exatamente o mesmo do entusiasta."
       },
       {
         "kind": "p",
-        "text": "But something else accumulated quietly in the background."
+        "text": "Mas alguma coisa foi se acumulando, em silêncio, no fundo."
       },
       {
         "kind": "p",
-        "text": "Those small, periodic investments in Apple stock are now worth about $96,766."
+        "text": "Esses investimentos pequenos e periódicos em ações da Apple valem hoje cerca de US$ 96.766."
       },
       {
         "kind": "p",
-        "text": "Profile 3 — The Patient One"
+        "text": "Perfil 3 — O paciente"
       },
       {
         "kind": "p",
-        "text": "This person upgraded every third generation."
+        "text": "Essa pessoa trocava a cada três gerações."
       },
       {
         "kind": "p",
-        "text": "In the remaining years, the money also went into AAPL."
+        "text": "Nos anos restantes, o dinheiro também ia para a AAPL."
       },
       {
         "kind": "p",
-        "text": "Today the device is an iPhone 15 Pro, released in 2023. Two generations behind the latest model. Hardly a tragedy."
+        "text": "Hoje o aparelho é um iPhone 15 Pro, lançado em 2023. Duas gerações atrás do modelo mais recente. Longe de ser uma tragédia."
       },
       {
         "kind": "p",
-        "text": "Total spending again: $14,782."
+        "text": "Gasto total, de novo: US$ 14.782."
       },
       {
         "kind": "p",
-        "text": "But the investment portfolio grew to roughly $121,161."
+        "text": "Mas a carteira de investimento cresceu para cerca de US$ 121.161."
       },
       {
         "kind": "p",
-        "text": "Same money."
+        "text": "O mesmo dinheiro."
       },
       {
         "kind": "p",
-        "text": "Three different outcomes."
+        "text": "Três resultados diferentes."
       },
       {
         "kind": "p",
-        "text": "There is one small detail that makes the story even more interesting."
+        "text": "Há um detalhe que torna a história ainda mais interessante."
       },
       {
         "kind": "p",
-        "text": "In this simulation, the largest stock purchase happens in June 2009, when Apple briefly fell to $4.28 during the global financial crisis."
+        "text": "Nesta simulação, a maior compra de ações acontece em junho de 2009, quando a Apple caiu brevemente a US$ 4,28 durante a crise financeira global."
       },
       {
         "kind": "p",
-        "text": "At that price, $599 bought roughly 140 shares."
+        "text": "A esse preço, US$ 599 compravam cerca de 140 ações."
       },
       {
         "kind": "p",
-        "text": "Those shares alone are now worth about $36,500."
+        "text": "Só essas ações valem hoje cerca de US$ 36.500."
       },
       {
         "kind": "p",
-        "text": "Almost one third of the entire portfolio of the Balanced profile."
+        "text": "Quase um terço de toda a carteira do perfil equilibrado."
       },
       {
         "kind": "p",
-        "text": "One purchase. One moment in time."
+        "text": "Uma compra. Um momento."
       },
       {
         "kind": "p",
-        "text": "The point here is not “don’t buy iPhones.”"
+        "text": "O ponto aqui não é “não compre iPhones”."
       },
       {
         "kind": "p",
-        "text": "Technology improves our lives. It connects us, makes us more productive, sometimes even delights us."
+        "text": "A tecnologia melhora a vida. Ela nos conecta, nos torna mais produtivos e, às vezes, até nos encanta."
       },
       {
         "kind": "p",
-        "text": "The real point is quieter."
+        "text": "O ponto real é mais quieto."
       },
       {
         "kind": "p",
-        "text": "Time and consistency often matter more than brilliance."
+        "text": "Tempo e consistência muitas vezes importam mais do que brilhantismo."
       },
       {
         "kind": "p",
-        "text": "The Balanced profile never tried to guess the perfect moment to invest. There was no grand strategy."
+        "text": "O perfil equilibrado nunca tentou adivinhar o momento perfeito para investir. Não havia uma grande estratégia."
       },
       {
         "kind": "p",
-        "text": "Just a simple habit:"
+        "text": "Apenas um hábito simples:"
       },
       {
         "kind": "p",
-        "text": "One cycle, buy the phone. Next cycle, invest."
+        "text": "Um ciclo, comprar o telefone. O ciclo seguinte, investir."
       },
       {
         "kind": "p",
-        "text": "Repeat."
+        "text": "Repetir."
       },
       {
         "kind": "p",
-        "text": "Unfortunately, none of us can travel back to 2009 and buy Apple shares at $4.28."
+        "text": "Infelizmente, nenhum de nós pode voltar a 2009 e comprar ações da Apple a US$ 4,28."
       },
       {
         "kind": "p",
-        "text": "But the future still works the same way the past did."
+        "text": "Mas o futuro ainda funciona como o passado funcionou."
       },
       {
         "kind": "p",
-        "text": "It is built one decision at a time."
+        "text": "Ele se constrói uma decisão de cada vez."
       },
       {
         "kind": "p",
-        "text": "Not every upgrade is necessary. Not every purchase has to happen immediately."
+        "text": "Nem toda troca é necessária. Nem toda compra precisa acontecer na hora."
       },
       {
         "kind": "p",
-        "text": "Sometimes waiting one more cycle can quietly fund a meaningful piece of the future."
+        "text": "Às vezes, esperar mais um ciclo financia, em silêncio, um pedaço relevante do futuro."
       },
       {
         "kind": "p",
-        "text": "Simulation notes"
+        "text": "Notas da simulação"
       },
       {
         "kind": "p",
-        "text": "Prices: unlocked iPhones, using the equivalent of the Pro lineup in each generation"
+        "text": "Preços: iPhones desbloqueados, usando o equivalente da linha Pro em cada geração."
       },
       {
         "kind": "p",
-        "text": "Stock prices: historical data, split-adjusted Dividends: reinvested (DRIP) since August 2012"
+        "text": "Preços das ações: dados históricos, ajustados por desdobramento. Dividendos: reinvestidos (DRIP) desde agosto de 2012."
       },
       {
         "kind": "p",
-        "text": "Reference price: AAPL $260.81 (Mar 11, 2026)"
+        "text": "Preço de referência: AAPL US$ 260,81 (11 de março de 2026)."
       },
       {
         "kind": "p",
-        "text": "Sources: Apple Investor Relations / Digrin"
+        "text": "Fontes: Apple Investor Relations / Digrin."
       },
       {
         "kind": "p",
-        "text": "This is not investment advice."
+        "text": "Isto não é recomendação de investimento."
       },
       {
         "kind": "p",
-        "text": "Just a small reminder that over long stretches of time, ordinary arithmetic can tell surprisingly powerful stories."
+        "text": "Apenas um lembrete de que, em períodos longos, a aritmética comum pode contar histórias surpreendentemente fortes."
       },
       {
         "kind": "p",
@@ -5857,7 +5897,8 @@
             "kind": "p",
             "text": "#Apple #Investing #AAPL #Technology #FinancialEducation"
           }
-        ]
+        ],
+        "lead": "In July 2008, Apple released the iPhone 3G in the United States for $599."
       },
       "es": {
         "title": "¿Y si usted hubiera comprado cada iPhone desde 2008?",
@@ -6083,7 +6124,8 @@
             "kind": "p",
             "text": "#Apple #Investing #AAPL #Technology #FinancialEducation"
           }
-        ]
+        ],
+        "lead": "En julio de 2008, Apple lanzó el iPhone 3G en Estados Unidos por $599."
       },
       "fr": {
         "title": "Et si vous aviez acheté chaque iPhone depuis 2008 ?",
@@ -6309,15 +6351,21 @@
             "kind": "p",
             "text": "#Apple #Investing #AAPL #Technology #FinancialEducation"
           }
-        ]
+        ],
+        "lead": "En juillet 2008, Apple a lancé l'iPhone 3G aux États-Unis pour $599."
       }
-    }
+    },
+    "lead": "Em julho de 2008, a Apple lançou o iPhone 3G nos Estados Unidos por US$ 599.",
+    "format": "artigo",
+    "theme": "financas",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "teatro-promessas-2025-12-05",
     "title": "O teatro das promessas na indústria automotiva: quando o contrato diz mais do que o discurso",
     "date": "2025-12-05",
-    "excerpt": "De tempos em tempos, o Brasil volta a se encantar com a ideia de uma “revolução automotiva nacional”. O roteiro é conhecido: um empreendedor carismático, um discurso patriótico inflamado, renderizações em 3D de carros futuristas (ou nem tanto) e a velha promessa de, finalmente,",
+    "excerpt": "De tempos em tempos, o Brasil volta a se encantar com a ideia de uma “revolução automotiva nacional”.",
     "url": "https://www.linkedin.com/pulse/o-teatro-das-promessas-na-ind%C3%BAstria-automotiva-quando-berti-uf28f/",
     "source": "linkedin",
     "example": false,
@@ -6366,7 +6414,7 @@
     "i18n": {
       "en": {
         "title": "The theater of promises in the automotive industry: when the contract says more than the speech",
-        "excerpt": "From time to time, Brazil falls once again under the spell of a “national automotive revolution.” The script is familiar: a charismatic entrepreneur, an inflamed patriotic speech, 3D renderings of futuristic cars (or not quite), and the old promise of, finally,",
+        "excerpt": "From time to time, Brazil falls once again under the spell of a “national automotive revolution.”",
         "body": [
           {
             "kind": "p",
@@ -6408,11 +6456,12 @@
             "kind": "p",
             "text": "Brazil does not need new stage “visionaries.” It needs entrepreneurs who understand that innovation requires method, consistency, and responsibility. Because, in the end, whoever buys a car that does not yet exist — and that looks increasingly as though it will not exist — is not investing in mobility. That buyer is purchasing an illusion."
           }
-        ]
+        ],
+        "lead": "From time to time, Brazil falls once again under the spell of a “national automotive revolution.”"
       },
       "es": {
         "title": "El teatro de las promesas en la industria automotriz: cuando el contrato dice más que el discurso",
-        "excerpt": "De tanto en tanto, Brasil vuelve a dejarse seducir por la idea de una “revolución automotriz nacional”. El guion es conocido: un emprendedor carismático, un discurso patriótico inflamado, renderizaciones en 3D de autos futuristas (o no tanto) y la vieja promesa de, finalmente,",
+        "excerpt": "De tanto en tanto, Brasil vuelve a dejarse seducir por la idea de una “revolución automotriz nacional”.",
         "body": [
           {
             "kind": "p",
@@ -6454,11 +6503,12 @@
             "kind": "p",
             "text": "Brasil no necesita nuevos “visionarios” de escenario. Necesita emprendedores que entiendan que la innovación exige método, consistencia y responsabilidad. Porque, al final, quien compra un auto que aún no existe, y que cada vez parece más que no va a existir, no está invirtiendo en movilidad. Está comprando una ilusión."
           }
-        ]
+        ],
+        "lead": "De tanto en tanto, Brasil vuelve a dejarse seducir por la idea de una “revolución automotriz nacional”."
       },
       "fr": {
         "title": "Le théâtre des promesses dans l'industrie automobile : quand le contrat en dit plus que le discours",
-        "excerpt": "De temps à autre, le Brésil se laisse de nouveau séduire par l'idée d'une « révolution automobile nationale ». Le scénario est connu : un entrepreneur charismatique, un discours patriotique enflammé, des rendus 3D de voitures futuristes (ou pas tout à fait) et la vieille promesse de, enfin,",
+        "excerpt": "De temps à autre, le Brésil se laisse de nouveau séduire par l'idée d'une « révolution automobile nationale ».",
         "body": [
           {
             "kind": "p",
@@ -6500,15 +6550,21 @@
             "kind": "p",
             "text": "Le Brésil n'a pas besoin de nouveaux « visionnaires » de scène. Il a besoin d'entrepreneurs qui comprennent que l'innovation exige de la méthode, de la constance et de la responsabilité. Parce qu'au bout du compte, celui qui achète une voiture qui n'existe pas encore — et qui semble de plus en plus ne jamais devoir exister — n'investit pas dans la mobilité. Il achète une illusion."
           }
-        ]
+        ],
+        "lead": "De temps à autre, le Brésil se laisse de nouveau séduire par l'idée d'une « révolution automobile nationale »."
       }
-    }
+    },
+    "lead": "De tempos em tempos, o Brasil volta a se encantar com a ideia de uma “revolução automotiva nacional”.",
+    "format": "artigo",
+    "theme": "setores",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "obsolescencia-ev-2025-09-25",
     "title": "A obsolescência silenciosa dos veículos elétricos",
     "date": "2025-09-25",
-    "excerpt": "Quando pensamos em veículos elétricos, a primeira associação costuma ser tecnologia de ponta, eficiência e futuro sustentável. E, de fato, eles cumprem essa promessa: são plataformas de longa durabilidade, com custos de operação e manutenção muito menores do que os carros a",
+    "excerpt": "Quando pensamos em veículos elétricos, a primeira associação costuma ser tecnologia de ponta, eficiência e futuro sustentável.",
     "url": "https://www.linkedin.com/pulse/obsolesc%C3%AAncia-silenciosa-dos-ve%C3%ADculos-el%C3%A9tricos-luis-otavio-berti-nssvf/",
     "source": "linkedin",
     "example": false,
@@ -6545,7 +6601,7 @@
     "i18n": {
       "en": {
         "title": "The silent obsolescence of electric vehicles",
-        "excerpt": "When we think of electric vehicles, the first association is usually cutting-edge technology, efficiency, and a sustainable future. And, in fact, they deliver on that promise: they are long-lasting platforms, with operating and maintenance costs much lower than those of cars running on",
+        "excerpt": "When we think of electric vehicles, the first association is usually cutting-edge technology, efficiency, and a sustainable future.",
         "body": [
           {
             "kind": "p",
@@ -6575,11 +6631,12 @@
             "kind": "p",
             "text": "#VeículosElétricos #MobilidadeSustentável #InovaçãoAutomotiva #Sustentabilidade #VolvoCars #BYD #BMW"
           }
-        ]
+        ],
+        "lead": "When we think of electric vehicles, the first association is usually cutting-edge technology, efficiency, and a sustainable future."
       },
       "es": {
         "title": "La obsolescencia silenciosa de los vehículos eléctricos",
-        "excerpt": "Cuando pensamos en vehículos eléctricos, la primera asociación suele ser tecnología de punta, eficiencia y un futuro sostenible. Y, de hecho, cumplen esa promesa: son plataformas de larga durabilidad, con costos de operación y mantenimiento mucho menores que los de los autos a",
+        "excerpt": "Cuando pensamos en vehículos eléctricos, la primera asociación suele ser tecnología de punta, eficiencia y un futuro sostenible.",
         "body": [
           {
             "kind": "p",
@@ -6609,11 +6666,12 @@
             "kind": "p",
             "text": "#VeículosElétricos #MobilidadeSustentável #InovaçãoAutomotiva #Sustentabilidade #VolvoCars #BYD #BMW"
           }
-        ]
+        ],
+        "lead": "Cuando pensamos en vehículos eléctricos, la primera asociación suele ser tecnología de punta, eficiencia y un futuro sostenible."
       },
       "fr": {
         "title": "L'obsolescence silencieuse des véhicules électriques",
-        "excerpt": "Lorsque nous pensons aux véhicules électriques, la première association est en général la technologie de pointe, l'efficacité et un avenir durable. Et, de fait, ils tiennent cette promesse : ce sont des plateformes de longue durabilité, dont les coûts d'exploitation et d'entretien sont bien inférieurs à ceux des voitures à",
+        "excerpt": "Lorsque nous pensons aux véhicules électriques, la première association est en général la technologie de pointe, l'efficacité et un avenir durable.",
         "body": [
           {
             "kind": "p",
@@ -6643,51 +6701,25 @@
             "kind": "p",
             "text": "#VeículosElétricos #MobilidadeSustentável #InovaçãoAutomotiva #Sustentabilidade #VolvoCars #BYD #BMW"
           }
-        ]
+        ],
+        "lead": "Lorsque nous pensons aux véhicules électriques, la première association est en général la technologie de pointe, l'efficacité et un avenir durable."
       }
-    }
+    },
+    "lead": "Quando pensamos em veículos elétricos, a primeira associação costuma ser tecnologia de ponta, eficiência e futuro sustentável.",
+    "format": "artigo",
+    "theme": "setores",
+    "status": "published",
+    "hostFullText": false
   },
   {
     "id": "schrodinger-venezuela-2024-08-20",
-    "title": "Schrödinger's Cat in the Venezuelan Elections",
+    "title": "O gato de Schrödinger nas eleições venezuelanas",
     "date": "2024-08-20",
-    "excerpt": "The political situation in Venezuela after the 2024 elections can be intriguingly compared to the famous thought experiment \"Schrödinger's Cat.\" Proposed by Erwin Schrödinger in the 1930s, this experiment was designed to challenge the Copenhagen interpretation of quantum",
+    "excerpt": "A situação política na Venezuela após as eleições de 2024 pode ser comparada de maneira intrigante ao famoso experimento mental do \"Gato de Schrödinger\".",
     "url": "https://www.linkedin.com/pulse/schr%C3%B6dingers-cat-venezuelan-elections-luis-otavio-berti-eq0sf/",
     "source": "linkedin",
     "example": false,
     "body": [
-      {
-        "kind": "p",
-        "text": "The political situation in Venezuela after the 2024 elections can be intriguingly compared to the famous thought experiment \"Schrödinger's Cat.\" Proposed by Erwin Schrödinger in the 1930s, this experiment was designed to challenge the Copenhagen interpretation of quantum mechanics, revealing the complexities of quantum superposition—where a system can exist in multiple states simultaneously until an observation is made. In this case, Venezuela finds itself in a paradoxical state, existing simultaneously in two opposing political realities: one in which Nicolás Maduro is legitimately re-elected, and another where the democratic process was corrupted, rendering the result illegitimate."
-      },
-      {
-        "kind": "h",
-        "text": "Elected/Not Elected: The Quantum Superposition of Legitimacy"
-      },
-      {
-        "kind": "p",
-        "text": "In Schrödinger's thought experiment, the cat inside the box is both alive and dead, depending on the state of a quantum event until an observation is made. Similarly, Venezuela in 2024 is in a state of political superposition, where Nicolás Maduro is simultaneously elected and not elected."
-      },
-      {
-        "kind": "p",
-        "text": "On one hand, the official results confirm him as the winner, with the support of some countries that recognize his victory. On the other hand, a large part of the population and several nations around the world contest the result, pointing to an election characterized by fraud, repression, and a lack of transparency."
-      },
-      {
-        "kind": "p",
-        "text": "Just as the state of the cat is resolved only when the box is opened, Maduro's status as a legitimate or illegitimate president depends on \"observation\"—or recognition—both internally and by the international community."
-      },
-      {
-        "kind": "h",
-        "text": "Democracy/Non-Democracy: The Ambiguity of the Venezuelan System"
-      },
-      {
-        "kind": "p",
-        "text": "Democracy in Venezuela finds itself in an equally ambiguous situation. In a healthy democracy, free and fair elections are the mechanism by which leaders are chosen. However, when these processes are compromised, democracy is simultaneously maintained in theory but subverted in practice. Venezuela, in this context, is both a \"democracy\" and a \"non-democracy\" at the same time—a system where the electoral process exists, but where the fundamental principles of popular representation and electoral justice are severely questioned."
-      },
-      {
-        "kind": "p",
-        "text": "Maduro's government argues that the election was a legitimate exercise of national sovereignty, using this to reinforce his position internally and externally. However, the opposition, supported by international observers and significant parts of the Venezuelan population, sees the process as a sham, a manipulation to perpetuate an authoritarian regime. This paradox reflects Schrödinger's quantum dilemma: until the \"box\" is opened—or until there is a clear resolution, whether through a new election or some other form of political arbitration—democracy in Venezuela remains in an uncertain state of both existence and non-existence."
-      },
       {
         "kind": "p",
         "text": "A situação política na Venezuela após as eleições de 2024 pode ser comparada de maneira intrigante ao famoso experimento mental do \"Gato de Schrödinger\". Proposto por Erwin Schrödinger na década de 1930, esse experimento foi concebido para desafiar a interpretação de Copenhague da mecânica quântica, revelando as complexidades da superposição quântica — onde um sistema pode existir em múltiplos estados simultaneamente até que uma observação seja feita."
@@ -6728,7 +6760,7 @@
     "i18n": {
       "en": {
         "title": "Schrödinger's Cat in the Venezuelan Elections",
-        "excerpt": "The political situation in Venezuela after the 2024 elections can be intriguingly compared to the famous thought experiment \"Schrödinger's Cat.\" Proposed by Erwin Schrödinger in the 1930s, this experiment was designed to challenge the Copenhagen interpretation of quantum",
+        "excerpt": "The political situation in Venezuela after the 2024 elections can be intriguingly compared to the famous thought experiment \"Schrödinger's Cat.\"",
         "body": [
           {
             "kind": "p",
@@ -6761,48 +6793,13 @@
           {
             "kind": "p",
             "text": "Maduro's government argues that the election was a legitimate exercise of national sovereignty, using this to reinforce his position internally and externally. However, the opposition, supported by international observers and significant parts of the Venezuelan population, sees the process as a sham, a manipulation to perpetuate an authoritarian regime. This paradox reflects Schrödinger's quantum dilemma: until the \"box\" is opened—or until there is a clear resolution, whether through a new election or some other form of political arbitration—democracy in Venezuela remains in an uncertain state of both existence and non-existence."
-          },
-          {
-            "kind": "p",
-            "text": "The political situation in Venezuela after the 2024 elections can be intriguingly compared to the famous thought experiment of “Schrödinger's Cat.” Proposed by Erwin Schrödinger in the 1930s, this experiment was designed to challenge the Copenhagen interpretation of quantum mechanics, revealing the complexities of quantum superposition—where a system can exist in multiple states simultaneously until an observation is made."
-          },
-          {
-            "kind": "p",
-            "text": "In this case, Venezuela finds itself in a paradoxical state, existing simultaneously in two opposing political realities: one in which Nicolás Maduro is legitimately re-elected, and another in which the democratic process was corrupted and the result is illegitimate."
-          },
-          {
-            "kind": "h",
-            "text": "Elected/Not Elected: The Quantum Superposition of Legitimacy"
-          },
-          {
-            "kind": "p",
-            "text": "In Schrödinger's thought experiment, the cat inside the box is, at the same time, alive and dead, depending on the state of a quantum event until an observation is carried out. In the same way, the Venezuela of 2024 is in a state of political superposition, in which Nicolás Maduro is simultaneously elected and not elected."
-          },
-          {
-            "kind": "p",
-            "text": "On one hand, the official results confirm him as the winner, with the support of some countries that recognize his victory. On the other hand, a large part of the population and various nations around the world contest the result, pointing to an election characterized by acts of fraud, repression, and a lack of transparency."
-          },
-          {
-            "kind": "p",
-            "text": "Just as the cat's state is resolved only when the box is opened, Maduro's status as a legitimate or illegitimate president depends on “observation”—or recognition—both internally and by the international community."
-          },
-          {
-            "kind": "h",
-            "text": "Democracy/Non-Democracy: The Ambiguity of the Venezuelan System"
-          },
-          {
-            "kind": "p",
-            "text": "Democracy in Venezuela finds itself in an equally ambiguous situation. In a healthy democracy, free and fair elections are the mechanism by which leaders are chosen. However, when these processes are compromised, democracy is simultaneously maintained in theory but subverted in practice. Venezuela, in this context, is a “democracy” and a “non-democracy” at the same time—a system in which the electoral process exists, but in which the fundamental principles of popular representation and electoral justice are severely questioned."
-          },
-          {
-            "kind": "p",
-            "text": "Maduro's government argues that the election was a legitimate exercise of national sovereignty, and uses this to reinforce his position internally and externally. However, the opposition, supported by international observers and significant parts of the Venezuelan population, sees the process as a sham, a manipulation to perpetuate an authoritarian regime. This paradox reflects Schrödinger's quantum dilemma: until the “box” is opened—that is, until there is a clear resolution, whether through a new election or another form of political arbitration—democracy in Venezuela remains in an uncertain state of existence and non-existence."
           }
-        ]
+        ],
+        "lead": "The political situation in Venezuela after the 2024 elections can be intriguingly compared to the famous thought experiment \"Schrödinger's Cat.\""
       },
       "es": {
         "title": "El gato de Schrödinger en las elecciones venezolanas",
-        "excerpt": "La situación política en Venezuela después de las elecciones de 2024 puede compararse de manera intrigante con el famoso experimento mental \"Schrödinger's Cat.\" Propuesto por Erwin Schrödinger en la década de 1930, este experimento fue concebido para desafiar la interpretación de Copenhague de quantum",
+        "excerpt": "La situación política en Venezuela después de las elecciones de 2024 puede compararse de manera intrigante con el famoso experimento mental “Schrödinger's Cat”.",
         "body": [
           {
             "kind": "p",
@@ -6835,48 +6832,13 @@
           {
             "kind": "p",
             "text": "El gobierno de Maduro sostiene que la elección fue un ejercicio legítimo de soberanía nacional, y se vale de ello para reforzar su posición en el plano interno y en el externo. Sin embargo, la oposición, respaldada por observadores internacionales y por partes significativas de la población venezolana, ve el proceso como una farsa, una manipulación para perpetuar un régimen autoritario. Esta paradoja refleja el dilema cuántico de Schrödinger: hasta que la “caja” se abra —o hasta que haya una resolución clara, ya sea mediante una nueva elección u otra forma de arbitraje político—, la democracia en Venezuela permanece en un estado incierto de existencia y de no existencia a la vez."
-          },
-          {
-            "kind": "p",
-            "text": "La situación política en Venezuela después de las elecciones de 2024 puede compararse de manera intrigante con el famoso experimento mental del “gato de Schrödinger”. Propuesto por Erwin Schrödinger en la década de 1930, este experimento fue concebido para desafiar la interpretación de Copenhague de la mecánica cuántica, y revela las complejidades de la superposición cuántica, en la que un sistema puede existir en múltiples estados de forma simultánea hasta que se realiza una observación."
-          },
-          {
-            "kind": "p",
-            "text": "En este caso, Venezuela se encuentra en un estado paradójico y existe de forma simultánea en dos realidades políticas opuestas: una en la cual Nicolás Maduro es legítimamente reelegido, y otra en la que el proceso democrático fue corrompido y el resultado es ilegítimo."
-          },
-          {
-            "kind": "h",
-            "text": "Elegido/No elegido: la superposición cuántica de la legitimidad"
-          },
-          {
-            "kind": "p",
-            "text": "En el experimento mental de Schrödinger, el gato dentro de la caja está, al mismo tiempo, vivo y muerto, según el estado de un evento cuántico, hasta que se realiza una observación. Del mismo modo, la Venezuela de 2024 se encuentra en un estado de superposición política, en el que Nicolás Maduro está simultáneamente elegido y no elegido."
-          },
-          {
-            "kind": "p",
-            "text": "Por un lado, los resultados oficiales lo confirman como el ganador, con el apoyo de algunos países que reconocen su victoria. Por otro lado, una gran parte de la población y diversas naciones alrededor del mundo impugnan el resultado, y señalan una elección caracterizada por fraudes, represión y falta de transparencia."
-          },
-          {
-            "kind": "p",
-            "text": "Así como el estado del gato solo se resuelve cuando la caja se abre, el estatus de Maduro como presidente legítimo o ilegítimo depende de la “observación” —o del reconocimiento— tanto en el plano interno como por parte de la comunidad internacional."
-          },
-          {
-            "kind": "h",
-            "text": "Democracia/No democracia: la ambigüedad del sistema venezolano"
-          },
-          {
-            "kind": "p",
-            "text": "La democracia en Venezuela se encuentra en una situación igualmente ambigua. En una democracia sana, las elecciones libres y justas son el mecanismo por el cual se elige a los líderes. Sin embargo, cuando esos procesos quedan comprometidos, la democracia se mantiene de forma simultánea en la teoría, pero se subvierte en la práctica. Venezuela, en este contexto, es una “democracia” y una “no democracia” al mismo tiempo: un sistema en el que el proceso electoral existe, pero en el que los principios fundamentales de la representación popular y de la justicia electoral están severamente cuestionados."
-          },
-          {
-            "kind": "p",
-            "text": "El gobierno de Maduro argumenta que la elección fue un ejercicio legítimo de soberanía nacional, y usa esto para reforzar su posición interna y externamente. Sin embargo, la oposición, apoyada por observadores internacionales y por partes significativas de la población venezolana, ve el proceso como una farsa, una manipulación para perpetuar un régimen autoritario. Esta paradoja refleja el dilema cuántico de Schrödinger: hasta que la “caja” sea abierta —es decir, hasta que haya una resolución clara, ya sea mediante una nueva elección u otra forma de arbitraje político—, la democracia en Venezuela permanece en un estado incierto de existencia y de no existencia."
           }
-        ]
+        ],
+        "lead": "La situación política en Venezuela después de las elecciones de 2024 puede compararse de manera intrigante con el famoso experimento mental “Schrödinger's Cat”."
       },
       "fr": {
         "title": "Le chat de Schrödinger dans les élections vénézuéliennes",
-        "excerpt": "La situation politique au Venezuela après les élections de 2024 peut être comparée de manière intrigante à la célèbre expérience de pensée \"Schrödinger's Cat.\" Proposée par Erwin Schrödinger dans les années 1930, cette expérience a été conçue pour remettre en cause l'interprétation de Copenhague de quantum",
+        "excerpt": "La situation politique au Venezuela après les élections de 2024 peut être comparée de manière intrigante à la célèbre expérience de pensée « Schrödinger's Cat ».",
         "body": [
           {
             "kind": "p",
@@ -6909,45 +6871,15 @@
           {
             "kind": "p",
             "text": "Le gouvernement de Maduro soutient que l'élection a été un exercice légitime de souveraineté nationale, et s'en sert pour renforcer sa position sur le plan interne comme sur le plan externe. Toutefois, l'opposition, appuyée par des observateurs internationaux et par des pans significatifs de la population vénézuélienne, voit dans le processus une mascarade, une manipulation destinée à perpétuer un régime autoritaire. Ce paradoxe reflète le dilemme quantique de Schrödinger : tant que la « boîte » n'est pas ouverte — ou tant qu'il n'y a pas de résolution claire, que ce soit par une nouvelle élection ou par une autre forme d'arbitrage politique —, la démocratie au Venezuela demeure dans un état incertain, à la fois d'existence et de non-existence."
-          },
-          {
-            "kind": "p",
-            "text": "La situation politique au Venezuela après les élections de 2024 peut être comparée de manière intrigante à la célèbre expérience de pensée du « chat de Schrödinger ». Proposée par Erwin Schrödinger dans les années 1930, cette expérience a été conçue pour remettre en cause l'interprétation de Copenhague de la mécanique quantique, en révélant les complexités de la superposition quantique — un système pouvant exister dans plusieurs états simultanément jusqu'à ce qu'une observation soit faite."
-          },
-          {
-            "kind": "p",
-            "text": "Dans ce cas, le Venezuela se trouve dans un état paradoxal et existe simultanément dans deux réalités politiques opposées : l'une dans laquelle Nicolás Maduro est légitimement réélu, et l'autre dans laquelle le processus démocratique a été corrompu et le résultat est illégitime."
-          },
-          {
-            "kind": "h",
-            "text": "Élu/Non élu : la superposition quantique de la légitimité"
-          },
-          {
-            "kind": "p",
-            "text": "Dans l'expérience de pensée de Schrödinger, le chat à l'intérieur de la boîte est, en même temps, vivant et mort, selon l'état d'un événement quantique, jusqu'à ce qu'une observation soit réalisée. De la même manière, le Venezuela de 2024 se trouve dans un état de superposition politique, où Nicolás Maduro est simultanément élu et non élu."
-          },
-          {
-            "kind": "p",
-            "text": "D'un côté, les résultats officiels le confirment comme le vainqueur, avec le soutien de certains pays qui reconnaissent sa victoire. De l'autre, une grande partie de la population et diverses nations à travers le monde contestent le résultat, en pointant une élection caractérisée par des fraudes, la répression et un manque de transparence."
-          },
-          {
-            "kind": "p",
-            "text": "De même que l'état du chat n'est résolu que lorsque la boîte est ouverte, le statut de Maduro en tant que président légitime ou illégitime dépend de l'« observation » — ou de la reconnaissance — tant en interne que de la part de la communauté internationale."
-          },
-          {
-            "kind": "h",
-            "text": "Démocratie/Non-démocratie : l'ambiguïté du système vénézuélien"
-          },
-          {
-            "kind": "p",
-            "text": "La démocratie au Venezuela se trouve dans une situation également ambiguë. Dans une démocratie saine, des élections libres et justes sont le mécanisme par lequel les dirigeants sont choisis. Cependant, lorsque ces processus sont compromis, la démocratie est simultanément maintenue en théorie, mais subvertie en pratique. Le Venezuela, dans ce contexte, est une « démocratie » et une « non-démocratie » en même temps — un système où le processus électoral existe, mais où les principes fondamentaux de la représentation populaire et de la justice électorale sont sévèrement remis en question."
-          },
-          {
-            "kind": "p",
-            "text": "Le gouvernement de Maduro soutient que l'élection a été un exercice légitime de souveraineté nationale, et s'en sert pour renforcer sa position en interne et en externe. Cependant, l'opposition, appuyée par des observateurs internationaux et par des parties significatives de la population vénézuélienne, voit le processus comme une farce, une manipulation destinée à perpétuer un régime autoritaire. Ce paradoxe reflète le dilemme quantique de Schrödinger : jusqu'à ce que la « boîte » soit ouverte — c'est-à-dire jusqu'à ce qu'il y ait une résolution claire, que ce soit par une nouvelle élection ou par une autre forme d'arbitrage politique —, la démocratie au Venezuela demeure dans un état incertain d'existence et de non-existence."
           }
-        ]
+        ],
+        "lead": "La situation politique au Venezuela après les élections de 2024 peut être comparée de manière intrigante à la célèbre expérience de pensée « Schrödinger's Cat »."
       }
-    }
+    },
+    "lead": "A situação política na Venezuela após as eleições de 2024 pode ser comparada de maneira intrigante ao famoso experimento mental do \"Gato de Schrödinger\".",
+    "format": "artigo",
+    "theme": "governanca",
+    "status": "published",
+    "hostFullText": false
   }
 ]

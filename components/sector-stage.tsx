@@ -13,7 +13,6 @@ export function SectorStage({
   label: string;
 }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const touchY = useRef<number | null>(null);
   const indexRef = useRef(0);
@@ -23,24 +22,11 @@ export function SectorStage({
     if (next < 0 || next >= sectors.length) return;
     indexRef.current = next;
     setActive(next);
-    setPaused(true);
   }
 
   function step(direction: number) {
     go(indexRef.current + direction);
   }
-
-  useEffect(() => {
-    if (paused || sectors.length < 2) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const timer = window.setInterval(() => {
-      const next = (indexRef.current + 1) % sectors.length;
-      indexRef.current = next;
-      setActive(next);
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [paused, sectors.length]);
 
   useEffect(() => {
     const el = stage.current;
@@ -52,7 +38,6 @@ export function SectorStage({
       event.preventDefault();
       indexRef.current = next;
       setActive(next);
-      setPaused(true);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
@@ -73,8 +58,6 @@ export function SectorStage({
         if (Math.abs(delta) > 40) step(delta > 0 ? 1 : -1);
         touchY.current = null;
       }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
     >
       <div className="flex gap-2 overflow-x-auto border-b border-border p-3 lg:col-span-4 lg:flex-col lg:overflow-visible lg:border-r lg:border-b-0 lg:p-4">
         {sectors.map((sector, index) => {

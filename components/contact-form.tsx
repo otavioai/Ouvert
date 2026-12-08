@@ -1,79 +1,119 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
+import formConfig from "@/content/copy/form.json";
 import type { Dictionary } from "@/content/i18n";
+import { site } from "@/content/site";
+import { track } from "@/lib/track";
 
-export function ContactForm({
-  copy,
-  email,
-}: {
-  copy: Dictionary;
-  email: string;
-}) {
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+const fieldClass =
+  "mt-2 w-full border border-border bg-transparent px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-foreground";
+
+export function ContactForm({ copy }: { copy: Dictionary }) {
+  const endpoint = formConfig.endpoint.trim();
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("nome") ?? "").trim();
-    const organization = String(data.get("organizacao") ?? "").trim();
-    const message = String(data.get("mensagem") ?? "").trim();
-    const subject = `OUVERT — ${organization || name || copy.contato.message}`;
-    const body = [message, "", name, organization].filter(Boolean).join("\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const required = ["name", "email", "challenge"];
+    if (required.some((key) => !String(data.get(key) || "").trim())) {
+      setError(copy.contact.required);
+      return;
+    }
+    track("conversation_start", { from: "form" });
+    if (!endpoint) {
+      setStatus("error");
+      setError(copy.contact.missingEndpoint);
+      return;
+    }
+    if (formConfig.accessKey.trim()) data.set("access_key", formConfig.accessKey.trim());
+    data.set("_subject", `OUVERT — ${String(data.get("company") || data.get("name") || "conversa")}`);
+    setStatus("sending");
+    setError("");
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setError(copy.contact.missingEndpoint);
+    }
   }
 
-  const fieldClass =
-    "mt-2 w-full border border-border bg-transparent px-3 py-3 text-base text-foreground outline-none transition-colors duration-150 placeholder:text-muted-foreground/70 focus:border-foreground";
-
   return (
-    <form onSubmit={onSubmit} className="max-w-xl" noValidate={false}>
-      <div>
-        <label htmlFor="nome" className="kicker text-steel">
-          {copy.contato.name}
-        </label>
-        <input
-          id="nome"
-          name="nome"
-          type="text"
-          required
-          autoComplete="name"
-          placeholder={copy.contato.namePlaceholder}
-          className={fieldClass}
-        />
+    <form className="grid gap-5" onSubmit={onSubmit} noValidate>
+      <Field label={copy.contact.name} name="name" required />
+      <Field label={copy.contact.company} name="company" />
+      <Field label={copy.contact.email} name="email" type="email" required />
+      <Field label={copy.contact.role} name="role" />
+      <label className="block">
+        <span className="kicker text-steel">
+          {copy.contact.challenge}
+          <span className="text-signal"> *</span>
+        </span>
+        <textarea name="challenge" required rows={5} className={fieldClass} />
+      </label>
+      <Field label={copy.contact.horizon} name="horizon" />
+      <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{copy.contact.lgpd}</p>
+      <div className="flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex min-h-11 items-center border border-signal bg-signal px-4 font-mono text-[11px] tracking-[0.14em] text-background uppercase hover:bg-foreground disabled:opacity-60"
+        >
+          {copy.contact.submit}
+          <span aria-hidden="true" className="ml-3">
+            →
+          </span>
+        </button>
+        {status === "sent" ? <p className="text-sm text-foreground">{copy.contact.sent}</p> : null}
+        {error ? (
+          <p className="text-sm text-foreground" role="alert">
+            {error}
+          </p>
+        ) : null}
       </div>
-      <div className="mt-6">
-        <label htmlFor="organizacao" className="kicker text-steel">
-          {copy.contato.organization}
-        </label>
-        <input
-          id="organizacao"
-          name="organizacao"
-          type="text"
-          autoComplete="organization"
-          placeholder={copy.contato.organizationPlaceholder}
-          className={fieldClass}
-        />
-      </div>
-      <div className="mt-6">
-        <label htmlFor="mensagem" className="kicker text-steel">
-          {copy.contato.message}
-        </label>
-        <textarea
-          id="mensagem"
-          name="mensagem"
-          required
-          rows={6}
-          placeholder={copy.contato.messagePlaceholder}
-          className={fieldClass}
-        />
-      </div>
-      <button
-        type="submit"
-        className="mt-8 inline-flex min-h-11 cursor-pointer items-center gap-3 border border-signal bg-signal px-4 py-2.5 font-mono text-[11px] tracking-[0.14em] text-background uppercase transition-colors duration-150 hover:bg-foreground hover:text-background"
-      >
-        {copy.contato.submit}
-        <span aria-hidden="true">→</span>
-      </button>
+      <p className="text-sm text-muted-foreground">
+        {copy.contact.mailto}{" "}
+        <a
+          href={`mailto:${site.email}`}
+          className="text-foreground underline decoration-foreground/30 underline-offset-4"
+          onClick={() => track("conversation_start", { from: "mailto" })}
+        >
+          {site.email}
+        </a>
+      </p>
     </form>
+  );
+}
+
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <label className="block">
+      <span className="kicker text-steel">
+        {label}
+        {required ? <span className="text-signal"> *</span> : null}
+      </span>
+      <input name={name} type={type} required={required} autoComplete={name === "email" ? "email" : name} className={fieldClass} />
+    </label>
   );
 }

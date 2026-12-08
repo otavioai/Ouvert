@@ -8,15 +8,13 @@ import { Container } from "@/components/container";
 import { getDictionary, navigation } from "@/content/i18n";
 import { site } from "@/content/site";
 import { normalizePath } from "@/lib/format";
-import { localizeHref, localeFromPath } from "@/lib/i18n-path";
+import { localeFromPath } from "@/lib/i18n-path";
+import { track } from "@/lib/track";
 
 export function SiteFooter() {
   const locale = localeFromPath(normalizePath(usePathname() || "/"));
   const copy = getDictionary(locale);
-  const items = navigation(copy).map((item) => ({
-    ...item,
-    href: localizeHref(item.href, locale),
-  }));
+  const items = navigation(copy, locale);
 
   return (
     <footer className="border-t border-border">
@@ -34,6 +32,9 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  onClick={() => {
+                    if (item.cta) track("conversation_start", { from: "footer" });
+                  }}
                   className="inline-flex min-h-11 items-center font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground"
                 >
                   {item.label}

@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { HomeView, homeMetadata } from "../page";
+import { HomeView } from "@/components/site-views";
+import { getDictionary } from "@/content/i18n";
+import { allPublications } from "@/content/publications";
+import { visibleFeeds } from "@/lib/feed-view";
 import { isPrefixedLocale } from "@/lib/i18n-path";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -17,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isPrefixedLocale(locale)) return {};
-  return homeMetadata(locale);
+  return pageMetadata(getDictionary(locale), "home", locale);
 }
 
 export default async function LocaleHome({
@@ -27,5 +31,5 @@ export default async function LocaleHome({
 }) {
   const { locale } = await params;
   if (!isPrefixedLocale(locale)) notFound();
-  return <HomeView locale={locale} />;
+  return <HomeView locale={locale} items={visibleFeeds(allPublications(), locale)} />;
 }

@@ -9,6 +9,8 @@ export const site = {
   person: identity.person,
   personFull: identity.personFull,
   email: identity.email,
+  phone: identity.phone,
+  whatsapp: identity.whatsapp,
   linkedin: identity.linkedin,
   linkedinLabel: identity.linkedinLabel,
   base: identity.base,
@@ -17,12 +19,10 @@ export const site = {
 } as const;
 
 export const pages = [
-  { path: "/", index: "00" },
-  { path: "/atuacao", index: "01" },
-  { path: "/casos", index: "02" },
-  { path: "/estudos", index: "03" },
-  { path: "/briefing", index: "04" },
-  { path: "/livro", index: "05" },
-  { path: "/sobre", index: "06" },
-  { path: "/contato", index: "07" },
+  { key: "home", index: "00" },
+  { key: "practice", index: "01" },
+  { key: "method", index: "02" },
+  { key: "ideas", index: "03" },
+  { key: "about", index: "04" },
+  { key: "contact", index: "05" },
 ] as const;
