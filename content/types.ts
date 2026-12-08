@@ -1,4 +1,12 @@
+import type { Locale } from "@/content/i18n";
+
 export type FeedSource = "linkedin" | "substack";
+
+export type FeedLocaleText = {
+  title?: string;
+  excerpt?: string;
+  body?: readonly FeedBlock[];
+};
 
 export type FeedBlock = {
   kind: "p" | "h";
@@ -18,6 +26,11 @@ export type FeedItem = {
   example: boolean;
   /** Full text published on the site. The url remains the original. */
   body?: readonly FeedBlock[];
+  hidden?: boolean;
+  image?: string;
+  /** True when automatic import could not read the public page. */
+  needsManual?: boolean;
+  i18n?: Partial<Record<Exclude<Locale, "pt">, FeedLocaleText>>;
 };
 
 export type Offer = {

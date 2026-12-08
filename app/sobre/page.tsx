@@ -3,23 +3,20 @@ import { SlotMedia } from "@/components/slot-media";
 import { PageHeader } from "@/components/page-header";
 import { TextLink } from "@/components/text-link";
 import { credentialNotes, credentials } from "@/content/credenciais";
-import { defaultLocale, fill, getDictionary } from "@/content/i18n";
+import { fill, getDictionary, type Locale } from "@/content/i18n";
+import { localizeHref } from "@/lib/i18n-path";
 import { recommendations } from "@/content/recomendacoes";
 import { site } from "@/content/site";
 import { visuals } from "@/content/visuals";
 import { pageMetadata } from "@/lib/seo";
 
-const copy = getDictionary();
+export const metadata = pageMetadata(getDictionary("pt"), "/sobre", "titleSobre", "descriptionSobre", "pt");
 
-export const metadata = pageMetadata(
-  copy,
-  "/sobre",
-  "titleSobre",
-  "descriptionSobre"
-);
+export default function Page() {
+  return <SobreView locale="pt" />;
+}
 
-export default function SobrePage() {
-  const locale = defaultLocale;
+export function SobreView({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const notes = credentialNotes[locale];
 
@@ -147,7 +144,7 @@ export default function SobrePage() {
             ))}
           </div>
           <div className="mt-10">
-            <TextLink href="/atuacao">{dict.nav.atuacao}</TextLink>
+            <TextLink href={localizeHref("/atuacao", locale)}>{dict.nav.atuacao}</TextLink>
           </div>
         </Container>
       </section>

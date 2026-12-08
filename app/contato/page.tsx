@@ -2,22 +2,19 @@ import { ContactForm } from "@/components/contact-form";
 import { SlotMedia } from "@/components/slot-media";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
-import { defaultLocale, getDictionary } from "@/content/i18n";
+import { getDictionary, type Locale } from "@/content/i18n";
 import { site } from "@/content/site";
 import { visuals } from "@/content/visuals";
 import { pageMetadata } from "@/lib/seo";
 
-const copy = getDictionary();
+export const metadata = pageMetadata(getDictionary("pt"), "/contato", "titleContato", "descriptionContato", "pt");
 
-export const metadata = pageMetadata(
-  copy,
-  "/contato",
-  "titleContato",
-  "descriptionContato"
-);
+export default function Page() {
+  return <ContatoView locale="pt" />;
+}
 
-export default function ContatoPage() {
-  const dict = getDictionary(defaultLocale);
+export function ContatoView({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
 
   return (
     <>

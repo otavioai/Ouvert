@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SiteShell } from "@/components/site-shell";
 import { fill, getDictionary } from "@/content/i18n";
 import { site } from "@/content/site";
+import { languageAlternates } from "@/lib/i18n-path";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   alternates: {
     canonical: "/",
-    languages: { "pt-BR": "/" },
+    languages: languageAlternates("/"),
   },
   openGraph: {
     type: "website",
@@ -83,8 +84,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang={site.locale}
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var p=location.pathname;var l=/^\\/en(\\/|$)/.test(p)?'en':/^\\/es(\\/|$)/.test(p)?'es':/^\\/fr(\\/|$)/.test(p)?'fr':'pt-BR';document.documentElement.lang=l;})();",
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script
           type="application/ld+json"

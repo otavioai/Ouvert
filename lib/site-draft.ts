@@ -1,3 +1,10 @@
+import enCopy from "@/content/copy/en.json";
+import esCopy from "@/content/copy/es.json";
+import frCopy from "@/content/copy/fr.json";
+import enPack from "@/content/copy/locales/en.json";
+import esPack from "@/content/copy/locales/es.json";
+import frPack from "@/content/copy/locales/fr.json";
+import importConfigJson from "@/content/import-config.json";
 import briefingsJson from "@/content/copy/briefings.json";
 import bookJson from "@/content/copy/book.json";
 import casesJson from "@/content/copy/cases.json";
@@ -39,6 +46,12 @@ export type SectorDraft = {
   points: string[];
 };
 
+export type FeedLocaleDraft = {
+  title: string;
+  excerpt: string;
+  bodyText: string;
+};
+
 export type FeedDraft = {
   id: string;
   title: string;
@@ -47,9 +60,25 @@ export type FeedDraft = {
   url: string;
   source: "linkedin" | "substack";
   example: boolean;
+  hidden: boolean;
+  image: string;
+  needsManual: boolean;
   body: FeedBlock[];
   bodyText: string;
   bodyEdited: boolean;
+  i18n: Record<"en" | "es" | "fr", FeedLocaleDraft>;
+};
+
+export type ContentPack = {
+  copy: typeof ptJson;
+  offers: Offer[];
+  practices: PracticeDraft[];
+  sectors: SectorDraft[];
+  credentials: { id: string; value: string; label: string; detail: string }[];
+  credentialNotes: typeof notesJson;
+  cases: CaseStudy[];
+  book: SiteDraft["book"];
+  recommendations: { name: string; url: string; quote: string }[];
 };
 
 export type SiteDraft = {
@@ -71,6 +100,8 @@ export type SiteDraft = {
   recommendations: { name: string; url: string; quote: string }[];
   estudos: FeedDraft[];
   briefings: FeedDraft[];
+  packs: Record<"en" | "es" | "fr", ContentPack>;
+  importConfig: { rssFeedUrl: string; rssTarget: "briefing" | "estudos" };
   visuals: {
     homeHero: VisualSlot;
     contatoHero: VisualSlot;
@@ -138,7 +169,25 @@ export function textToBody(text: string): FeedBlock[] {
     );
 }
 
+function emptyLocaleText(): FeedLocaleDraft {
+  return { title: "", excerpt: "", bodyText: "" };
+}
+
 function toFeedDraft(item: FeedItem): FeedDraft {
+  const i18n = {
+    en: emptyLocaleText(),
+    es: emptyLocaleText(),
+    fr: emptyLocaleText(),
+  };
+  (["en", "es", "fr"] as const).forEach((locale) => {
+    const translated = item.i18n?.[locale];
+    if (!translated) return;
+    i18n[locale] = {
+      title: translated.title || "",
+      excerpt: translated.excerpt || "",
+      bodyText: bodyToText(translated.body),
+    };
+  });
   return {
     id: item.id,
     title: item.title,
@@ -147,14 +196,33 @@ function toFeedDraft(item: FeedItem): FeedDraft {
     url: item.url,
     source: item.source,
     example: item.example,
+    hidden: Boolean(item.hidden),
+    image: item.image || "",
+    needsManual: Boolean(item.needsManual),
     body: item.body ? item.body.map((block) => ({ ...block })) : [],
     bodyText: bodyToText(item.body),
     bodyEdited: false,
+    i18n,
   };
+}
+
+function localeBody(text: string) {
+  const body = textToBody(text);
+  return body.length ? body : undefined;
 }
 
 function fromFeed(item: FeedDraft): FeedItem {
   const body = item.bodyEdited ? textToBody(item.bodyText) : item.body;
+  const i18n: FeedItem["i18n"] = {};
+  (["en", "es", "fr"] as const).forEach((locale) => {
+    const translated = item.i18n[locale];
+    if (!translated.title.trim() && !translated.excerpt.trim() && !translated.bodyText.trim()) return;
+    i18n[locale] = {
+      title: translated.title.trim(),
+      excerpt: translated.excerpt.trim(),
+      ...(translated.bodyText.trim() ? { body: localeBody(translated.bodyText) } : {}),
+    };
+  });
   return {
     id: item.id.trim() || `item-${Date.now()}`,
     title: item.title.trim() || "Sem título",
@@ -163,7 +231,11 @@ function fromFeed(item: FeedDraft): FeedItem {
     url: item.url.trim(),
     source: item.source === "substack" ? "substack" : "linkedin",
     example: item.example,
+    ...(item.hidden ? { hidden: true } : {}),
+    ...(item.image.trim() ? { image: item.image.trim() } : {}),
+    ...(item.needsManual ? { needsManual: true } : {}),
     ...(body.length ? { body } : {}),
+    ...(Object.keys(i18n).length ? { i18n } : {}),
   };
 }
 
@@ -194,6 +266,32 @@ export function initialDraft(): SiteDraft {
       repo: publishJson.repo,
       branch: publishJson.branch,
     },
+    packs: {
+      en: packFromJson(enCopy, enPack),
+      es: packFromJson(esCopy, esPack),
+      fr: packFromJson(frCopy, frPack),
+    },
+    importConfig: {
+      rssFeedUrl: importConfigJson.rssFeedUrl,
+      rssTarget: importConfigJson.rssTarget === "estudos" ? "estudos" : "briefing",
+    },
+  };
+}
+
+function packFromJson(
+  copy: typeof enCopy,
+  pack: typeof enPack
+): ContentPack {
+  return {
+    copy: structuredClone(copy),
+    offers: structuredClone(pack.offers) as Offer[],
+    practices: structuredClone(pack.practices) as PracticeDraft[],
+    sectors: structuredClone(pack.sectors) as SectorDraft[],
+    credentials: structuredClone(pack.credentials) as ContentPack["credentials"],
+    credentialNotes: structuredClone(pack.credentialNotes),
+    cases: structuredClone(pack.cases) as CaseStudy[],
+    book: structuredClone(pack.book) as ContentPack["book"],
+    recommendations: structuredClone(pack.recommendations) as ContentPack["recommendations"],
   };
 }
 
@@ -243,6 +341,11 @@ function savedShape(draft: SiteDraft) {
       branch: draft.publish.branch.trim(),
       mediaPath: publishJson.mediaPath,
     },
+    packs: draft.packs,
+    importConfig: {
+      rssFeedUrl: draft.importConfig.rssFeedUrl.trim(),
+      rssTarget: draft.importConfig.rssTarget,
+    },
   };
 }
 
@@ -277,6 +380,23 @@ export function filesToWrite(before: SiteDraft, after: SiteDraft) {
       files.push({ path: fileOf[key], text: canon(right[key]) });
     }
   });
+  (["en", "es", "fr"] as const).forEach((locale) => {
+    const beforePack = left.packs[locale];
+    const afterPack = right.packs[locale];
+    if (canon(beforePack.copy) !== canon(afterPack.copy)) {
+      files.push({ path: `content/copy/${locale}.json`, text: canon(afterPack.copy) });
+    }
+    const beforeRest = { ...beforePack, copy: undefined };
+    const afterRest = { ...afterPack, copy: undefined };
+    if (canon(beforeRest) !== canon(afterRest)) {
+      const { copy: _copy, ...rest } = afterPack;
+      void _copy;
+      files.push({ path: `content/copy/locales/${locale}.json`, text: canon(rest) });
+    }
+  });
+  if (canon(left.importConfig) !== canon(right.importConfig)) {
+    files.push({ path: "content/import-config.json", text: canon(right.importConfig) });
+  }
   return files;
 }
 
@@ -428,9 +548,17 @@ export function emptyFeed(kind: "estudo" | "briefing"): FeedDraft {
     url: "",
     source: "linkedin",
     example: false,
+    hidden: false,
+    image: "",
+    needsManual: false,
     body: [],
     bodyText: "",
     bodyEdited: true,
+    i18n: {
+      en: { title: "", excerpt: "", bodyText: "" },
+      es: { title: "", excerpt: "", bodyText: "" },
+      fr: { title: "", excerpt: "", bodyText: "" },
+    },
   };
 }
 

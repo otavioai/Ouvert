@@ -2,20 +2,18 @@ import { Container } from "@/components/container";
 import { FeedList } from "@/components/feed-list";
 import { PageHeader } from "@/components/page-header";
 import { briefings } from "@/content/briefings";
-import { defaultLocale, getDictionary } from "@/content/i18n";
+import { getDictionary, type Locale } from "@/content/i18n";
+import { visibleFeeds } from "@/lib/feed-view";
 import { pageMetadata } from "@/lib/seo";
 
-const copy = getDictionary();
+export const metadata = pageMetadata(getDictionary("pt"), "/briefing", "titleBriefing", "descriptionBriefing", "pt");
 
-export const metadata = pageMetadata(
-  copy,
-  "/briefing",
-  "titleBriefing",
-  "descriptionBriefing"
-);
+export default function Page() {
+  return <BriefingView locale="pt" />;
+}
 
-export default function BriefingPage() {
-  const dict = getDictionary(defaultLocale);
+export function BriefingView({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
 
   return (
     <>
@@ -30,7 +28,7 @@ export default function BriefingPage() {
             {dict.feed.curatedNote}
           </p>
           <div className="mt-10">
-            <FeedList items={briefings[defaultLocale]} copy={dict} mode="full" />
+            <FeedList items={visibleFeeds(briefings[locale], locale)} copy={dict} locale={locale} mode="full" />
           </div>
         </Container>
       </section>

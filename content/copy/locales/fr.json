@@ -1,0 +1,215 @@
+{
+  "offers": [
+    {
+      "id": "ai-driven-strategies",
+      "lead": true,
+      "eyebrow": "L’offre qui conduit",
+      "title": "AI Driven Strategies",
+      "summary": "Entrée dans l’IA à faible mise. Avant de dépenser, l’entreprise sait comment, combien et où l’IA crée un résultat — et où cela ne vaut pas encore. Le dessin dialogue avec la planification commerciale et de performance : consolidation, suivi, contrôle, tableaux de bord et décision, dans un flux continu.",
+      "forWho": "Pour qui veut entrer dans l’IA sans investir avant de connaître le retour.",
+      "price": null,
+      "term": null,
+      "includes": [
+        "Où l’IA crée un résultat",
+        "Comment, combien et où investir",
+        "Consolidation, suivi et contrôle",
+        "Tableaux de bord et prise de décision",
+        "Un flux continu pour améliorer le résultat"
+      ]
+    },
+    {
+      "id": "sala-de-exame",
+      "lead": false,
+      "eyebrow": "Préparation M&A",
+      "title": "Salle d’examen",
+      "summary": "Pour une fusion ou une acquisition, l’entrée d’un associé ou d’un investisseur, une succession ou un premier audit.",
+      "forWho": "Acheteur, associé, investisseur, succession ou audit en vue.",
+      "price": "R$ 35 000 à 60 000",
+      "term": "4 à 8 semaines",
+      "includes": [
+        "Relevé de ce qui échoue à l’examen",
+        "Reconstruction auditable des chiffres",
+        "Data room organisée",
+        "Répétition des questions de l’acheteur"
+      ]
+    },
+    {
+      "id": "diagnostico",
+      "lead": false,
+      "eyebrow": "Diagnostic",
+      "title": "Diagnostic financier",
+      "summary": "Budget et radiographie : revenu, coût, trésorerie et scénario en état d’être lus par un tiers.",
+      "forWho": "Ceux qui doivent clore un budget, ou un diagnostic avant de décider.",
+      "price": "R$ 12 000 à 18 000",
+      "term": "15 jours",
+      "note": "Radiographie pour les domaines viticoles : R$ 4 500 à 6 000, sur la même logique et le même délai.",
+      "includes": [
+        "Revenu par ligne",
+        "Coûts par inducteur",
+        "Trésorerie mois par mois",
+        "Trois scénarios",
+        "Un panneau et une présentation aux associés"
+      ]
+    },
+    {
+      "id": "dossie-banco",
+      "lead": false,
+      "eyebrow": "Finance",
+      "title": "Dossier pour la banque",
+      "summary": "Pour qui doit levier l’affaire, renouveler une limite, chercher du fonds de roulement ou répondre à un covenant.",
+      "forWho": "Ceux qui s’assoient avec la banque et ont besoin du dossier au format du comité.",
+      "price": "R$ 12 000 à 18 000",
+      "term": "15 jours",
+      "includes": [
+        "Projections au format du comité",
+        "Analyse de l’endettement",
+        "Un fil de négociation"
+      ]
+    },
+    {
+      "id": "cfo-vinicola",
+      "lead": false,
+      "eyebrow": "Finance · domaines",
+      "title": "Accompagnement mensuel",
+      "summary": "Finance viticole en état d’être examinée, mois après mois.",
+      "forWho": "Domaines qui ont besoin d’un accompagnement continu, pas d’un projet unique.",
+      "price": "R$ 4 500 à 6 500 / mois",
+      "term": "Mensuel",
+      "includes": ["Finance en état d’être examinée, mois après mois"]
+    }
+  ],
+  "practices": [
+    {
+      "id": "antes",
+      "index": "01",
+      "title": "Avant la dépense",
+      "text": "Montrer comment, combien et où l’IA crée un résultat. La mise reste faible jusqu’à ce que ce compte existe.",
+      "image": "/visuals/sector-finance.jpg"
+    },
+    {
+      "id": "comercial",
+      "index": "02",
+      "title": "Commercial et résultat",
+      "text": "Le plan parle au revenu, à la marge et à la trésorerie. L’outil n’entre pas détaché de la décision.",
+      "image": "/visuals/sector-agro.jpg"
+    },
+    {
+      "id": "fluxo",
+      "index": "03",
+      "title": "Flux continu",
+      "text": "Consolidation, suivi, contrôle, tableaux de bord et décision. Le cycle se répète pour améliorer le résultat.",
+      "image": "/visuals/sector-tech.jpg"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "agro",
+      "title": "Agro",
+      "image": "/visuals/sector-agro.jpg",
+      "imageAlt": "Un champ à l’aube, en lumière basse.",
+      "text": "Récolte, coût et trésorerie. L’IA entre là où elle change le chiffre, pas là où elle illustre seulement le champ.",
+      "points": ["Scénario de récolte", "Coût par inducteur", "Trésorerie avant d’automatiser"]
+    },
+    {
+      "id": "tech",
+      "title": "Tech",
+      "image": "/visuals/sector-tech.jpg",
+      "imageAlt": "Une salle de données en lumière froide.",
+      "text": "Où un modèle change le délai, le coût ou la décision — et où ce n’est encore que de la dépense.",
+      "points": ["Consolidation", "Suivi", "Un tableau de bord avant de passer à l’échelle"]
+    },
+    {
+      "id": "financas",
+      "title": "Finance",
+      "image": "/visuals/sector-finance.jpg",
+      "imageAlt": "Une salle de marché vide, la nuit.",
+      "text": "Consolidation, contrôle, et la décision qu’un tiers examinera encore.",
+      "points": ["Ce qui entre dans l’examen", "Contrôle continu", "Une décision avec une trace"]
+    },
+    {
+      "id": "auto",
+      "title": "Auto",
+      "image": "/visuals/sector-auto.jpg",
+      "imageAlt": "Une chaîne de montage sans marque, la nuit.",
+      "text": "Cycle, coût et la promesse du produit. L’IA entre dans l’opération, pas dans le discours.",
+      "points": ["Coût du cycle", "Ce que le chiffre soutient", "Où ne pas investir encore"]
+    },
+    {
+      "id": "alimentos",
+      "title": "Aliments et boissons",
+      "image": "/photos/vineyard.jpg",
+      "imageAlt": "Un vignoble, lumière de fin d’après-midi.",
+      "text": "Une verticale avec une expérience réelle et un lien avec la Serra Gaúcha. Le cas publié reste sans nom.",
+      "points": ["Marge par ligne", "Examen de vente", "Sans nom de client"]
+    }
+  ],
+  "credentials": [
+    {
+      "id": "dd",
+      "value": "17",
+      "label": "due diligences",
+      "detail": "Due diligences externes, suivies en tant que directeur Risque et Conformité."
+    },
+    {
+      "id": "panamby",
+      "value": "Panamby",
+      "label": "transformation réglementaire",
+      "detail": "Directeur Risque et Conformité chez Panamby Capital, société de gestion sous la CVM et l’Anbima, avec le comptable, le fiscal, le juridique et l’informatique sous la même direction. L’instrument de contrôle a été monté là où il n’y avait pas encore de structure pour celui qui allait vérifier."
+    },
+    {
+      "id": "votorantim",
+      "value": "Votorantim",
+      "label": "planification stratégique",
+      "detail": "Création de l’unité de planification stratégique."
+    },
+    {
+      "id": "safra",
+      "value": "R$ 1,5 md",
+      "label": "exposition sociale",
+      "detail": "Contrôles chez Safra sur cette exposition."
+    }
+  ],
+  "credentialNotes": {
+    "vertical": "Expérience dans les aliments et boissons, avec un lien avec la Serra Gaúcha.",
+    "units": "Environ cinq unités d’affaires dans un parcours de construction de la finance, du risque et de la gouvernance.",
+    "formation": "Formation : UFRGS.",
+    "languages": "Portugais langue maternelle. Anglais de niveau professionnel complet. Espagnol de niveau professionnel.",
+    "profile": "La ligne publique LinkedIn : CFO fractionné. Ancien CFO, COO et CRO d’une société de gestion.",
+    "automation": "Automatisation des processus : plus de vingt ans avant l’IA."
+  },
+  "cases": [
+    {
+      "id": "vinicola-sell-side",
+      "title": "Préparation sell-side d’un domaine viticole",
+      "classification": "Sell-side · domaine · anonymisé",
+      "fields": [
+        { "label": "Client", "value": "Non publié. Le cas sort sans nom." },
+        { "label": "Situation", "value": "Préparation du côté vendeur d’un domaine viticole pour un processus de vente." },
+        { "label": "Ce qui a été fait", "value": "[EN ATTENTE]", "pending": true },
+        { "label": "Résultat", "value": "[EN ATTENTE]", "pending": true },
+        { "label": "Délai", "value": "[EN ATTENTE]", "pending": true },
+        { "label": "Témoignage", "value": "Il n’y en a pas." },
+        { "label": "PDF", "value": "Il n’y a pas de fichier à télécharger." }
+      ]
+    }
+  ],
+  "book": {
+    "title": "Les hypothèses survivent à la décision",
+    "author": "Otávio Berti",
+    "status": "À paraître",
+    "summary": "Le livre d’Otávio Berti est en préparation. Le titre garde le critère de la maison : la décision passe ; l’hypothèse qui l’a portée reste disponible pour être mise à l’épreuve. C’est ce qui permet à une stratégie de traverser le temps.",
+    "pending": ["Éditeur [EN ATTENTE]", "Date [EN ATTENTE]", "Mode d’achat [EN ATTENTE]"]
+  },
+  "recommendations": [
+    {
+      "name": "Maria Alessandra de Oliveira Sakihara",
+      "url": "https://www.linkedin.com/in/alessandra-sakihara",
+      "quote": "J’ai eu l’occasion de travailler avec Otavio en deux temps : d’abord comme sa responsable, ensuite comme collègue. Dans les deux, il s’est distingué comme un professionnel très engagé, analytique et collaboratif. Toujours centré sur les résultats et sur la valeur créée pour l’affaire, sa vision stratégique s’accompagne d’une posture éthique, d’un sens critique et d’une excellente relation avec les personnes, ce qui en fait un point d’équilibre dans toute équipe. C’est quelqu’un en qui j’ai une confiance professionnelle, et qui contribue de façon constante à l’évolution des projets et des personnes autour de lui."
+    },
+    {
+      "name": "Fábio Maierá",
+      "url": "https://www.linkedin.com/in/fábio-maierá-a7a828b",
+      "quote": "I had the privilege of working with Luis Otavio, a highly committed and skilled professional. It was a great experience for me work with him."
+    }
+  ]
+}

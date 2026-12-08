@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 
+import { LinkedInPanel } from "@/app/admin/linkedin-panel";
 import publishConfig from "@/content/publish.json";
+import type { Locale } from "@/content/i18n";
 import type { CaseField, Offer } from "@/content/types";
 import {
   bytesToBase64,
@@ -235,6 +237,7 @@ const homeFields = [
 
 export function Editor() {
   const [page, setPage] = useState<EditorPageId>("inicio");
+  const [editLocale, setEditLocale] = useState<Locale>("pt");
   const [origin, setOrigin] = useState(initialDraft);
   const [draft, setDraft] = useState(initialDraft);
   const [token, setToken] = useState("");
@@ -247,14 +250,20 @@ export function Editor() {
 
   function patchCopy(section: string, key: string, value: string) {
     setDraft((current) => {
-      const copy = current.copy as unknown as Record<string, Record<string, string>>;
+      const source = editLocale === "pt" ? current.copy : current.packs[editLocale].copy;
+      const copy = source as unknown as Record<string, Record<string, string>>;
+      const nextCopy = {
+        ...source,
+        [section]: { ...copy[section], [key]: value },
+      };
+      if (editLocale === "pt") return { ...current, copy: nextCopy } as SiteDraft;
       return {
         ...current,
-        copy: {
-          ...current.copy,
-          [section]: { ...copy[section], [key]: value },
+        packs: {
+          ...current.packs,
+          [editLocale]: { ...current.packs[editLocale], copy: nextCopy },
         },
-      } as SiteDraft;
+      };
     });
   }
 
@@ -345,7 +354,33 @@ export function Editor() {
     return true;
   }
 
-  const copy = draft.copy as unknown as Record<string, Record<string, string>>;
+  const active =
+    editLocale === "pt"
+      ? {
+          copy: draft.copy,
+          offers: draft.offers,
+          practices: draft.practices,
+          sectors: draft.sectors,
+          credentials: draft.credentials,
+          credentialNotes: draft.credentialNotes,
+          cases: draft.cases,
+          book: draft.book,
+          recommendations: draft.recommendations,
+        }
+      : draft.packs[editLocale];
+  function setActive(patch: Partial<typeof active>) {
+    setDraft((current) => {
+      if (editLocale === "pt") return { ...current, ...patch };
+      return {
+        ...current,
+        packs: {
+          ...current.packs,
+          [editLocale]: { ...current.packs[editLocale], ...patch },
+        },
+      };
+    });
+  }
+  const copy = active.copy as unknown as Record<string, Record<string, string>>;
 
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-16">
@@ -403,6 +438,43 @@ export function Editor() {
         </details>
       </aside>
 
+      <LinkedInPanel token={token} owner={draft.publish.owner} repo={draft.publish.repo} branch={draft.publish.branch} />
+      <label className="mt-4 block">
+        <span className="kicker text-steel">URL de feed RSS para o cron diário</span>
+        <input
+          value={draft.importConfig.rssFeedUrl}
+          onChange={(event) =>
+            setDraft({ ...draft, importConfig: { ...draft.importConfig, rssFeedUrl: event.target.value } })
+          }
+          placeholder="https://"
+          className={fieldClass}
+        />
+      </label>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Vazio deixa o RSS desligado. Se houver URL, o cron diário importa itens novos sem repetir a mesma URL.
+        Grave com Publicar. O destino do feed é {draft.importConfig.rssTarget === "estudos" ? "Estudos" : "Short briefing"}.
+      </p>
+
+      <div className="mt-8 flex flex-wrap gap-2" aria-label="Idioma do texto">
+        {(["pt", "en", "es", "fr"] as const).map((code) => (
+          <button
+            key={code}
+            type="button"
+            onClick={() => setEditLocale(code)}
+            className={`min-h-11 border px-3 font-mono text-[11px] tracking-[0.14em] uppercase ${
+              editLocale === code ? "border-signal text-signal" : "border-border text-muted-foreground"
+            }`}
+          >
+            {code}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">
+        {editLocale === "pt"
+          ? "Português é o texto de base. Os outros idiomas usam o português quando o campo fica vazio."
+          : "Campos vazios neste idioma aparecem em português no site."}
+      </p>
+
       <div className="mt-8 flex flex-wrap gap-2">
         {editorPages.map((item) => (
           <button
@@ -429,30 +501,30 @@ export function Editor() {
             onFile={(file) => setFileAt(setFiles, "homeHero", file)}
           />
           <ListTitle title="Três frentes" />
-          {draft.practices.map((item, index) => (
+          {active.practices.map((item, index) => (
             <div key={item.id} className="mt-4 border border-border p-4">
-              <Field label="Título" value={item.title} onChange={(title) => updatePractice(setDraft, index, { title })} />
-              <Field label="Texto" value={item.text} multiline onChange={(text) => updatePractice(setDraft, index, { text })} />
+              <Field label="Título" value={item.title} onChange={(title) => updatePractice(setDraft, editLocale, index, { title })} />
+              <Field label="Texto" value={item.text} multiline onChange={(text) => updatePractice(setDraft, editLocale, index, { text })} />
               <SlotEditor
                 label="Imagem"
                 slot={{ kind: "image", src: item.image, alt: "" }}
                 file={files[`practice-${index}`]}
-                onChange={(slot) => updatePractice(setDraft, index, { image: slot.src })}
+                onChange={(slot) => updatePractice(setDraft, editLocale, index, { image: slot.src })}
                 onFile={(file) => setFileAt(setFiles, `practice-${index}`, file)}
               />
             </div>
           ))}
           <ListTitle title="Setores" />
-          {draft.sectors.map((item, index) => (
+          {active.sectors.map((item, index) => (
             <div key={item.id} className="mt-4 border border-border p-4">
-              <Field label="Título" value={item.title} onChange={(title) => updateSector(setDraft, index, { title })} />
-              <Field label="Texto" value={item.text} multiline onChange={(text) => updateSector(setDraft, index, { text })} />
-              <Lines label="Pontos" items={item.points} onChange={(points) => updateSector(setDraft, index, { points })} />
+              <Field label="Título" value={item.title} onChange={(title) => updateSector(setDraft, editLocale, index, { title })} />
+              <Field label="Texto" value={item.text} multiline onChange={(text) => updateSector(setDraft, editLocale, index, { text })} />
+              <Lines label="Pontos" items={item.points} onChange={(points) => updateSector(setDraft, editLocale, index, { points })} />
               <SlotEditor
                 label="Imagem"
                 slot={{ kind: "image", src: item.image, alt: item.imageAlt }}
                 file={files[`sector-${index}`]}
-                onChange={(slot) => updateSector(setDraft, index, { image: slot.src, imageAlt: slot.alt })}
+                onChange={(slot) => updateSector(setDraft, editLocale, index, { image: slot.src, imageAlt: slot.alt })}
                 onFile={(file) => setFileAt(setFiles, `sector-${index}`, file)}
               />
             </div>
@@ -482,15 +554,14 @@ export function Editor() {
             values={copy.atuacao}
             onChange={(key, value) => patchCopy("atuacao", key, value)}
           />
-          {draft.offers.map((offer, index) => (
+          {active.offers.map((offer, index) => (
             <OfferCard
               key={offer.id}
               offer={offer}
               first={index === 0}
               onChange={(patch) =>
-                setDraft({
-                  ...draft,
-                  offers: draft.offers.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)),
+                setActive({
+                  offers: active.offers.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)),
                 })
               }
             />
@@ -517,13 +588,12 @@ export function Editor() {
             onChange={(casosImage) => setDraft({ ...draft, visuals: { ...draft.visuals, casosImage } })}
             onFile={(file) => setFileAt(setFiles, "casosImage", file)}
           />
-          {draft.cases[0] ? (
+          {active.cases[0] ? (
             <CaseCard
-              item={draft.cases[0]}
+              item={active.cases[0]}
               onChange={(patch) =>
-                setDraft({
-                  ...draft,
-                  cases: draft.cases.map((item, index) => (index === 0 ? { ...item, ...patch } : item)),
+                setActive({
+                  cases: active.cases.map((item, index) => (index === 0 ? { ...item, ...patch } : item)),
                 })
               }
             />
@@ -544,6 +614,7 @@ export function Editor() {
           items={draft.estudos}
           onItems={(estudos) => setDraft({ ...draft, estudos })}
           kind="estudo"
+          locale={editLocale}
         />
       ) : null}
 
@@ -560,6 +631,7 @@ export function Editor() {
           items={draft.briefings}
           onItems={(briefings) => setDraft({ ...draft, briefings })}
           kind="briefing"
+          locale={editLocale}
         />
       ) : null}
 
@@ -578,11 +650,11 @@ export function Editor() {
             onChange={(key, value) => patchCopy("livro", key, value)}
           />
           <section className="mt-8 border border-border p-5">
-            <Field label="Título" value={draft.book.title} onChange={(title) => setDraft({ ...draft, book: { ...draft.book, title } })} />
-            <Field label="Autor" value={draft.book.author} onChange={(author) => setDraft({ ...draft, book: { ...draft.book, author } })} />
-            <Field label="Estado" value={draft.book.status} onChange={(status) => setDraft({ ...draft, book: { ...draft.book, status } })} />
-            <Field label="Texto" value={draft.book.summary} multiline onChange={(summary) => setDraft({ ...draft, book: { ...draft.book, summary } })} />
-            <Lines label="Itens pendentes" items={draft.book.pending} onChange={(pending) => setDraft({ ...draft, book: { ...draft.book, pending } })} />
+            <Field label="Título" value={active.book.title} onChange={(title) => setActive({ book: { ...active.book, title } })} />
+            <Field label="Autor" value={active.book.author} onChange={(author) => setActive({ book: { ...active.book, author } })} />
+            <Field label="Estado" value={active.book.status} onChange={(status) => setActive({ book: { ...active.book, status } })} />
+            <Field label="Texto" value={active.book.summary} multiline onChange={(summary) => setActive({ book: { ...active.book, summary } })} />
+            <Lines label="Itens pendentes" items={active.book.pending} onChange={(pending) => setActive({ book: { ...active.book, pending } })} />
           </section>
         </>
       ) : null}
@@ -626,11 +698,11 @@ export function Editor() {
             <Field label="Base" value={draft.identity.base} onChange={(base) => setDraft({ ...draft, identity: { ...draft.identity, base } })} />
           </section>
           <ListTitle title="Credencial" />
-          {draft.credentials.map((item, index) => (
+          {active.credentials.map((item, index) => (
             <div key={item.id} className="mt-4 border border-border p-4">
-              <Field label="Número ou nome" value={item.value} onChange={(value) => updateCredential(setDraft, index, { value })} />
-              <Field label="Rótulo" value={item.label} onChange={(label) => updateCredential(setDraft, index, { label })} />
-              <Field label="Texto" value={item.detail} multiline onChange={(detail) => updateCredential(setDraft, index, { detail })} />
+              <Field label="Número ou nome" value={item.value} onChange={(value) => updateCredential(setDraft, editLocale, index, { value })} />
+              <Field label="Rótulo" value={item.label} onChange={(label) => updateCredential(setDraft, editLocale, index, { label })} />
+              <Field label="Texto" value={item.detail} multiline onChange={(detail) => updateCredential(setDraft, editLocale, index, { detail })} />
             </div>
           ))}
           <section className="mt-8 border border-border p-5">
@@ -648,20 +720,20 @@ export function Editor() {
               <Field
                 key={key}
                 label={label}
-                value={draft.credentialNotes[key]}
+                value={active.credentialNotes[key]}
                 multiline
                 onChange={(value) =>
-                  setDraft({ ...draft, credentialNotes: { ...draft.credentialNotes, [key]: value } })
+                  setActive({ credentialNotes: { ...active.credentialNotes, [key]: value } })
                 }
               />
             ))}
           </section>
           <ListTitle title="Recomendações" />
-          {draft.recommendations.map((item, index) => (
+          {active.recommendations.map((item, index) => (
             <div key={item.url} className="mt-4 border border-border p-4">
-              <Field label="Nome" value={item.name} onChange={(name) => updateRecommendation(setDraft, index, { name })} />
-              <Field label="Link" value={item.url} onChange={(url) => updateRecommendation(setDraft, index, { url })} />
-              <Field label="Texto" value={item.quote} multiline onChange={(quote) => updateRecommendation(setDraft, index, { quote })} />
+              <Field label="Nome" value={item.name} onChange={(name) => updateRecommendation(setDraft, editLocale, index, { name })} />
+              <Field label="Link" value={item.url} onChange={(url) => updateRecommendation(setDraft, editLocale, index, { url })} />
+              <Field label="Texto" value={item.quote} multiline onChange={(quote) => updateRecommendation(setDraft, editLocale, index, { quote })} />
             </div>
           ))}
         </>
@@ -802,48 +874,65 @@ function setFileAt(
 
 function updatePractice(
   setDraft: React.Dispatch<React.SetStateAction<SiteDraft>>,
+  locale: "pt" | "en" | "es" | "fr",
   index: number,
   patch: Partial<SiteDraft["practices"][number]>
 ) {
-  setDraft((current) => ({
-    ...current,
-    practices: current.practices.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)),
-  }));
+  setDraft((current) => {
+    const list = (locale === "pt" ? current.practices : current.packs[locale].practices).map((item, itemIndex) =>
+      itemIndex === index ? { ...item, ...patch } : item
+    );
+    if (locale === "pt") return { ...current, practices: list };
+    return { ...current, packs: { ...current.packs, [locale]: { ...current.packs[locale], practices: list } } };
+  });
 }
 
 function updateSector(
   setDraft: React.Dispatch<React.SetStateAction<SiteDraft>>,
+  locale: "pt" | "en" | "es" | "fr",
   index: number,
   patch: Partial<SiteDraft["sectors"][number]>
 ) {
-  setDraft((current) => ({
-    ...current,
-    sectors: current.sectors.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)),
-  }));
+  setDraft((current) => {
+    const list = (locale === "pt" ? current.sectors : current.packs[locale].sectors).map((item, itemIndex) =>
+      itemIndex === index ? { ...item, ...patch } : item
+    );
+    if (locale === "pt") return { ...current, sectors: list };
+    return { ...current, packs: { ...current.packs, [locale]: { ...current.packs[locale], sectors: list } } };
+  });
 }
 
 function updateCredential(
   setDraft: React.Dispatch<React.SetStateAction<SiteDraft>>,
+  locale: "pt" | "en" | "es" | "fr",
   index: number,
   patch: Partial<SiteDraft["credentials"][number]>
 ) {
-  setDraft((current) => ({
-    ...current,
-    credentials: current.credentials.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)),
-  }));
+  setDraft((current) => {
+    const list = (locale === "pt" ? current.credentials : current.packs[locale].credentials).map((item, itemIndex) =>
+      itemIndex === index ? { ...item, ...patch } : item
+    );
+    if (locale === "pt") return { ...current, credentials: list };
+    return { ...current, packs: { ...current.packs, [locale]: { ...current.packs[locale], credentials: list } } };
+  });
 }
 
 function updateRecommendation(
   setDraft: React.Dispatch<React.SetStateAction<SiteDraft>>,
+  locale: "pt" | "en" | "es" | "fr",
   index: number,
   patch: Partial<SiteDraft["recommendations"][number]>
 ) {
-  setDraft((current) => ({
-    ...current,
-    recommendations: current.recommendations.map((item, itemIndex) =>
-      itemIndex === index ? { ...item, ...patch } : item
-    ),
-  }));
+  setDraft((current) => {
+    const list = (locale === "pt" ? current.recommendations : current.packs[locale].recommendations).map(
+      (item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)
+    );
+    if (locale === "pt") return { ...current, recommendations: list };
+    return {
+      ...current,
+      packs: { ...current.packs, [locale]: { ...current.packs[locale], recommendations: list } },
+    };
+  });
 }
 
 function applyFileTarget(draft: SiteDraft, key: string, src: string, kind: "image" | "video") {
@@ -854,11 +943,17 @@ function applyFileTarget(draft: SiteDraft, key: string, src: string, kind: "imag
   if (key.startsWith("practice-")) {
     const index = Number(key.slice("practice-".length));
     if (draft.practices[index]) draft.practices[index].image = src;
+    (["en", "es", "fr"] as const).forEach((locale) => {
+      if (draft.packs[locale].practices[index]) draft.packs[locale].practices[index].image = src;
+    });
     return;
   }
   if (key.startsWith("sector-")) {
     const index = Number(key.slice("sector-".length));
     if (draft.sectors[index]) draft.sectors[index].image = src;
+    (["en", "es", "fr"] as const).forEach((locale) => {
+      if (draft.packs[locale].sectors[index]) draft.packs[locale].sectors[index].image = src;
+    });
     return;
   }
   if (key.startsWith("media-")) {
@@ -964,6 +1059,7 @@ function FeedPage({
   items,
   onItems,
   kind,
+  locale,
 }: {
   title: string;
   fields: readonly (readonly [string, string])[];
@@ -972,6 +1068,7 @@ function FeedPage({
   items: FeedDraft[];
   onItems: (items: FeedDraft[]) => void;
   kind: "estudo" | "briefing";
+  locale: "pt" | "en" | "es" | "fr";
 }) {
   return (
     <>
@@ -985,10 +1082,22 @@ function FeedPage({
       </button>
       {items.map((item, index) => (
         <details key={item.id} className="mt-4 border border-border p-4">
-          <summary className="cursor-pointer text-base">{item.title || "Sem título"}</summary>
-          <Field label="Título" value={item.title} onChange={(value) => onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, title: value } : entry))} />
+          <summary className="cursor-pointer text-base">
+            {item.hidden ? "Oculto · " : ""}
+            {item.needsManual ? "Manual · " : ""}
+            {item.title || "Sem título"}
+          </summary>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button type="button" onClick={() => moveItem(items, index, -1, onItems)} className="font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">Subir</button>
+            <button type="button" onClick={() => moveItem(items, index, 1, onItems)} className="font-mono text-[11px] tracking-[0.12em] uppercase text-muted-foreground">Descer</button>
+          </div>
+          <label className="mt-4 flex items-center gap-3 text-sm">
+            <input type="checkbox" checked={item.hidden} onChange={(event) => onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, hidden: event.target.checked } : entry))} />
+            Ocultar no site
+          </label>
+          <Field label="Título" value={locale === "pt" ? item.title : item.i18n[locale].title} onChange={(value) => onItems(items.map((entry, entryIndex) => entryIndex === index ? patchFeedText(entry, locale, { title: value }) : entry))} />
           <Field label="Data (AAAA-MM-DD)" value={item.date} onChange={(date) => onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, date } : entry))} />
-          <Field label="Resumo" value={item.excerpt} multiline onChange={(excerpt) => onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, excerpt } : entry))} />
+          <Field label="Resumo" value={locale === "pt" ? item.excerpt : item.i18n[locale].excerpt} multiline onChange={(excerpt) => onItems(items.map((entry, entryIndex) => entryIndex === index ? patchFeedText(entry, locale, { excerpt }) : entry))} />
           <Field label="Link" value={item.url} onChange={(url) => onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, url } : entry))} />
           <label className="mt-5 block">
             <span className="kicker text-steel">Origem</span>
@@ -1005,10 +1114,10 @@ function FeedPage({
           </label>
           <Field
             label="Texto — uma linha em branco separa parágrafos; # inicia um intertítulo"
-            value={item.bodyText}
+            value={locale === "pt" ? item.bodyText : item.i18n[locale].bodyText}
             multiline
             onChange={(bodyText) =>
-              onItems(items.map((entry, entryIndex) => entryIndex === index ? { ...entry, bodyText, bodyEdited: true, body: textToBody(bodyText) } : entry))
+              onItems(items.map((entry, entryIndex) => entryIndex === index ? patchFeedText(entry, locale, { bodyText }) : entry))
             }
           />
           <button
@@ -1022,6 +1131,38 @@ function FeedPage({
       ))}
     </>
   );
+}
+
+function moveItem(items: FeedDraft[], index: number, direction: -1 | 1, onItems: (items: FeedDraft[]) => void) {
+  const next = index + direction;
+  if (next < 0 || next >= items.length) return;
+  const copy = [...items];
+  const [item] = copy.splice(index, 1);
+  copy.splice(next, 0, item);
+  onItems(copy);
+}
+
+function patchFeedText(
+  item: FeedDraft,
+  locale: "pt" | "en" | "es" | "fr",
+  patch: { title?: string; excerpt?: string; bodyText?: string }
+) {
+  if (locale === "pt") {
+    return {
+      ...item,
+      ...patch,
+      ...(patch.bodyText !== undefined
+        ? { bodyText: patch.bodyText, bodyEdited: true, body: textToBody(patch.bodyText) }
+        : {}),
+    };
+  }
+  return {
+    ...item,
+    i18n: {
+      ...item.i18n,
+      [locale]: { ...item.i18n[locale], ...patch },
+    },
+  };
 }
 
 function Gallery({

@@ -10,28 +10,31 @@ import { briefings } from "@/content/briefings";
 import { credentialNotes, credentials } from "@/content/credenciais";
 import { cases } from "@/content/casos";
 import { estudos } from "@/content/estudos";
-import { defaultLocale, fill, getDictionary } from "@/content/i18n";
+import { defaultLocale, fill, getDictionary, type Locale } from "@/content/i18n";
+import { visibleFeeds } from "@/lib/feed-view";
+import { languageAlternates, localizeHref, ogLocale } from "@/lib/i18n-path";
 import { practices, sectors } from "@/content/mapa";
 import { book } from "@/content/livro";
 import { site } from "@/content/site";
 import { visuals } from "@/content/visuals";
 import { mergeFeeds, loadSubstackItems } from "@/lib/feeds";
 
-const copy = getDictionary();
-const description = fill(copy.meta.description);
-
-export const metadata: Metadata = {
+export function homeMetadata(locale: Locale = "pt"): Metadata {
+  const copy = getDictionary(locale);
+  const description = fill(copy.meta.description);
+  const canonical = localizeHref("/", locale);
+  return {
   title: { absolute: copy.meta.titleDefault },
   description,
   alternates: {
-    canonical: "/",
-    languages: { "pt-BR": "/" },
+    canonical,
+    languages: languageAlternates("/"),
   },
   openGraph: {
     title: copy.meta.titleDefault,
     description,
-    url: "/",
-    locale: site.ogLocale,
+    url: canonical,
+    locale: ogLocale[locale],
     type: "website",
     siteName: site.legalName,
   },
@@ -40,16 +43,22 @@ export const metadata: Metadata = {
     title: copy.meta.titleDefault,
     description,
   },
-};
+  };
+}
 
-export default async function HomePage() {
-  const locale = defaultLocale;
+export const metadata = homeMetadata("pt");
+
+export default function Page() {
+  return <HomeView locale="pt" />;
+}
+
+export async function HomeView({ locale = defaultLocale }: { locale?: Locale }) {
   const dict = getDictionary(locale);
-  const posts = briefings[locale];
-  const articles = mergeFeeds(estudos[locale], await loadSubstackItems()).slice(
-    0,
-    3
-  );
+  const posts = visibleFeeds(briefings[locale], locale);
+  const articles = visibleFeeds(
+    mergeFeeds(estudos[locale], await loadSubstackItems()),
+    locale
+  ).slice(0, 3);
   const dossier = cases[locale][0];
   const volume = book[locale];
 
@@ -81,8 +90,7 @@ export default async function HomePage() {
           <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
             <div className="lg:col-span-8">
               <h1 className="type-display max-w-full text-[2.6rem] whitespace-pre-line sm:text-6xl lg:text-7xl">
-                {dict.home.title.replace(/\s*tempo\.$/, "")}{" "}
-                <span className="text-signal">tempo.</span>
+                <AccentTitle title={dict.home.title} />
               </h1>
               <span className="mt-8 block h-px w-16 bg-signal" aria-hidden="true" />
             </div>
@@ -95,10 +103,10 @@ export default async function HomePage() {
                 {dict.home.byline}
               </p>
               <div className="mt-8 flex flex-col gap-3">
-                <TextLink href="/atuacao" tone="solid">
+                <TextLink href={localizeHref("/atuacao", locale)} tone="solid">
                   {dict.home.ctaAtuacao}
                 </TextLink>
-                <TextLink href="/contato">{dict.home.ctaContato}</TextLink>
+                <TextLink href={localizeHref("/contato", locale)}>{dict.home.ctaContato}</TextLink>
               </div>
             </div>
           </div>
@@ -179,7 +187,7 @@ export default async function HomePage() {
               {dict.home.atuacaoLede}
             </p>
             <div className="mt-8">
-              <TextLink href="/atuacao">{dict.home.atuacaoLink}</TextLink>
+              <TextLink href={localizeHref("/atuacao", locale)}>{dict.home.atuacaoLink}</TextLink>
             </div>
           </div>
           <div className="lg:col-span-7 lg:pt-8">
@@ -209,7 +217,7 @@ export default async function HomePage() {
               {dict.home.caseLede}
             </p>
             <div className="mt-8">
-              <TextLink href="/casos">{dict.home.caseLink}</TextLink>
+              <TextLink href={localizeHref("/casos", locale)}>{dict.home.caseLink}</TextLink>
             </div>
           </div>
           {dossier ? (
@@ -252,11 +260,11 @@ export default async function HomePage() {
               </p>
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
-              <TextLink href="/estudos">{dict.home.studyLink}</TextLink>
+              <TextLink href={localizeHref("/estudos", locale)}>{dict.home.studyLink}</TextLink>
             </div>
           </div>
           <div className="mt-10">
-            <FeedList items={articles} copy={dict} anchorBase="/estudos" />
+            <FeedList items={articles} copy={dict} locale={locale} anchorBase={localizeHref("/estudos", locale)} />
           </div>
         </Container>
       </section>
@@ -277,11 +285,11 @@ export default async function HomePage() {
               </p>
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
-              <TextLink href="/briefing">{dict.home.briefLink}</TextLink>
+              <TextLink href={localizeHref("/briefing", locale)}>{dict.home.briefLink}</TextLink>
             </div>
           </div>
           <div className="mt-10">
-            <FeedList items={posts.slice(0, 3)} copy={dict} anchorBase="/briefing" />
+            <FeedList items={posts.slice(0, 3)} copy={dict} locale={locale} anchorBase={localizeHref("/briefing", locale)} />
           </div>
         </Container>
       </section>
@@ -305,7 +313,7 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="lg:col-span-4 lg:justify-self-end">
-            <TextLink href="/livro">{dict.home.bookLink}</TextLink>
+            <TextLink href={localizeHref("/livro", locale)}>{dict.home.bookLink}</TextLink>
           </div>
         </Container>
       </section>
@@ -324,7 +332,7 @@ export default async function HomePage() {
               {dict.home.aboutLede}
             </p>
             <div className="mt-8">
-              <TextLink href="/sobre">{dict.home.aboutLink}</TextLink>
+              <TextLink href={localizeHref("/sobre", locale)}>{dict.home.aboutLink}</TextLink>
             </div>
           </div>
           <div className="border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
@@ -342,11 +350,22 @@ export default async function HomePage() {
               {site.email}
             </a>
             <div className="mt-8">
-              <TextLink href="/contato">{dict.home.contactLink}</TextLink>
+              <TextLink href={localizeHref("/contato", locale)}>{dict.home.contactLink}</TextLink>
             </div>
           </div>
         </Container>
       </section>
+    </>
+  );
+}
+
+function AccentTitle({ title }: { title: string }) {
+  const match = title.replace(/\s+$/, "").match(/^([\s\S]*\s)(\S+)$/);
+  if (!match) return <>{title}</>;
+  return (
+    <>
+      {match[1]}
+      <span className="text-signal">{match[2]}</span>
     </>
   );
 }

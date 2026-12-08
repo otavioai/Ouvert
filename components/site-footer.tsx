@@ -1,13 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { Container } from "@/components/container";
-import { defaultLocale, getDictionary, navigation } from "@/content/i18n";
+import { getDictionary, navigation } from "@/content/i18n";
 import { site } from "@/content/site";
+import { normalizePath } from "@/lib/format";
+import { localizeHref, localeFromPath } from "@/lib/i18n-path";
 
 export function SiteFooter() {
-  const copy = getDictionary(defaultLocale);
-  const items = navigation(copy);
+  const locale = localeFromPath(normalizePath(usePathname() || "/"));
+  const copy = getDictionary(locale);
+  const items = navigation(copy).map((item) => ({
+    ...item,
+    href: localizeHref(item.href, locale),
+  }));
 
   return (
     <footer className="border-t border-border">

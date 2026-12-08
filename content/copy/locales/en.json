@@ -1,0 +1,215 @@
+{
+  "offers": [
+    {
+      "id": "ai-driven-strategies",
+      "lead": true,
+      "eyebrow": "The offer that leads",
+      "title": "AI Driven Strategies",
+      "summary": "Entry into AI at a low outlay. Before spending, the company knows how, how much, and where AI creates results — and where it is not yet worth it. The design sits with commercial and performance planning: consolidation, tracking, control, dashboards, and decisions, in a continuous flow.",
+      "forWho": "For those who want to enter AI without investing before they know the return.",
+      "price": null,
+      "term": null,
+      "includes": [
+        "Where AI creates results",
+        "How, how much, and where to invest",
+        "Consolidation, tracking, and control",
+        "Dashboards and decision-making",
+        "A continuous flow to improve the result"
+      ]
+    },
+    {
+      "id": "sala-de-exame",
+      "lead": false,
+      "eyebrow": "M&A preparation",
+      "title": "Examination room",
+      "summary": "For a merger or acquisition, the entry of a partner or investor, succession, or a first audit.",
+      "forWho": "A buyer, partner, investor, succession, or an audit in sight.",
+      "price": "R$ 35,000 to 60,000",
+      "term": "4 to 8 weeks",
+      "includes": [
+        "A survey of what fails the exam",
+        "An auditable reconstruction of the numbers",
+        "An organized data room",
+        "A rehearsal of the buyer’s questions"
+      ]
+    },
+    {
+      "id": "diagnostico",
+      "lead": false,
+      "eyebrow": "Diagnosis",
+      "title": "Financial diagnosis",
+      "summary": "Budget and X-ray: revenue, cost, cash, and scenarios fit to be read by a third party.",
+      "forWho": "Those who need to close a budget, or a diagnosis before deciding.",
+      "price": "R$ 12,000 to 18,000",
+      "term": "15 days",
+      "note": "X-ray for wineries: R$ 4,500 to 6,000, on the same logic and the same timing.",
+      "includes": [
+        "Revenue by line",
+        "Costs by driver",
+        "Cash month by month",
+        "Three scenarios",
+        "A panel and a presentation to the partners"
+      ]
+    },
+    {
+      "id": "dossie-banco",
+      "lead": false,
+      "eyebrow": "Finance",
+      "title": "Dossier for the bank",
+      "summary": "For those who need to leverage the business, renew a limit, seek working capital, or answer a covenant.",
+      "forWho": "Those who sit with the bank and need the material in the committee’s format.",
+      "price": "R$ 12,000 to 18,000",
+      "term": "15 days",
+      "includes": [
+        "Projections in committee format",
+        "Debt analysis",
+        "A negotiation script"
+      ]
+    },
+    {
+      "id": "cfo-vinicola",
+      "lead": false,
+      "eyebrow": "Finance · wineries",
+      "title": "Monthly accompaniment",
+      "summary": "Winery finance in a condition to be examined, month by month.",
+      "forWho": "Wineries that need continuous accompaniment, not a one-off project.",
+      "price": "R$ 4,500 to 6,500 / month",
+      "term": "Monthly",
+      "includes": ["Finance in a condition to be examined, month by month"]
+    }
+  ],
+  "practices": [
+    {
+      "id": "antes",
+      "index": "01",
+      "title": "Before the spend",
+      "text": "Show how, how much, and where AI creates results. The outlay stays low until that account exists.",
+      "image": "/visuals/sector-finance.jpg"
+    },
+    {
+      "id": "comercial",
+      "index": "02",
+      "title": "Commercial and result",
+      "text": "The plan speaks to revenue, margin, and cash. The tool does not enter loose from the decision.",
+      "image": "/visuals/sector-agro.jpg"
+    },
+    {
+      "id": "fluxo",
+      "index": "03",
+      "title": "Continuous flow",
+      "text": "Consolidation, tracking, control, dashboards, and decisions. The cycle repeats to improve the result.",
+      "image": "/visuals/sector-tech.jpg"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "agro",
+      "title": "Agribusiness",
+      "image": "/visuals/sector-agro.jpg",
+      "imageAlt": "A field at dawn, in low light.",
+      "text": "Harvest, cost, and cash. AI enters where it changes the number, not where it only illustrates the field.",
+      "points": ["Harvest scenario", "Cost by driver", "Cash before automating"]
+    },
+    {
+      "id": "tech",
+      "title": "Tech",
+      "image": "/visuals/sector-tech.jpg",
+      "imageAlt": "A data room in cold light.",
+      "text": "Where a model changes timing, cost, or a decision — and where it is still only spend.",
+      "points": ["Consolidation", "Tracking", "A dashboard before scaling"]
+    },
+    {
+      "id": "financas",
+      "title": "Finance",
+      "image": "/visuals/sector-finance.jpg",
+      "imageAlt": "An empty trading room at night.",
+      "text": "Consolidation, control, and the decision a third party will still examine.",
+      "points": ["What enters the exam", "Continuous control", "A decision with a record"]
+    },
+    {
+      "id": "auto",
+      "title": "Auto",
+      "image": "/visuals/sector-auto.jpg",
+      "imageAlt": "An unmarked assembly line at night.",
+      "text": "Cycle, cost, and the promise of the product. AI enters the operation, not the speech.",
+      "points": ["Cost of the cycle", "What the number supports", "Where not to invest yet"]
+    },
+    {
+      "id": "alimentos",
+      "title": "Food and beverage",
+      "image": "/photos/vineyard.jpg",
+      "imageAlt": "A vineyard, late-afternoon light.",
+      "text": "A vertical with real experience and a tie to the Serra Gaúcha. The published case still has no name.",
+      "points": ["Margin by line", "A sale examination", "No client name"]
+    }
+  ],
+  "credentials": [
+    {
+      "id": "dd",
+      "value": "17",
+      "label": "due diligences",
+      "detail": "External due diligences, followed as Risk and Compliance director."
+    },
+    {
+      "id": "panamby",
+      "value": "Panamby",
+      "label": "regulatory transformation",
+      "detail": "Risk and Compliance director at Panamby Capital, a manager under the CVM and Anbima, with accounting, tax, legal, and IT under the same management. The control instrument was built where there was not yet a structure for the person who would check it."
+    },
+    {
+      "id": "votorantim",
+      "value": "Votorantim",
+      "label": "strategic planning",
+      "detail": "Creation of the strategic planning unit."
+    },
+    {
+      "id": "safra",
+      "value": "R$ 1.5 bn",
+      "label": "labor exposure",
+      "detail": "Controls at Safra over that exposure."
+    }
+  ],
+  "credentialNotes": {
+    "vertical": "Experience in food and beverage, with a tie to the Serra Gaúcha.",
+    "units": "About five business units in a record of building finance, risk, and governance.",
+    "formation": "Education: UFRGS.",
+    "languages": "Native Portuguese. English at full professional level. Spanish at professional level.",
+    "profile": "The public LinkedIn line: fractional CFO. Former CFO, COO, and CRO of an asset manager.",
+    "automation": "Process automation: more than twenty years before AI."
+  },
+  "cases": [
+    {
+      "id": "vinicola-sell-side",
+      "title": "Sell-side preparation for a winery",
+      "classification": "Sell-side · winery · anonymized",
+      "fields": [
+        { "label": "Client", "value": "Not published. The case goes out without a name." },
+        { "label": "Situation", "value": "Preparation of the sell side of a winery for a sale process." },
+        { "label": "What was done", "value": "[PENDING]", "pending": true },
+        { "label": "Result", "value": "[PENDING]", "pending": true },
+        { "label": "Timing", "value": "[PENDING]", "pending": true },
+        { "label": "Testimonial", "value": "There is none." },
+        { "label": "PDF", "value": "There is no file to download." }
+      ]
+    }
+  ],
+  "book": {
+    "title": "Hypotheses Outlive the Decision",
+    "author": "Otávio Berti",
+    "status": "Forthcoming",
+    "summary": "Otávio Berti’s book is in preparation. The title holds the house standard: the decision passes; the hypothesis that supported it remains available to be tested. That is what lets a strategy stand the test of time.",
+    "pending": ["Publisher [PENDING]", "Date [PENDING]", "How to buy [PENDING]"]
+  },
+  "recommendations": [
+    {
+      "name": "Maria Alessandra de Oliveira Sakihara",
+      "url": "https://www.linkedin.com/in/alessandra-sakihara",
+      "quote": "I had the chance to work with Otavio in two phases: first as his manager and later as a colleague. In both, he stood out as a highly committed, analytical, and collaborative professional. Always focused on results and on creating value for the business, his strategic view comes with an ethical stance, critical judgment, and an excellent way with people, which makes him a point of balance in any team. He is someone I trust professionally, and who contributes consistently to the progress of projects and of the people around him."
+    },
+    {
+      "name": "Fábio Maierá",
+      "url": "https://www.linkedin.com/in/fábio-maierá-a7a828b",
+      "quote": "I had the privilege of working with Luis Otavio, a highly committed and skilled professional. It was a great experience for me work with him."
+    }
+  ]
+}

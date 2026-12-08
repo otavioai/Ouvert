@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
-import { fill, type Dictionary } from "@/content/i18n";
+import { fill, type Dictionary, type Locale } from "@/content/i18n";
 import { site } from "@/content/site";
+import { languageAlternates, localizeHref, ogLocale } from "@/lib/i18n-path";
 
 type PageKey =
   | "titleAtuacao"
@@ -25,24 +26,25 @@ export function pageMetadata(
   copy: Dictionary,
   path: `/${string}`,
   titleKey: PageKey,
-  descriptionKey: DescriptionKey
+  descriptionKey: DescriptionKey,
+  locale: Locale = "pt"
 ): Metadata {
   const title = copy.meta[titleKey];
   const description = fill(copy.meta[descriptionKey]);
-  const canonical = path.endsWith("/") ? path : `${path}/`;
+  const canonical = localizeHref(path, locale);
 
   return {
     title,
     description,
     alternates: {
       canonical,
-      languages: { "pt-BR": canonical },
+      languages: languageAlternates(path),
     },
     openGraph: {
       title: `${title} · ${site.name}`,
       description,
       url: canonical,
-      locale: site.ogLocale,
+      locale: ogLocale[locale],
       type: "website",
       siteName: site.legalName,
     },

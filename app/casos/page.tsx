@@ -4,21 +4,19 @@ import { PageHeader } from "@/components/page-header";
 import { TextLink } from "@/components/text-link";
 import { cases } from "@/content/casos";
 import { visuals } from "@/content/visuals";
-import { defaultLocale, getDictionary } from "@/content/i18n";
+import { getDictionary, type Locale } from "@/content/i18n";
+import { localizeHref } from "@/lib/i18n-path";
 import { pageMetadata } from "@/lib/seo";
 
-const copy = getDictionary();
+export const metadata = pageMetadata(getDictionary("pt"), "/casos", "titleCasos", "descriptionCasos", "pt");
 
-export const metadata = pageMetadata(
-  copy,
-  "/casos",
-  "titleCasos",
-  "descriptionCasos"
-);
+export default function Page() {
+  return <CasosView locale="pt" />;
+}
 
-export default function CasosPage() {
-  const dict = getDictionary(defaultLocale);
-  const dossier = cases[defaultLocale][0];
+export function CasosView({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const dossier = cases[locale][0];
 
   if (!dossier) {
     return (
@@ -76,7 +74,7 @@ export default function CasosPage() {
             </dl>
           </article>
           <div className="mt-12">
-            <TextLink href="/contato">{dict.nav.contato}</TextLink>
+            <TextLink href={localizeHref("/contato", locale)}>{dict.nav.contato}</TextLink>
           </div>
         </Container>
       </section>

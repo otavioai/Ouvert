@@ -1,0 +1,215 @@
+{
+  "offers": [
+    {
+      "id": "ai-driven-strategies",
+      "lead": true,
+      "eyebrow": "Oferta que conduce",
+      "title": "AI Driven Strategies",
+      "summary": "Entrada en la IA con baja inversión. Antes de gastar, la empresa sabe cómo, cuánto y dónde la IA genera resultado — y dónde todavía no vale la pena. El diseño conversa con la planificación comercial y de resultados: consolidación, seguimiento, control, tableros y decisión, en un flujo continuo.",
+      "forWho": "Para quien quiere entrar en la IA sin invertir antes de conocer el retorno.",
+      "price": null,
+      "term": null,
+      "includes": [
+        "Dónde la IA genera resultado",
+        "Cómo, cuánto y dónde invertir",
+        "Consolidación, seguimiento y control",
+        "Tableros y toma de decisión",
+        "Flujo continuo para optimizar el resultado"
+      ]
+    },
+    {
+      "id": "sala-de-exame",
+      "lead": false,
+      "eyebrow": "Preparación para M&A",
+      "title": "Sala de examen",
+      "summary": "Para quien va a una fusión o adquisición, entrada de socio o inversor, sucesión o primera auditoría.",
+      "forWho": "Comprador, socio, inversor, sucesión o auditoría a la vista.",
+      "price": "R$ 35.000 a 60.000",
+      "term": "4 a 8 semanas",
+      "includes": [
+        "Levantamiento de lo que reprueba",
+        "Reconstrucción auditable de los números",
+        "Data room organizado",
+        "Ensayo de las preguntas del comprador"
+      ]
+    },
+    {
+      "id": "diagnostico",
+      "lead": false,
+      "eyebrow": "Diagnóstico",
+      "title": "Diagnóstico financiero",
+      "summary": "Presupuesto y radiografía: ingreso, costo, caja y escenario en condición de ser leídos por un tercero.",
+      "forWho": "Quien necesita cerrar un presupuesto o un diagnóstico antes de decidir.",
+      "price": "R$ 12.000 a 18.000",
+      "term": "15 días",
+      "note": "Radiografía para bodegas: R$ 4.500 a 6.000, con la misma lógica y el mismo plazo.",
+      "includes": [
+        "Ingreso por línea",
+        "Costos por driver",
+        "Caja mes a mes",
+        "Tres escenarios",
+        "Panel y presentación a los socios"
+      ]
+    },
+    {
+      "id": "dossie-banco",
+      "lead": false,
+      "eyebrow": "Finanzas",
+      "title": "Dosier para el banco",
+      "summary": "Para quien necesita apalancar el negocio, renovar un límite, buscar capital de trabajo o responder a un covenant.",
+      "forWho": "Quien se sienta con el banco y necesita el material en el formato del comité.",
+      "price": "R$ 12.000 a 18.000",
+      "term": "15 días",
+      "includes": [
+        "Proyecciones en formato de comité",
+        "Análisis de endeudamiento",
+        "Guion de negociación"
+      ]
+    },
+    {
+      "id": "cfo-vinicola",
+      "lead": false,
+      "eyebrow": "Finanzas · bodegas",
+      "title": "Acompañamiento mensual",
+      "summary": "Finanzas de bodega en condición de examen, mes a mes.",
+      "forWho": "Bodegas que necesitan acompañamiento continuo, no un proyecto único.",
+      "price": "R$ 4.500 a 6.500 / mes",
+      "term": "Mensual",
+      "includes": ["Finanzas en condición de examen, mes a mes"]
+    }
+  ],
+  "practices": [
+    {
+      "id": "antes",
+      "index": "01",
+      "title": "Antes del gasto",
+      "text": "Mostrar cómo, cuánto y dónde la IA genera resultado. La inversión se mantiene baja hasta que esa cuenta exista.",
+      "image": "/visuals/sector-finance.jpg"
+    },
+    {
+      "id": "comercial",
+      "index": "02",
+      "title": "Comercial y resultado",
+      "text": "El plan conversa con ingreso, margen y caja. La herramienta no entra suelta de la decisión.",
+      "image": "/visuals/sector-agro.jpg"
+    },
+    {
+      "id": "fluxo",
+      "index": "03",
+      "title": "Flujo continuo",
+      "text": "Consolidación, seguimiento, control, tableros y decisión. El ciclo se repite para optimizar el resultado.",
+      "image": "/visuals/sector-tech.jpg"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "agro",
+      "title": "Agro",
+      "image": "/visuals/sector-agro.jpg",
+      "imageAlt": "Campo al amanecer, con poca luz.",
+      "text": "Cosecha, costo y caja. La IA entra donde cambia el número, no donde solo ilustra el campo.",
+      "points": ["Escenario de cosecha", "Costo por driver", "Caja antes de automatizar"]
+    },
+    {
+      "id": "tech",
+      "title": "Tech",
+      "image": "/visuals/sector-tech.jpg",
+      "imageAlt": "Sala de datos con luz fría.",
+      "text": "Dónde un modelo cambia plazo, costo o decisión — y dónde todavía es solo gasto.",
+      "points": ["Consolidación", "Seguimiento", "Tablero antes de escalar"]
+    },
+    {
+      "id": "financas",
+      "title": "Finanzas",
+      "image": "/visuals/sector-finance.jpg",
+      "imageAlt": "Sala de mercado vacía, de noche.",
+      "text": "Consolidación, control y la decisión que un tercero todavía va a examinar.",
+      "points": ["Qué entra en el examen", "Control continuo", "Decisión con respaldo"]
+    },
+    {
+      "id": "auto",
+      "title": "Auto",
+      "image": "/visuals/sector-auto.jpg",
+      "imageAlt": "Línea de montaje sin marca, de noche.",
+      "text": "Ciclo, costo y la promesa del producto. La IA entra en la operación, no en el discurso.",
+      "points": ["Costo del ciclo", "Lo que el número sostiene", "Dónde todavía no invertir"]
+    },
+    {
+      "id": "alimentos",
+      "title": "Alimentos y bebidas",
+      "image": "/photos/vineyard.jpg",
+      "imageAlt": "Viñedo, luz de final de tarde.",
+      "text": "Vertical con experiencia real y vínculo con la Serra Gaúcha. El caso publicado sigue sin nombre.",
+      "points": ["Margen por línea", "Examen de venta", "Sin nombre de cliente"]
+    }
+  ],
+  "credentials": [
+    {
+      "id": "dd",
+      "value": "17",
+      "label": "due diligences",
+      "detail": "Due diligences externas, acompañadas como director de Riesgo y Compliance."
+    },
+    {
+      "id": "panamby",
+      "value": "Panamby",
+      "label": "transformación regulatoria",
+      "detail": "Director de Riesgo y Compliance en Panamby Capital, gestora bajo CVM y Anbima, con contable, fiscal, jurídico y TI bajo la misma gestión. El instrumento de control se montó donde todavía no había estructura para quien iba a revisar."
+    },
+    {
+      "id": "votorantim",
+      "value": "Votorantim",
+      "label": "planificación estratégica",
+      "detail": "Creación de la unidad de planificación estratégica."
+    },
+    {
+      "id": "safra",
+      "value": "R$ 1,5 bi",
+      "label": "exposición laboral",
+      "detail": "Controles en Safra sobre esa exposición."
+    }
+  ],
+  "credentialNotes": {
+    "vertical": "Experiencia en alimentos y bebidas, con vínculo con la Serra Gaúcha.",
+    "units": "Cerca de cinco unidades de negocio en el historial de construcción de finanzas, riesgo y gobernanza.",
+    "formation": "Formación: UFRGS.",
+    "languages": "Portugués nativo. Inglés en nivel profesional pleno. Español en nivel profesional.",
+    "profile": "La línea pública de LinkedIn: CFO fraccionado. Ex-CFO, COO y CRO de gestora.",
+    "automation": "Automatización de procesos: más de 20 años antes de la IA."
+  },
+  "cases": [
+    {
+      "id": "vinicola-sell-side",
+      "title": "Preparación sell-side de una bodega",
+      "classification": "Sell-side · bodega · anonimizado",
+      "fields": [
+        { "label": "Cliente", "value": "No publicado. El caso sale sin nombre." },
+        { "label": "Situación", "value": "Preparación del lado vendedor de una bodega para un proceso de venta." },
+        { "label": "Qué se hizo", "value": "[PENDIENTE]", "pending": true },
+        { "label": "Resultado", "value": "[PENDIENTE]", "pending": true },
+        { "label": "Plazo", "value": "[PENDIENTE]", "pending": true },
+        { "label": "Testimonio", "value": "No hay." },
+        { "label": "PDF", "value": "No hay archivo para descargar." }
+      ]
+    }
+  ],
+  "book": {
+    "title": "Las hipótesis sobreviven a la decisión",
+    "author": "Otávio Berti",
+    "status": "Próximamente",
+    "summary": "El libro de Otávio Berti está en preparación. El título guarda el criterio de la casa: la decisión pasa; la hipótesis que la sostuvo sigue disponible para ser puesta a prueba. Eso es lo que permite que una estrategia resista al tiempo.",
+    "pending": ["Editorial [PENDIENTE]", "Fecha [PENDIENTE]", "Forma de compra [PENDIENTE]"]
+  },
+  "recommendations": [
+    {
+      "name": "Maria Alessandra de Oliveira Sakihara",
+      "url": "https://www.linkedin.com/in/alessandra-sakihara",
+      "quote": "Tuve la oportunidad de trabajar con Otavio en dos fases: primero como su gestora y después como colega. En ambas se destacó como un profesional muy comprometido, analítico y colaborativo. Siempre con foco en resultados y en generar valor para el negocio, su visión estratégica va acompañada de una postura ética, sentido crítico y una excelente relación interpersonal, lo que lo convierte en un punto de equilibrio en cualquier equipo. Es alguien en quien confío profesionalmente y que contribuye de forma consistente a la evolución de los proyectos y de las personas a su alrededor."
+    },
+    {
+      "name": "Fábio Maierá",
+      "url": "https://www.linkedin.com/in/fábio-maierá-a7a828b",
+      "quote": "I had the privilege of working with Luis Otavio, a highly committed and skilled professional. It was a great experience for me work with him."
+    }
+  ]
+}

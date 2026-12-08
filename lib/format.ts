@@ -1,7 +1,8 @@
-export function formatDate(iso: string) {
+export function formatDate(iso: string, locale: "pt" | "en" | "es" | "fr" = "pt") {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
   const date = new Date(`${iso}T00:00:00Z`);
-  return new Intl.DateTimeFormat("pt-BR", {
+  const tag = locale === "pt" ? "pt-BR" : locale === "en" ? "en-US" : locale === "es" ? "es-ES" : "fr-FR";
+  return new Intl.DateTimeFormat(tag, {
     day: "numeric",
     month: "long",
     year: "numeric",

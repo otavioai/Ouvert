@@ -44,7 +44,9 @@
     "backHome": "Voltar ao início",
     "firm": "OUVERT Estratégias Corporativas",
     "seeAll": "Ver todos",
-    "noBuyLink": "Não há link de compra."
+    "noBuyLink": "Não há link de compra.",
+    "system": "Sistema",
+    "language": "Idioma"
   },
   "feed": {
     "example": "Exemplo",

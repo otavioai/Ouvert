@@ -6,30 +6,40 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
-import { defaultLocale, getDictionary, navigation } from "@/content/i18n";
+import { getDictionary, locales, navigation, type Locale } from "@/content/i18n";
 import { normalizePath } from "@/lib/format";
+import { localizeHref, localeFromPath, stripLocale } from "@/lib/i18n-path";
 import { cn } from "@/lib/utils";
+
+const codes: Record<Locale, string> = { pt: "PT", en: "EN", es: "ES", fr: "FR" };
 
 export function SiteHeader() {
   const pathname = normalizePath(usePathname() || "/");
+  const locale = localeFromPath(pathname);
+  const bare = stripLocale(pathname);
   const [pending, setPending] = useState<string | null>(null);
   const menuRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     queueMicrotask(() => setPending(null));
   }, [pathname]);
-  const copy = getDictionary(defaultLocale);
-  const items = navigation(copy);
+  const copy = getDictionary(locale);
+  const items = navigation(copy).map((item) => ({
+    ...item,
+    href: localizeHref(item.href, locale),
+  }));
 
   const closeMenu = () => {
     if (menuRef.current) menuRef.current.open = false;
   };
 
+  const here = stripLocale(pending ?? pathname);
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:h-[4.5rem] sm:px-8">
         <Link
-          href="/"
+          href={localizeHref("/", locale)}
           className="shrink-0"
           aria-label={copy.a11y.logo}
           onClick={closeMenu}
@@ -46,15 +56,13 @@ export function SiteHeader() {
           aria-label={copy.a11y.mainNav}
         >
           {items.map((item) => {
-            const here = pending ?? pathname;
-            const current =
-              item.href === "/"
-                ? here === "/"
-                : here === item.href;
+            const target = stripLocale(item.href);
+            const current = target === "/" ? here === "/" : here === target;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                hrefLang={locale === "pt" ? "pt-BR" : locale}
                 aria-current={current ? "page" : undefined}
                 onClick={() => setPending(item.href)}
                 className={cn(
@@ -68,9 +76,11 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <p className="ml-4 hidden items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-signal uppercase xl:flex">
+        <LanguageSwitch bare={bare} locale={locale} label={copy.common.language} />
+
+        <p className="ml-2 hidden items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-signal uppercase xl:flex">
           <span className="live-dot" aria-hidden="true" />
-          Sistema
+          {copy.common.system}
         </p>
 
         <details ref={menuRef} className="group ml-auto xl:hidden">
@@ -86,12 +96,10 @@ export function SiteHeader() {
             aria-label={copy.a11y.mobileNav}
           >
             <div className="mx-auto flex max-w-6xl flex-col px-3 py-2 sm:px-6">
+              <LanguageSwitch bare={bare} locale={locale} label={copy.common.language} compact />
               {items.map((item) => {
-                const here = pending ?? pathname;
-                const current =
-                  item.href === "/"
-                    ? here === "/"
-                    : here === item.href;
+                const target = stripLocale(item.href);
+                const current = target === "/" ? here === "/" : here === target;
                 return (
                   <Link
                     key={item.href}
@@ -116,5 +124,44 @@ export function SiteHeader() {
         </details>
       </div>
     </header>
+  );
+}
+
+function LanguageSwitch({
+  bare,
+  locale,
+  label,
+  compact,
+}: {
+  bare: string;
+  locale: Locale;
+  label: string;
+  compact?: boolean;
+}) {
+  return (
+    <nav
+      aria-label={label}
+      className={cn(
+        "flex items-center gap-1 font-mono text-[11px] tracking-[0.14em]",
+        compact ? "px-2 py-3 xl:hidden" : "hidden xl:flex"
+      )}
+    >
+      {locales.map((code, index) => (
+        <span key={code} className="flex items-center gap-1">
+          {index > 0 ? <span className="text-foreground/30">·</span> : null}
+          <Link
+            href={localizeHref(bare, code)}
+            hrefLang={code === "pt" ? "pt-BR" : code}
+            aria-current={code === locale ? "true" : undefined}
+            className={cn(
+              "uppercase",
+              code === locale ? "text-signal" : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {codes[code]}
+          </Link>
+        </span>
+      ))}
+    </nav>
   );
 }

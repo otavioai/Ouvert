@@ -1,22 +1,19 @@
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
-import { defaultLocale, getDictionary } from "@/content/i18n";
+import { getDictionary, type Locale } from "@/content/i18n";
 import { book } from "@/content/livro";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
-const copy = getDictionary();
+export const metadata = pageMetadata(getDictionary("pt"), "/livro", "titleLivro", "descriptionLivro", "pt");
 
-export const metadata = pageMetadata(
-  copy,
-  "/livro",
-  "titleLivro",
-  "descriptionLivro"
-);
+export default function Page() {
+  return <LivroView locale="pt" />;
+}
 
-export default function LivroPage() {
-  const dict = getDictionary(defaultLocale);
-  const volume = book[defaultLocale];
+export function LivroView({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const volume = book[locale];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",

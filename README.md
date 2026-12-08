@@ -23,6 +23,22 @@ npm run start    # servir out/ na porta 4317
 npm run lint
 ```
 
+## Idiomas
+
+O português fica nas URLs atuais (`/`, `/atuacao/`, …). Inglês, espanhol e francês usam o prefixo: `/en/`, `/es/`, `/fr/`, e o mesmo caminho da página. O seletor PT · EN · ES · FR no topo mantém a página. `AI Driven Strategies` não se traduz. Se um campo de outro idioma estiver vazio, o site mostra o português. `/clientes/vallontano/` não entra na tradução.
+
+No `/admin`, os botões PT EN ES FR escolhem o idioma que está sendo editado.
+
+## Importar do LinkedIn
+
+O LinkedIn não tem API pública para posts de perfil. O painel não busca a página no navegador. Ele grava `content/linkedin-queue.json`; a Action `Import LinkedIn` lê a fila no push (e uma vez por dia), pega os metadados públicos e commita o item em Estudos ou Short briefing. O token fino atual (Contents: Read and write, Actions: Read) basta: quem dispara o rebuild do Pages é o token da própria Action.
+
+1. Entre no `/admin`.
+2. Em Importar do LinkedIn, escolha Estudos ou Short briefing e cole as URLs.
+3. Clique em Colocar na fila. Quando a Action terminar, o item aparece na lista. Se a busca falhar, o item fica com a URL e a marca de preenchimento manual.
+
+Um feed RSS opcional vai em “URL de feed RSS” e só entra no cron se for gravado com Publicar. Vazio significa desligado.
+
 ## Páginas
 
 | Rota | O que é |

@@ -3,21 +3,24 @@ import { SlotMedia } from "@/components/slot-media";
 import { PageHeader } from "@/components/page-header";
 import { TextLink } from "@/components/text-link";
 import { offers } from "@/content/atuacao";
-import { defaultLocale, fill, getDictionary } from "@/content/i18n";
+import { fill, getDictionary, type Locale } from "@/content/i18n";
+import { localizeHref } from "@/lib/i18n-path";
 import { practices } from "@/content/mapa";
 import { pageMetadata } from "@/lib/seo";
 
-const copy = getDictionary();
-
 export const metadata = pageMetadata(
-  copy,
+  getDictionary("pt"),
   "/atuacao",
   "titleAtuacao",
-  "descriptionAtuacao"
+  "descriptionAtuacao",
+  "pt"
 );
 
-export default function AtuacaoPage() {
-  const locale = defaultLocale;
+export default function Page() {
+  return <AtuacaoView locale="pt" />;
+}
+
+export function AtuacaoView({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const [lead, ...rest] = offers[locale];
 
@@ -182,7 +185,7 @@ export default function AtuacaoPage() {
             ))}
           </div>
           <div className="mt-10">
-            <TextLink href="/contato">{copy.nav.contato}</TextLink>
+            <TextLink href={localizeHref("/contato", locale)}>{dict.nav.contato}</TextLink>
           </div>
         </Container>
       </section>

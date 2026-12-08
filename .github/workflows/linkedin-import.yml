@@ -1,0 +1,49 @@
+name: Import LinkedIn
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - content/linkedin-queue.json
+      - content/import-config.json
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: linkedin-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Import public metadata
+        run: node scripts/linkedin-import.mjs
+
+      - name: Commit imported items
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/copy/estudos.json content/copy/briefings.json content/linkedin-queue.json public/linkedin
+          if git diff --cached --quiet; then
+            echo "Sem mudanças."
+          else
+            git commit -m "Importa itens públicos do LinkedIn."
+            git push
+            gh workflow run pages.yml --ref main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

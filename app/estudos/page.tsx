@@ -3,23 +3,21 @@ import { FeedList } from "@/components/feed-list";
 import { PageHeader } from "@/components/page-header";
 import { estudos } from "@/content/estudos";
 import { substackFeedEnabled } from "@/content/feeds";
-import { defaultLocale, getDictionary } from "@/content/i18n";
+import { getDictionary, type Locale } from "@/content/i18n";
+import { visibleFeeds } from "@/lib/feed-view";
 import { mergeFeeds, loadSubstackItems } from "@/lib/feeds";
 import { pageMetadata } from "@/lib/seo";
 
-const copy = getDictionary();
+export const metadata = pageMetadata(getDictionary("pt"), "/estudos", "titleEstudos", "descriptionEstudos", "pt");
 
-export const metadata = pageMetadata(
-  copy,
-  "/estudos",
-  "titleEstudos",
-  "descriptionEstudos"
-);
+export default function Page() {
+  return <EstudosView locale="pt" />;
+}
 
-export default async function EstudosPage() {
-  const dict = getDictionary(defaultLocale);
+export async function EstudosView({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
   const enabled = substackFeedEnabled();
-  const items = mergeFeeds(estudos[defaultLocale], await loadSubstackItems());
+  const items = visibleFeeds(mergeFeeds(estudos[locale], await loadSubstackItems()), locale);
 
   return (
     <>
@@ -37,7 +35,7 @@ export default async function EstudosPage() {
             {enabled ? dict.feed.substackOn : dict.feed.substackOff}
           </p>
           <div className="mt-10">
-            <FeedList items={items} copy={dict} mode="full" />
+            <FeedList items={items} copy={dict} locale={locale} mode="full" />
           </div>
         </Container>
       </section>

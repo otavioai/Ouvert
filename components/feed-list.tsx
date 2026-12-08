@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { Dictionary } from "@/content/i18n";
+import type { Dictionary, Locale } from "@/content/i18n";
 import type { FeedItem, FeedSource } from "@/content/types";
 import { formatDate } from "@/lib/format";
 
@@ -15,11 +15,13 @@ export function FeedList({
   copy,
   mode = "teaser",
   anchorBase,
+  locale = "pt",
 }: {
   items: readonly FeedItem[];
   copy: Dictionary;
   mode?: "full" | "teaser";
   anchorBase?: string;
+  locale?: Locale;
 }) {
   if (items.length === 0) {
     return <p className="text-muted-foreground">{copy.feed.empty}</p>;
@@ -36,7 +38,7 @@ export function FeedList({
       ) : null}
       <ol className={hasExample ? "mt-8 border-t border-border" : "border-t border-border"}>
         {items.map((item, index) => {
-          const date = formatDate(item.date);
+          const date = formatDate(item.date, locale);
           const onSite = anchorBase ? `${anchorBase}#${item.id}` : undefined;
           return (
             <li
@@ -50,6 +52,10 @@ export function FeedList({
                 <span>{sourceLabel(item.source, copy)}</span>
                 <span>{date || copy.common.pending}</span>
               </p>
+              {item.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={item.image} alt="" className="mt-4 aspect-video max-h-56 w-full object-cover" />
+              ) : null}
               <h3 className="mt-4 max-w-3xl text-xl font-medium tracking-[-0.02em] sm:text-2xl">
                 {onSite && mode === "teaser" ? (
                   <Link
