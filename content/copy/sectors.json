@@ -9,7 +9,8 @@
       "Cenário de safra",
       "Custo por driver",
       "Caixa antes de automatizar"
-    ]
+    ],
+    "question": "Como safra, custos e capital de giro afetam o orçamento e a decisão de automatizar."
   },
   {
     "id": "tech",
@@ -21,7 +22,8 @@
       "Consolidação",
       "Rastreamento",
       "Dashboard antes de escalar"
-    ]
+    ],
+    "question": "Onde dados, custo e prazo alteram a decisão de produto ou operação."
   },
   {
     "id": "financas",
@@ -33,7 +35,8 @@
       "O que entra no exame",
       "Controle contínuo",
       "Decisão com lastro"
-    ]
+    ],
+    "question": "Como consolidar informação, rastrear controles e sustentar decisões sujeitas a exame."
   },
   {
     "id": "auto",
@@ -45,7 +48,8 @@
       "Custo do ciclo",
       "O que o número sustenta",
       "Onde ainda não investir"
-    ]
+    ],
+    "question": "Como ciclo, custo e operação mudam a prioridade de uma iniciativa."
   },
   {
     "id": "alimentos",
@@ -57,6 +61,7 @@
       "Margem por linha",
       "Custo da linha",
       "A decisão da operação"
-    ]
+    ],
+    "question": "Como margens, linhas de produto e sazonalidade entram no planejamento."
   }
 ]

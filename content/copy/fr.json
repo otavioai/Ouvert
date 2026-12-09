@@ -1,9 +1,9 @@
 {
   "meta": {
-    "homeTitle": "OUVERT — Transformer l'intelligence en résultat opérationnel.",
-    "homeDescription": "Ouvert aide les directions à décider où l'IA et l'automatisation peuvent améliorer l'entreprise, à tracer le chemin et à suivre le résultat.",
-    "practiceTitle": "Ce que nous faisons",
-    "practiceDescription": "Stratégie et intelligence opérationnelle pour changer la façon de travailler. Trois fronts, sans vendre l'IA comme un outil isolé.",
+    "homeTitle": "OUVERT — Stratégie et intelligence opérationnelle avec l'IA appliquée à l'entreprise.",
+    "homeDescription": "Ouvert aide les directions à voir où agir, à ordonner les priorités et à préparer la transformation. Diagnostic en 10 jours ouvrés, R$ 4.900.",
+    "practiceTitle": "Ce que nous résolvons",
+    "practiceDescription": "Diagnostic, planification stratégique et budget, et transformation opérationnelle avec l'IA. Les capacités soutiennent le travail.",
     "methodTitle": "Comment nous travaillons",
     "methodDescription": "De l'écoute au suivi : cinq étapes, avec le client dans les décisions et des contrôles proportionnés au risque.",
     "ideasTitle": "Idées",
@@ -11,16 +11,20 @@
     "aboutTitle": "À propos d'Ouvert",
     "aboutDescription": "Une boutique de stratégie et d'intelligence opérationnelle. La firme conduit. Otávio Berti signe ce que la maison publie.",
     "contactTitle": "Parler",
-    "contactDescription": "Donnez le contexte et le résultat qui doit changer. La conversation commence par le problème.",
+    "contactDescription": "Donnez le contexte, l'entreprise et l'horizon de la décision. La conversation commence par ce qui doit devenir clair.",
     "notFoundTitle": "Page introuvable",
-    "notFoundDescription": "Cette adresse n'est pas sur le plan du site."
+    "notFoundDescription": "Cette adresse n'est pas sur le plan du site.",
+    "diagnosisTitle": "Diagnostic Ouvert",
+    "diagnosisDescription": "Périmètre, informations d'entrée, délai de 10 jours ouvrés et investissement de R$ 4.900. Le délai part à la réception des informations nécessaires."
   },
   "nav": {
-    "practice": "Ce que nous faisons",
+    "practice": "Ce que nous résolvons",
     "method": "Comment nous travaillons",
     "ideas": "Idées",
     "about": "À propos",
-    "talk": "Parler"
+    "talk": "Parler",
+    "diagnosis": "Diagnostic",
+    "request": "Demander un diagnostic"
   },
   "a11y": {
     "skip": "Aller au contenu",
@@ -46,7 +50,10 @@
     "governanca": "Gouvernance",
     "setores": "Secteurs"
   },
-  "formats": { "artigo": "Article", "post": "Post" },
+  "formats": {
+    "artigo": "Article",
+    "post": "Post"
+  },
   "ideasUi": {
     "all": "Tout",
     "articles": "Articles",
@@ -59,51 +66,149 @@
     "page": "Page",
     "readArticle": "Lire l'article sur LinkedIn",
     "openPost": "Ouvrir le post sur LinkedIn",
-    "context": "Lecture sur le site"
+    "context": "Lecture sur le site",
+    "readLinkedIn": "Lire sur LinkedIn"
   },
   "home": {
     "index": "00  /  Accueil",
-    "eyebrow": "Stratégie · Opérations · Intelligence artificielle",
-    "title": "Transformer l'intelligence en résultat opérationnel.",
-    "lede": "Ouvert aide les directions à décider où l'IA et l'automatisation peuvent améliorer l'entreprise, à tracer le chemin pour capter cette valeur et à suivre le résultat. Stratégie, opération, discipline financière et gouvernance travaillent ensemble dès la première décision.",
-    "ctaPrimary": "Parler d'un défi",
+    "eyebrow": "Stratégie · Finance · Opérations · Intelligence artificielle",
+    "title": "Stratégie et intelligence opérationnelle avec l'IA appliquée à l'entreprise.",
+    "sectorsLine": "Agro · Technologie · Finance · Automobile · Aliments et boissons",
+    "lede": "Ouvert aide les directions de ces entreprises à voir où agir, à ordonner les priorités et à préparer la transformation. Le travail relie planification, budget, processus, données et IA avec discipline financière et gouvernance.",
+    "ctaPrimary": "Découvrir le Diagnostic Ouvert",
     "ctaSecondary": "Voir comment nous travaillons",
-    "support": "Nous commençons par le problème de l'entreprise. La technologie entre quand l'hypothèse de valeur tient.",
-    "challengeTitle": "L'occasion d'utiliser l'IA grandit. La clarté sur par où commencer, pas toujours.",
-    "challengeLede": "Des données dispersées, des processus fragmentés et des initiatives isolées rendent difficile de savoir quoi prioriser. Sans hypothèse économique claire, l'entreprise risque d'automatiser une mauvaise routine ou d'investir avant de comprendre le retour.",
-    "situations": [
-      { "title": "Quoi automatiser d'abord", "text": "Il y a des tâches répétitives, mais personne ne sait laquelle mérite d'être automatisée en premier." },
-      { "title": "Des données qui n'arrivent pas à la décision", "text": "Les données et les systèmes existent, mais ils n'arrivent pas ensemble à la décision opérationnelle." },
-      { "title": "Avancer sans perdre le contrôle", "text": "La direction doit avancer avec l'IA sans perdre le contrôle, la traçabilité ni la responsabilité." }
+    "tagline": "Transformer l'intelligence en résultat opérationnel.",
+    "problemTitle": "L'occasion est là. La décision sur par où commencer est ce qui manque le plus souvent.",
+    "problems": [
+      "Les informations financières et opérationnelles ne forment pas une vue unique.",
+      "L'entreprise a plusieurs initiatives, mais ne sait pas lesquelles méritent des ressources en premier.",
+      "Il y a des occasions d'automatisation et d'IA, mais le processus, les données et les contrôles ne sont pas encore prêts."
     ],
-    "doesTitle": "De la décision à l'opération, avec le résultat au centre.",
-    "does": [
-      { "title": "Choisir où agir", "text": "Identifier les opportunités et évaluer l'impact, l'effort, les risques et les dépendances." },
-      { "title": "Dessiner le changement", "text": "Relier stratégie, processus, données, personnes et technologie dans un chemin tenable." },
-      { "title": "Conduire et suivre", "text": "Appuyer la mise en œuvre, poser la gouvernance et mesurer ce qui a changé." }
-    ],
-    "doesCta": "Voir l'intervention",
-    "pathTitle": "Un chemin clair avant de passer à l'échelle.",
-    "pathSteps": ["Comprendre", "Prioriser", "Dessiner", "Mettre en œuvre", "Suivre"],
-    "pathLede": "Chaque étape réduit une incertitude et prépare la suivante. Le travail commence par le diagnostic et, quand cela a du sens et que le client décide, avance vers la transformation.",
+    "offerTitle": "Diagnostic Ouvert — de la clarté sur où agir, en 10 jours ouvrés.",
+    "offerCta": "Voir le périmètre et demander un diagnostic",
+    "questionLabel": "Question de travail",
+    "questionNote": "C'est une question de travail, pas un cas.",
     "sectorEyebrow": "Où nous pouvons agir",
     "sectorTitle": "La méthode est la même. Le secteur change le premier regard.",
-    "sectorLede": "Ce n’est pas une liste de clients. C’est là où le même travail rencontre une autre affaire.",
+    "sectorLede": "Ce n'est pas une liste de clients. C'est là où le même travail rencontre une autre affaire.",
     "sectorLabel": "Secteur",
+    "modelTitle": "Ce qui soutient une décision",
+    "modelText": "Ouvert relie les éléments qui soutiennent une décision : objectifs, ressources, processus, données, responsables et contrôles. La recommandation peut alors être examinée et convertie en prochaines étapes.",
+    "modelNote": "C'est un modèle de la méthode.",
+    "diagramWrap": "Gouvernance, preuves et suivi",
+    "diagramNodes": [
+      "Objectifs et budget",
+      "Finance et ressources",
+      "Processus et personnes",
+      "Données et systèmes",
+      "Décisions et priorités",
+      "Actions et responsables"
+    ],
+    "diagramAlt": "Les objectifs et le budget mènent à la finance et aux ressources, qui se relient aux processus et aux personnes ainsi qu'aux données et aux systèmes. Viennent ensuite les décisions et les priorités, puis les actions et les responsables. La gouvernance, les preuves et le suivi entourent l'ensemble.",
+    "flowTitle": "Du signal au contrôle",
+    "flow": [
+      "Signal",
+      "Décision",
+      "Action",
+      "Contrôle"
+    ],
+    "lensesTitle": "Dimensions de la méthode",
+    "lensesNote": "Ce sont des dimensions de la méthode, pas des résultats de clients.",
+    "lenses": [
+      {
+        "title": "Performance financière",
+        "text": "Revenu, marge, coût, équilibre et trésorerie."
+      },
+      {
+        "title": "Planification et budget",
+        "text": "Cibles, scénarios, allocation et suivi."
+      },
+      {
+        "title": "Processus et décisions",
+        "text": "Étapes, exceptions, données, systèmes et responsables."
+      },
+      {
+        "title": "IA et automatisation",
+        "text": "Où elles peuvent appuyer le travail, où elles ne sont pas nécessaires, et quelles dépendances doivent être résolues."
+      },
+      {
+        "title": "Gouvernance",
+        "text": "Qui décide, qui revoit, et quelle preuve soutient la décision."
+      }
+    ],
+    "pathTitle": "Commencez par ce qui doit être décidé. N'avancez que lorsque le chemin tient.",
+    "pathHeadDoes": "Ce qui se fait",
+    "pathHeadOutput": "Sortie",
+    "pathSteps": [
+      {
+        "name": "Diagnostiquer",
+        "does": "Comprendre les données, la finance, les objectifs et l'opération.",
+        "output": "Constats et opportunités priorisés."
+      },
+      {
+        "name": "Décider",
+        "does": "Choisir le foyer, les ressources, les risques et les conditions pour avancer.",
+        "output": "Décision enregistrée et périmètre de l'étape suivante."
+      },
+      {
+        "name": "Planifier",
+        "does": "Relier stratégie, budget, processus, technologie et responsables.",
+        "output": "Plan de transformation et mesures de suivi."
+      },
+      {
+        "name": "Conduire",
+        "does": "Coordonner le changement avec le client et les partenaires selon le périmètre.",
+        "output": "Processus, solution ou routine en place."
+      },
+      {
+        "name": "Suivre",
+        "does": "Revoir l'adoption, les indicateurs, les risques et les hypothèses.",
+        "output": "Décision d'ajuster, d'élargir ou d'arrêter."
+      }
+    ],
+    "pathNote": "Le diagnostic peut être engagé et clos pour lui-même. La transformation exige une décision et un périmètre propres.",
+    "offeringsTitle": "Ce qui peut être engagé",
+    "offeringsNote": "Les capacités soutiennent ces travaux. Ce ne sont pas cinq services séparés.",
+    "offerings": [
+      {
+        "title": "Diagnostic Ouvert",
+        "text": "Périmètre, délai et prix publiés."
+      },
+      {
+        "title": "Planification stratégique et budget",
+        "text": "Un projet défini selon le contexte, les objectifs et le cycle de planification du client."
+      },
+      {
+        "title": "Transformation opérationnelle avec l'IA",
+        "text": "Une étape ultérieure, dessinée après le diagnostic et la priorisation. Périmètre et investissement définis par projet."
+      }
+    ],
     "ideasTitle": "La stratégie se construit aussi en public.",
     "ideasCta": "Voir les articles et les posts",
-    "closeTitle": "Quelle décision votre entreprise doit-elle prendre maintenant ?",
-    "closeLede": "Donnez le contexte. La conversation commence par le problème et par le résultat qui doit changer.",
-    "closeCta": "Parler avec Ouvert"
+    "closeTitle": "Apportez la décision qu'il faut prendre.",
+    "closeLede": "Donnez le contexte, l'entreprise et l'horizon de la décision. La conversation commence par ce qui doit devenir clair.",
+    "closeCta": "Demander le Diagnostic Ouvert"
   },
   "practice": {
-    "index": "01  /  Ce que nous faisons",
-    "title": "Stratégie et intelligence opérationnelle pour changer la façon de travailler.",
-    "lede": "Ouvert relie les objectifs de l'entreprise aux occasions d'amélioration, aux données, aux processus et à l'intelligence artificielle. La recommandation commence par l'économie de la décision. La mise en œuvre est dessinée pour tenir dans la réalité opérationnelle et de gouvernance de l'entreprise.",
+    "index": "01  /  Ce que nous résolvons",
+    "title": "Ce que nous résolvons",
+    "lede": "Trois travaux peuvent être engagés. Le diagnostic est l'entrée. La planification et la transformation ont leur propre périmètre. Les capacités et les secteurs soutiennent ces travaux. Ce n'est pas une liste de services isolés.",
     "fronts": [
-      { "title": "Stratégie et priorisation", "text": "Décider où concentrer les ressources, quelles hypothèses tester et comment comparer les occasions de croissance, d'efficacité et de risque.", "delivers": "Livrables possibles : diagnostic, carte des opportunités, hypothèses de valeur, critères de priorisation et plan exécutif." },
-      { "title": "Intelligence opérationnelle et IA", "text": "Identifier comment les données et l'IA peuvent appuyer les décisions et les flux de travail, et cartographier les dépendances de données, de systèmes, de personnes et de contrôles.", "delivers": "Livrables possibles : dessin du processus, architecture fonctionnelle de la solution, cas d'usage priorisés, critères de performance et plan de mise en œuvre." },
-      { "title": "Transformation et gouvernance", "text": "Préparer l'organisation à changer les processus et les responsabilités avec un contrôle, une mesure et une supervision adaptés.", "delivers": "Livrables possibles : modèle opérationnel futur, rôles et validations, politiques et contrôles d'IA, plan de transition et indicateurs de suivi." }
+      {
+        "title": "Stratégie et priorisation",
+        "text": "Décider où concentrer les ressources, quelles hypothèses tester et comment comparer les occasions de croissance, d'efficacité et de risque.",
+        "delivers": "Livrables possibles : diagnostic, carte des opportunités, hypothèses de valeur, critères de priorisation et plan exécutif."
+      },
+      {
+        "title": "Intelligence opérationnelle et IA",
+        "text": "Identifier comment les données et l'IA peuvent appuyer les décisions et les flux de travail, et cartographier les dépendances de données, de systèmes, de personnes et de contrôles.",
+        "delivers": "Livrables possibles : dessin du processus, architecture fonctionnelle de la solution, cas d'usage priorisés, critères de performance et plan de mise en œuvre."
+      },
+      {
+        "title": "Transformation et gouvernance",
+        "text": "Préparer l'organisation à changer les processus et les responsabilités avec un contrôle, une mesure et une supervision adaptés.",
+        "delivers": "Livrables possibles : modèle opérationnel futur, rôles et validations, politiques et contrôles d'IA, plan de transition et indicateurs de suivi."
+      }
     ],
     "entryTitle": "Diagnostic des opportunités et du chemin",
     "entryLede": "Sur un périmètre court, éclaircir où se trouve l'opportunité, ce qu'il faut résoudre d'abord et quel chemin mérite d'être testé.",
@@ -118,21 +223,76 @@
     "portfolioLede": "Ils restent au portefeuille, à côté du parcours de diagnostic et de transformation. La planification fixe les priorités et les hypothèses. Le budget traduit les choix en ressources, en cibles et en suivi.",
     "sequenceTitle": "Deux étapes, une à la fois",
     "sequence": [
-      { "title": "Diagnostic et priorisation", "text": "Comprendre le contexte, les objectifs, les processus, les données, les contraintes et les opportunités. Évaluer la valeur, la faisabilité, les risques et les dépendances. Livrer une carte priorisée et une recommandation de ce qu'il faut faire d'abord." },
-      { "title": "Transformation", "text": "Quand cela a du sens et que le client décide, passer au dessin et à la conduite du changement opérationnel : processus, données, technologie, personnes, gouvernance et suivi." }
+      {
+        "title": "Diagnostic et priorisation",
+        "text": "Comprendre le contexte, les objectifs, les processus, les données, les contraintes et les opportunités. Évaluer la valeur, la faisabilité, les risques et les dépendances. Livrer une carte priorisée et une recommandation de ce qu'il faut faire d'abord."
+      },
+      {
+        "title": "Transformation",
+        "text": "Quand cela a du sens et que le client décide, passer au dessin et à la conduite du changement opérationnel : processus, données, technologie, personnes, gouvernance et suivi."
+      }
     ],
-    "sequenceNote": "Le diagnostic est l'entrée. La transformation est l'étape suivante. La continuité est expliquée. Rien n'oblige à engager les deux d'un coup."
+    "sequenceNote": "Le diagnostic est l'entrée. La transformation est l'étape suivante. La continuité est expliquée. Rien n'oblige à engager les deux d'un coup.",
+    "levelsTitle": "Ce qui change de niveau",
+    "levels": [
+      {
+        "title": "Diagnóstico",
+        "text": "Un périmètre court, avec délai et investissement publiés. Il peut se clore pour lui-même."
+      },
+      {
+        "title": "Capacités",
+        "text": "Finance, planification, processus, IA et gouvernance sont des dimensions de la méthode. Ce ne sont pas cinq missions séparées."
+      },
+      {
+        "title": "Secteurs",
+        "text": "La méthode est la même. Le secteur change la question de travail, pas le type de preuve."
+      },
+      {
+        "title": "Séquence",
+        "text": "Après le diagnostic, avancer exige une décision et un périmètre nouveaux."
+      }
+    ]
   },
   "method": {
     "index": "02  /  Comment nous travaillons",
     "title": "Comment nous travaillons",
     "lede": "La séquence est visible. Le client participe aux décisions. Les contrôles suivent le risque de ce qui change.",
     "steps": [
-      { "title": "Comprendre le contexte", "text": "Objectifs, contraintes, processus, indicateurs et décisions actuelles." },
-      { "title": "Cartographier opportunités et risques", "text": "Hypothèses de valeur, données disponibles, effort, impact et exposition." },
-      { "title": "Prioriser et dessiner", "text": "Choisir ce qu'il faut tester. Définir le processus futur, les responsabilités, les contrôles et les métriques." },
-      { "title": "Mettre en œuvre avec le client", "text": "Coordonner le changement, les partenaires et les outils. Suivre l'adoption et l'intégration selon le périmètre." },
-      { "title": "Mesurer et ajuster", "text": "Vérifier les résultats, revoir les hypothèses et décider ce qu'il faut élargir, corriger ou arrêter." }
+      {
+        "title": "Comprendre le contexte",
+        "text": "Objectifs, contraintes, processus, indicateurs et décisions actuelles.",
+        "inputs": "Objectifs, contraintes, processus, indicateurs et décisions actuelles.",
+        "output": "Une lecture organisée du contexte.",
+        "roles": "La direction apporte le contexte. Ouvert conduit l'écoute."
+      },
+      {
+        "title": "Cartographier opportunités et risques",
+        "text": "Hypothèses de valeur, données disponibles, effort, impact et exposition.",
+        "inputs": "Hypothèses, données disponibles, effort, impact et exposition.",
+        "output": "Carte des opportunités et des risques.",
+        "roles": "Ouvert organise les hypothèses. Le client confirme ce qui est pertinent."
+      },
+      {
+        "title": "Prioriser et dessiner",
+        "text": "Choisir ce qu'il faut tester. Définir le processus futur, les responsabilités, les contrôles et les métriques.",
+        "inputs": "Ce qu'il vaut de tester, le processus futur et les métriques.",
+        "output": "Le choix de ce qu'il faut tester, avec responsabilités et contrôles.",
+        "roles": "La décision d'avancer appartient au client. Ouvert dessine le chemin."
+      },
+      {
+        "title": "Mettre en œuvre avec le client",
+        "text": "Coordonner le changement, les partenaires et les outils. Suivre l'adoption et l'intégration selon le périmètre.",
+        "inputs": "Périmètre approuvé, partenaires et outils définis.",
+        "output": "Changement coordonné, avec adoption suivie dans le périmètre.",
+        "roles": "Ouvert coordonne. L'exécution directe dépend de ce qui a été engagé."
+      },
+      {
+        "title": "Mesurer et ajuster",
+        "text": "Vérifier les résultats, revoir les hypothèses et décider ce qu'il faut élargir, corriger ou arrêter.",
+        "inputs": "Résultats observés et hypothèses en révision.",
+        "output": "Décision d'élargir, de corriger ou d'arrêter.",
+        "roles": "Ouvert apporte la lecture. Le client décide de l'étape suivante."
+      }
     ],
     "principlesTitle": "Principes",
     "principles": [
@@ -143,7 +303,11 @@
       "Adoption réelle par l'opération."
     ],
     "scopeTitle": "Qui fait quoi",
-    "scopeLede": "Chaque mission dit ce qu'Ouvert exécute, ce qu'elle dessine ou coordonne, et ce qui dépend de fournisseurs ou des équipes du client. Le périmètre ne reste pas implicite."
+    "scopeLede": "Chaque mission dit ce qu'Ouvert exécute, ce qu'elle dessine ou coordonne, et ce qui dépend de fournisseurs ou des équipes du client. Le périmètre ne reste pas implicite.",
+    "link": "Le périmètre, le délai et l'investissement du diagnostic sont sur la page du Diagnostic Ouvert.",
+    "inputsLabel": "Entrées",
+    "outputLabel": "Sortie",
+    "rolesLabel": "Rôles et décisions"
   },
   "diagnosis": {
     "title": "Diagnostic Ouvert",
@@ -155,7 +319,13 @@
     "credit": "Le montant est déduit d'une mise en œuvre engagée dans les 30 jours après la livraison.",
     "clock": "Le délai est compté à partir de la réception des informations nécessaires.",
     "more": "Voir le diagnostic",
-    "cta": "Parler du diagnostic"
+    "cta": "Parler du diagnostic",
+    "deliverables": [
+      "Rapport exécutif",
+      "Constats priorisés",
+      "Plan d'action de 90 jours",
+      "Deux réunions à distance de 60 minutes"
+    ]
   },
   "experience": {
     "heading": "Expérience auprès d'organisations telles que"
@@ -172,15 +342,15 @@
     "acceptTitle": "Quel problème la firme accepte",
     "acceptLede": "Où investir, comment améliorer une opération, comment préparer la croissance ou comment répondre à un changement important. Ouvert ne se présente pas comme une agence d'IA générique, une usine logicielle ou un revendeur d'outils.",
     "founderTitle": "Qui signe",
-    "founderLede": "Otávio Berti — Luís Otávio Berti — conduit la firme. L'expérience en finance, risque, gouvernance et processus informe la pratique. Ce n'est pas un curriculum complet, et ce n'est pas une promesse de résultat.",
+    "founderLede": "Luís Otávio Berti conduit la firme. L'expérience d'Otávio en finance, risque, gouvernance et processus informe la pratique. Ce n'est pas un curriculum complet, et ce n'est pas une promesse de résultat.",
     "bookTitle": "Livre",
     "bookLede": "Les hypothèses survivent à la décision, d'Otávio Berti, est à venir.",
     "channelsTitle": "Base et canaux"
   },
   "contact": {
     "index": "05  /  Parler",
-    "title": "Commençons par la décision que votre entreprise doit prendre.",
-    "lede": "Donnez brièvement le contexte, le résultat qui doit changer et qui doit prendre part à la conversation.",
+    "title": "Parler",
+    "lede": "Donnez le contexte, l'entreprise et l'horizon de la décision. La conversation commence par ce qui doit devenir clair.",
     "name": "Nom",
     "company": "Entreprise",
     "email": "E-mail",
@@ -194,7 +364,26 @@
     "sent": "Le message a été envoyé.",
     "sendError": "L'envoi n'a pas abouti. Utilisez l'e-mail ci-dessous.",
     "missingEndpoint": "L'envoi par formulaire n'est pas encore branché. Utilisez l'e-mail ci-dessous.",
-    "required": "Remplissez les champs obligatoires."
+    "required": "Remplissez les champs obligatoires.",
+    "interest": "Intérêt",
+    "interests": [
+      {
+        "value": "",
+        "label": "Pas encore de préférence"
+      },
+      {
+        "value": "diagnostico",
+        "label": "Diagnostic Ouvert"
+      },
+      {
+        "value": "planejamento",
+        "label": "Planification stratégique et budget"
+      },
+      {
+        "value": "transformacao",
+        "label": "Transformation opérationnelle"
+      }
+    ]
   },
   "footer": {
     "rights": "OUVERT Estratégias Corporativas",
@@ -208,5 +397,102 @@
     "experiencia": "Expérience professionnelle",
     "projeto": "Projet",
     "cliente": "Client"
+  },
+  "diagnosisPage": {
+    "index": "02  /  Diagnostic",
+    "title": "Diagnostic Ouvert",
+    "lede": "De la clarté sur où agir, sur un périmètre court. Le travail lit la situation et rend une recommandation qui peut être examinée.",
+    "scopeTitle": "Périmètre",
+    "scope": "Voir où se trouve l'opportunité, ce qu'il faut résoudre d'abord et quel chemin mérite d'être testé.",
+    "inputsTitle": "Informations d'entrée",
+    "inputs": "Jusqu'à 12 mois de compte de résultat, de trésorerie, de dettes et de créances, de dette et d'indicateurs disponibles, selon le périmètre et l'existence des données.",
+    "limitsTitle": "Ce qui n'en fait pas partie",
+    "limits": "La reconstruction comptable, l'audit, un avis fiscal et la mise en œuvre n'en font pas partie, sauf engagement séparé.",
+    "deliverablesTitle": "Livrables prévus",
+    "bridge": "Le diagnostic ouvre le travail. Les étapes suivantes sont dans Comment nous travaillons.",
+    "cta": "Demander un diagnostic",
+    "dataTitle": "Documents",
+    "dataText": "Les documents du diagnostic sont reçus par formulaire ou par e-mail chiffré."
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Comment les données financières seront-elles traitées ?",
+        "a": "Les documents du diagnostic sont reçus par formulaire ou par e-mail chiffré."
+      },
+      {
+        "q": "Que reçois-je au bout des 10 jours ouvrés ?",
+        "a": "Un rapport exécutif, des constats priorisés, un plan d'action de 90 jours et deux réunions à distance de 60 minutes."
+      },
+      {
+        "q": "Quand le délai commence-t-il ?",
+        "a": "Le délai de 10 jours ouvrés est compté à partir de la réception des informations nécessaires."
+      },
+      {
+        "q": "Qu'est-ce qui n'est pas inclus ?",
+        "a": "La reconstruction comptable, l'audit, un avis fiscal et la mise en œuvre n'en font pas partie, sauf engagement séparé."
+      },
+      {
+        "q": "Faut-il engager la transformation après le diagnostic ?",
+        "a": "Non. Le diagnostic peut être engagé et clos pour lui-même."
+      },
+      {
+        "q": "Le montant du diagnostic est-il déduit ?",
+        "a": "Le montant est déduit d'une mise en œuvre engagée dans les 30 jours après la livraison."
+      },
+      {
+        "q": "Ouvert vend-elle du logiciel ou des licences ?",
+        "a": "Non. Ouvert est un cabinet de conseil. Le travail est de stratégie et d'intelligence opérationnelle."
+      },
+      {
+        "q": "Comment le périmètre et l'investissement de la transformation sont-ils définis ?",
+        "a": "Par projet, après le diagnostic et la priorisation."
+      },
+      {
+        "q": "Quelles informations entrent ?",
+        "a": "Jusqu'à 12 mois de compte de résultat, de trésorerie, de dettes et de créances, de dette et d'indicateurs disponibles, selon le périmètre et l'existence des données."
+      }
+    ]
+  },
+  "governance": {
+    "title": "Traitement des données",
+    "items": [
+      {
+        "title": "Canal d'envoi",
+        "text": ""
+      },
+      {
+        "title": "Accès",
+        "text": ""
+      },
+      {
+        "title": "Stockage",
+        "text": ""
+      },
+      {
+        "title": "Fournisseurs d'IA",
+        "text": ""
+      },
+      {
+        "title": "Entraînement",
+        "text": ""
+      },
+      {
+        "title": "Conservation",
+        "text": ""
+      },
+      {
+        "title": "Suppression",
+        "text": ""
+      }
+    ]
+  },
+  "fit": {
+    "title": "Quand le travail convient",
+    "fitsTitle": "Il convient",
+    "fits": "",
+    "notTitle": "Il ne convient pas",
+    "notFit": ""
   }
 }

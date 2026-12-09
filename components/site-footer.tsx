@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { Container } from "@/components/container";
-import { getDictionary, navigation } from "@/content/i18n";
+import { footerNavigation, getDictionary } from "@/content/i18n";
 import { site } from "@/content/site";
 import { normalizePath } from "@/lib/format";
 import { localeFromPath } from "@/lib/i18n-path";
@@ -14,7 +14,7 @@ import { track } from "@/lib/track";
 export function SiteFooter() {
   const locale = localeFromPath(normalizePath(usePathname() || "/"));
   const copy = getDictionary(locale);
-  const items = navigation(copy, locale);
+  const items = footerNavigation(copy, locale);
 
   return (
     <footer className="border-t border-border">

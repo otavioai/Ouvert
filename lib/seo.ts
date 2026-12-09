@@ -8,6 +8,7 @@ import { languageAlternates, ogLocale } from "@/lib/i18n-path";
 const keys: Record<Exclude<RouteKey, "home"> | "home", [keyof Dictionary["meta"], keyof Dictionary["meta"]]> = {
   home: ["homeTitle", "homeDescription"],
   practice: ["practiceTitle", "practiceDescription"],
+  diagnosis: ["diagnosisTitle", "diagnosisDescription"],
   method: ["methodTitle", "methodDescription"],
   ideas: ["ideasTitle", "ideasDescription"],
   about: ["aboutTitle", "aboutDescription"],

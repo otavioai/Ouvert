@@ -7,6 +7,12 @@ const items = (references as ReferenceItem[]).filter(
   (item) => item.authorized && isShown(item.name)
 );
 
+function captionFor(item: ReferenceItem, locale: Locale) {
+  if (!item.captionConfirmed) return "";
+  if (locale === "pt") return item.caption?.trim() || "";
+  return item.captionI18n?.[locale]?.trim() || item.caption?.trim() || "";
+}
+
 export function ReferenceStrip({ locale }: { locale: Locale }) {
   if (!items.length) return null;
   const copy = getDictionary(locale);
@@ -16,12 +22,16 @@ export function ReferenceStrip({ locale }: { locale: Locale }) {
         <h2 id="experiencia-heading" className="kicker text-steel">
           {copy.experience.heading}
         </h2>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-          {items.map((item) => (
-            <li key={item.id} className="text-sm text-muted-foreground">
-              {item.name}
-            </li>
-          ))}
+        <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+          {items.map((item) => {
+            const caption = captionFor(item, locale);
+            return (
+              <li key={item.id}>
+                <p className="text-sm text-foreground">{item.name}</p>
+                {caption ? <p className="text-xs text-muted-foreground">{caption}</p> : null}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -20,6 +20,7 @@ export type Sector = {
   imageAlt: string;
   text: string;
   points: readonly string[];
+  question?: string;
 };
 
 export const practices: Record<Locale, readonly Practice[]> = {

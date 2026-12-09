@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) =>
     pages.map((page) => ({
       url: `${site.url}${hrefFor(page.key, locale)}`,
-      lastModified: "2026-12-08",
+      lastModified: "2026-12-09",
       changeFrequency: "monthly" as const,
       priority: page.key === "home" ? 1 : 0.6,
     }))

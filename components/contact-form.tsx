@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 
 import formConfig from "@/content/copy/form.json";
 import type { Dictionary } from "@/content/i18n";
@@ -11,7 +12,17 @@ const fieldClass =
   "mt-2 w-full border border-border bg-transparent px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-foreground";
 
 export function ContactForm({ copy }: { copy: Dictionary }) {
+  return (
+    <Suspense fallback={null}>
+      <ContactFormFields copy={copy} />
+    </Suspense>
+  );
+}
+
+function ContactFormFields({ copy }: { copy: Dictionary }) {
   const endpoint = formConfig.endpoint.trim();
+  const params = useSearchParams();
+  const preset = params.get("interesse") === "diagnostico" ? "diagnostico" : "";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -61,6 +72,16 @@ export function ContactForm({ copy }: { copy: Dictionary }) {
       <Field label={copy.contact.company} name="company" />
       <Field label={copy.contact.email} name="email" type="email" required />
       <Field label={copy.contact.role} name="role" />
+      <label className="block">
+        <span className="kicker text-steel">{copy.contact.interest}</span>
+        <select name="interest" defaultValue={preset} className={fieldClass}>
+          {copy.contact.interests.map((item) => (
+            <option key={item.value || "none"} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="block">
         <span className="kicker text-steel">
           {copy.contact.challenge}

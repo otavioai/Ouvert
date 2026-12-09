@@ -21,8 +21,10 @@ const fieldClass =
 
 const pages = [
   ["inicio", "Início", ["home"]],
-  ["pratica", "O que fazemos", ["practice"]],
-  ["metodo", "Como trabalhamos", ["method", "diagnosis"]],
+  ["pratica", "O que resolvemos", ["practice"]],
+  ["diagnostico", "Diagnóstico", ["diagnosis", "diagnosisPage", "faq"]],
+  ["metodo", "Como trabalhamos", ["method"]],
+  ["reservado", "Ainda não publicado", ["governance", "fit"]],
   ["ideias", "Ideias", ["ideas", "ideasUi", "themes", "formats"]],
   ["sobre", "Sobre", ["about", "relations"]],
   ["contato", "Conversar", ["contact"]],
@@ -195,6 +197,9 @@ export function Editor() {
             onFilter={setFeedFilter}
             onChange={setDraft}
           />
+        ) : null}
+        {page === "diagnostico" || page === "reservado" ? (
+          <FlagsEditor draft={draft} onChange={setDraft} />
         ) : null}
         {page === "setores" ? <SectorsEditor draft={draft} locale={editLocale} onChange={setDraft} /> : null}
         {page === "referencias" ? (
@@ -506,6 +511,38 @@ function FeedsEditor({
   );
 }
 
+function FlagsEditor({
+  draft,
+  onChange,
+}: {
+  draft: SiteDraft;
+  onChange: (next: SiteDraft) => void;
+}) {
+  const flags: { key: keyof SiteDraft["visibility"]; label: string }[] = [
+    { key: "deliverables", label: "Publicar as entregas do diagnóstico" },
+    { key: "dataChannel", label: "Publicar o canal de envio dos documentos" },
+    { key: "dataGovernance", label: "Publicar acesso, armazenamento, IA, treinamento, retenção e descarte" },
+    { key: "fit", label: "Publicar quando o trabalho cabe e quando não cabe" },
+  ];
+  return (
+    <fieldset className="grid gap-3 border border-border p-5">
+      <legend className="px-2 font-mono text-[11px] tracking-[0.14em] text-steel uppercase">Publicar</legend>
+      {flags.map((flag) => (
+        <label key={flag.key} className="flex min-h-11 items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={draft.visibility[flag.key]}
+            onChange={(event) =>
+              onChange({ ...draft, visibility: { ...draft.visibility, [flag.key]: event.target.checked } })
+            }
+          />
+          {flag.label}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
 function SectorsEditor({
   draft,
   locale,
@@ -576,7 +613,7 @@ function ReferencesEditor({
   return (
     <div className="grid gap-4">
       <p className="text-sm leading-relaxed text-muted-foreground">
-        No site a faixa mostra só os nomes autorizados, sem logo e sem o tipo de relação. A relação fica neste painel. Não use a faixa como caso, depoimento ou resultado.
+        A faixa mostra o nome e, se a legenda estiver marcada para publicar, a relação daquele nome. Sem logo, sem resultado e sem tom de endosso. Safra e Panamby Capital não são descritos como clientes.
       </p>
       <label className="block">
         <span className="kicker text-steel">Título da faixa ({locale.toUpperCase()})</span>
@@ -606,7 +643,27 @@ function ReferencesEditor({
             />
           </label>
           <label className="block">
-            <span className="kicker text-steel">Logo (caminho ou URL)</span>
+            <span className="kicker text-steel">Legenda ({locale.toUpperCase()})</span>
+            <input
+              value={locale === "pt" ? item.caption || "" : item.captionI18n?.[locale] || ""}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (locale === "pt") updateRef(draft, onChange, index, { caption: value });
+                else updateRef(draft, onChange, index, { captionI18n: { ...item.captionI18n, [locale]: value } });
+              }}
+              className={fieldClass}
+            />
+          </label>
+          <label className="flex min-h-11 items-center gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={Boolean(item.captionConfirmed)}
+              onChange={(event) => updateRef(draft, onChange, index, { captionConfirmed: event.target.checked })}
+            />
+            Publicar a legenda deste nome
+          </label>
+          <label className="block">
+            <span className="kicker text-steel">Logo (não aparece na faixa)</span>
             <input
               value={item.logo}
               onChange={(event) => updateRef(draft, onChange, index, { logo: event.target.value })}
@@ -620,9 +677,11 @@ function ReferencesEditor({
               onChange={(event) => updateRef(draft, onChange, index, { kind: event.target.value as ReferenceKind })}
               className={fieldClass}
             >
+              <option value="">Ainda não classificado</option>
               <option value="experiencia">Experiência profissional</option>
+              <option value="executiva">Atuação executiva</option>
               <option value="projeto">Projeto</option>
-              <option value="cliente">Cliente</option>
+              <option value="cliente">Cliente (consultoria)</option>
             </select>
           </label>
           <label className="flex min-h-11 items-center gap-3 text-sm">

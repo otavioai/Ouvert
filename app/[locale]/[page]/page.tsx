@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { RedirectNotice } from "@/components/redirect-notice";
+import { DiagnosisView } from "@/components/diagnosis-view";
 import { AboutView, ContactView, IdeasView, MethodView, PracticeView } from "@/components/site-views";
 import { getDictionary, isLocale, type Locale } from "@/content/i18n";
 import { allPublications } from "@/content/publications";
@@ -11,7 +12,7 @@ import { hrefFor, routeKeyFromPath, type RouteKey } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 
 const legacy = ["atuacao", "casos", "estudos", "briefing", "livro", "sobre", "contato"];
-const live: RouteKey[] = ["practice", "method", "ideas", "about", "contact"];
+const live: RouteKey[] = ["practice", "diagnosis", "method", "ideas", "about", "contact"];
 
 export const dynamicParams = false;
 
@@ -61,6 +62,7 @@ export default async function LocalePage({
   const here = `/${locale}/${page}/`;
   if (here !== target.href || target.key === "home") return <RedirectNotice to={target.href} />;
   if (target.key === "practice") return <PracticeView locale={locale} />;
+  if (target.key === "diagnosis") return <DiagnosisView locale={locale} />;
   if (target.key === "method") return <MethodView locale={locale} />;
   if (target.key === "ideas") return <IdeasView locale={locale} items={visibleFeeds(allPublications(), locale)} />;
   if (target.key === "about") return <AboutView locale={locale} />;

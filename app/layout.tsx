@@ -76,6 +76,7 @@ const jsonLd = {
   founder: {
     "@type": "Person",
     name: site.personFull,
+    alternateName: site.person,
     email: site.email,
     sameAs: [site.linkedin],
   },

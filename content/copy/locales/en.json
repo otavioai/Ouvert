@@ -75,7 +75,9 @@
       "forWho": "Wineries that need continuous accompaniment, not a one-off project.",
       "price": "R$ 4,500 to 6,500 / month",
       "term": "Monthly",
-      "includes": ["Finance in a condition to be examined, month by month"]
+      "includes": [
+        "Finance in a condition to be examined, month by month"
+      ]
     }
   ],
   "practices": [
@@ -108,7 +110,12 @@
       "image": "/visuals/sector-agro.jpg",
       "imageAlt": "A field at dawn, in low light.",
       "text": "Harvest, cost, and cash. AI enters where it changes the number, not where it only illustrates the field.",
-      "points": ["Harvest scenario", "Cost by driver", "Cash before automating"]
+      "points": [
+        "Harvest scenario",
+        "Cost by driver",
+        "Cash before automating"
+      ],
+      "question": "How the harvest, costs and working capital affect the budget and the decision to automate."
     },
     {
       "id": "tech",
@@ -116,7 +123,12 @@
       "image": "/visuals/sector-tech.jpg",
       "imageAlt": "A data room in cold light.",
       "text": "Where a model changes timing, cost, or a decision — and where it is still only spend.",
-      "points": ["Consolidation", "Tracking", "A dashboard before scaling"]
+      "points": [
+        "Consolidation",
+        "Tracking",
+        "A dashboard before scaling"
+      ],
+      "question": "Where data, cost and timing change a product or operating decision."
     },
     {
       "id": "financas",
@@ -124,7 +136,12 @@
       "image": "/visuals/sector-finance.jpg",
       "imageAlt": "An empty trading room at night.",
       "text": "Consolidation, control, and the decision a third party will still examine.",
-      "points": ["What enters the exam", "Continuous control", "A decision with a record"]
+      "points": [
+        "What enters the exam",
+        "Continuous control",
+        "A decision with a record"
+      ],
+      "question": "How to consolidate information, trace controls and support decisions that may be examined."
     },
     {
       "id": "auto",
@@ -132,7 +149,12 @@
       "image": "/visuals/sector-auto.jpg",
       "imageAlt": "An unmarked assembly line at night.",
       "text": "Cycle, cost, and the promise of the product. AI enters the operation, not the speech.",
-      "points": ["Cost of the cycle", "What the number supports", "Where not to invest yet"]
+      "points": [
+        "Cost of the cycle",
+        "What the number supports",
+        "Where not to invest yet"
+      ],
+      "question": "How cycle, cost and operations change the priority of an initiative."
     },
     {
       "id": "alimentos",
@@ -140,7 +162,12 @@
       "image": "/photos/vineyard.jpg",
       "imageAlt": "A vineyard, late-afternoon light.",
       "text": "A vertical with real experience and a tie to the Serra Gaúcha. The work looks at margin, cost, and the decision the operation needs to make.",
-      "points": ["Margin by line", "Line cost", "The operation's decision"]
+      "points": [
+        "Margin by line",
+        "Line cost",
+        "The operation's decision"
+      ],
+      "question": "How margins, product lines and seasonality enter planning."
     }
   ],
   "credentials": [
@@ -183,13 +210,37 @@
       "title": "Sell-side preparation for a winery",
       "classification": "Sell-side · winery · anonymized",
       "fields": [
-        { "label": "Client", "value": "Not published. The case goes out without a name." },
-        { "label": "Situation", "value": "Preparation of the sell side of a winery for a sale process." },
-        { "label": "What was done", "value": "[PENDING]", "pending": true },
-        { "label": "Result", "value": "[PENDING]", "pending": true },
-        { "label": "Timing", "value": "[PENDING]", "pending": true },
-        { "label": "Testimonial", "value": "There is none." },
-        { "label": "PDF", "value": "There is no file to download." }
+        {
+          "label": "Client",
+          "value": "Not published. The case goes out without a name."
+        },
+        {
+          "label": "Situation",
+          "value": "Preparation of the sell side of a winery for a sale process."
+        },
+        {
+          "label": "What was done",
+          "value": "[PENDING]",
+          "pending": true
+        },
+        {
+          "label": "Result",
+          "value": "[PENDING]",
+          "pending": true
+        },
+        {
+          "label": "Timing",
+          "value": "[PENDING]",
+          "pending": true
+        },
+        {
+          "label": "Testimonial",
+          "value": "There is none."
+        },
+        {
+          "label": "PDF",
+          "value": "There is no file to download."
+        }
       ]
     }
   ],
@@ -198,7 +249,11 @@
     "author": "Otávio Berti",
     "status": "Forthcoming",
     "summary": "Otávio Berti’s book is in preparation. The title holds the house standard: the decision passes; the hypothesis that supported it remains available to be tested. That is what lets a strategy stand the test of time.",
-    "pending": ["Publisher [PENDING]", "Date [PENDING]", "How to buy [PENDING]"]
+    "pending": [
+      "Publisher [PENDING]",
+      "Date [PENDING]",
+      "How to buy [PENDING]"
+    ]
   },
   "recommendations": [
     {

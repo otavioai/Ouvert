@@ -1,6 +1,6 @@
 import type { Locale } from "@/content/i18n";
 
-export const routeKeys = ["home", "practice", "method", "ideas", "about", "contact"] as const;
+export const routeKeys = ["home", "practice", "diagnosis", "method", "ideas", "about", "contact"] as const;
 export type RouteKey = (typeof routeKeys)[number];
 
 const slugs: Record<Exclude<RouteKey, "home">, Record<Locale, string>> = {
@@ -9,6 +9,12 @@ const slugs: Record<Exclude<RouteKey, "home">, Record<Locale, string>> = {
     en: "what-we-do",
     es: "que-hacemos",
     fr: "ce-que-nous-faisons",
+  },
+  diagnosis: {
+    pt: "diagnostico",
+    en: "diagnosis",
+    es: "diagnostico",
+    fr: "diagnostic",
   },
   method: {
     pt: "como-trabalhamos",
@@ -29,6 +35,9 @@ const legacy: Record<string, RouteKey> = {
   livro: "about",
   sobre: "about",
   contato: "contact",
+  diagnostico: "diagnosis",
+  diagnosis: "diagnosis",
+  diagnostic: "diagnosis",
   "o-que-fazemos": "practice",
   "como-trabalhamos": "method",
   ideias: "ideas",
@@ -64,4 +73,8 @@ export function routeKeyFromPath(path: string): RouteKey | null {
 export function siblingHref(path: string, locale: Locale) {
   const key = routeKeyFromPath(path);
   return hrefFor(key ?? "home", locale);
+}
+
+export function requestHref(locale: Locale) {
+  return `${hrefFor("contact", locale)}?interesse=diagnostico`;
 }

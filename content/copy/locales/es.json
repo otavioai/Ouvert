@@ -75,7 +75,9 @@
       "forWho": "Bodegas que necesitan acompañamiento continuo, no un proyecto único.",
       "price": "R$ 4.500 a 6.500 / mes",
       "term": "Mensual",
-      "includes": ["Finanzas en condición de examen, mes a mes"]
+      "includes": [
+        "Finanzas en condición de examen, mes a mes"
+      ]
     }
   ],
   "practices": [
@@ -108,7 +110,12 @@
       "image": "/visuals/sector-agro.jpg",
       "imageAlt": "Campo al amanecer, con poca luz.",
       "text": "Cosecha, costo y caja. La IA entra donde cambia el número, no donde solo ilustra el campo.",
-      "points": ["Escenario de cosecha", "Costo por driver", "Caja antes de automatizar"]
+      "points": [
+        "Escenario de cosecha",
+        "Costo por driver",
+        "Caja antes de automatizar"
+      ],
+      "question": "Cómo la cosecha, los costos y el capital de giro afectan el presupuesto y la decisión de automatizar."
     },
     {
       "id": "tech",
@@ -116,7 +123,12 @@
       "image": "/visuals/sector-tech.jpg",
       "imageAlt": "Sala de datos con luz fría.",
       "text": "Dónde un modelo cambia plazo, costo o decisión — y dónde todavía es solo gasto.",
-      "points": ["Consolidación", "Seguimiento", "Tablero antes de escalar"]
+      "points": [
+        "Consolidación",
+        "Seguimiento",
+        "Tablero antes de escalar"
+      ],
+      "question": "Dónde los datos, el costo y el plazo cambian la decisión de producto o de operación."
     },
     {
       "id": "financas",
@@ -124,7 +136,12 @@
       "image": "/visuals/sector-finance.jpg",
       "imageAlt": "Sala de mercado vacía, de noche.",
       "text": "Consolidación, control y la decisión que un tercero todavía va a examinar.",
-      "points": ["Qué entra en el examen", "Control continuo", "Decisión con respaldo"]
+      "points": [
+        "Qué entra en el examen",
+        "Control continuo",
+        "Decisión con respaldo"
+      ],
+      "question": "Cómo consolidar la información, rastrear controles y sostener decisiones sujetas a examen."
     },
     {
       "id": "auto",
@@ -132,7 +149,12 @@
       "image": "/visuals/sector-auto.jpg",
       "imageAlt": "Línea de montaje sin marca, de noche.",
       "text": "Ciclo, costo y la promesa del producto. La IA entra en la operación, no en el discurso.",
-      "points": ["Costo del ciclo", "Lo que el número sostiene", "Dónde todavía no invertir"]
+      "points": [
+        "Costo del ciclo",
+        "Lo que el número sostiene",
+        "Dónde todavía no invertir"
+      ],
+      "question": "Cómo el ciclo, el costo y la operación cambian la prioridad de una iniciativa."
     },
     {
       "id": "alimentos",
@@ -140,7 +162,12 @@
       "image": "/photos/vineyard.jpg",
       "imageAlt": "Viñedo, luz de final de tarde.",
       "text": "Vertical con experiencia real y vínculo con la Serra Gaúcha. El trabajo mira el margen, el costo y la decisión que la operación tiene que tomar.",
-      "points": ["Margen por línea", "Costo de la línea", "La decisión de la operación"]
+      "points": [
+        "Margen por línea",
+        "Costo de la línea",
+        "La decisión de la operación"
+      ],
+      "question": "Cómo los márgenes, las líneas de producto y la estacionalidad entran en la planificación."
     }
   ],
   "credentials": [
@@ -183,13 +210,37 @@
       "title": "Preparación sell-side de una bodega",
       "classification": "Sell-side · bodega · anonimizado",
       "fields": [
-        { "label": "Cliente", "value": "No publicado. El caso sale sin nombre." },
-        { "label": "Situación", "value": "Preparación del lado vendedor de una bodega para un proceso de venta." },
-        { "label": "Qué se hizo", "value": "[PENDIENTE]", "pending": true },
-        { "label": "Resultado", "value": "[PENDIENTE]", "pending": true },
-        { "label": "Plazo", "value": "[PENDIENTE]", "pending": true },
-        { "label": "Testimonio", "value": "No hay." },
-        { "label": "PDF", "value": "No hay archivo para descargar." }
+        {
+          "label": "Cliente",
+          "value": "No publicado. El caso sale sin nombre."
+        },
+        {
+          "label": "Situación",
+          "value": "Preparación del lado vendedor de una bodega para un proceso de venta."
+        },
+        {
+          "label": "Qué se hizo",
+          "value": "[PENDIENTE]",
+          "pending": true
+        },
+        {
+          "label": "Resultado",
+          "value": "[PENDIENTE]",
+          "pending": true
+        },
+        {
+          "label": "Plazo",
+          "value": "[PENDIENTE]",
+          "pending": true
+        },
+        {
+          "label": "Testimonio",
+          "value": "No hay."
+        },
+        {
+          "label": "PDF",
+          "value": "No hay archivo para descargar."
+        }
       ]
     }
   ],
@@ -198,7 +249,11 @@
     "author": "Otávio Berti",
     "status": "Próximamente",
     "summary": "El libro de Otávio Berti está en preparación. El título guarda el criterio de la casa: la decisión pasa; la hipótesis que la sostuvo sigue disponible para ser puesta a prueba. Eso es lo que permite que una estrategia resista al tiempo.",
-    "pending": ["Editorial [PENDIENTE]", "Fecha [PENDIENTE]", "Forma de compra [PENDIENTE]"]
+    "pending": [
+      "Editorial [PENDIENTE]",
+      "Fecha [PENDIENTE]",
+      "Forma de compra [PENDIENTE]"
+    ]
   },
   "recommendations": [
     {

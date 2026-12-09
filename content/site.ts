@@ -21,8 +21,9 @@ export const site = {
 export const pages = [
   { key: "home", index: "00" },
   { key: "practice", index: "01" },
-  { key: "method", index: "02" },
-  { key: "ideas", index: "03" },
-  { key: "about", index: "04" },
-  { key: "contact", index: "05" },
+  { key: "diagnosis", index: "02" },
+  { key: "method", index: "03" },
+  { key: "ideas", index: "04" },
+  { key: "about", index: "05" },
+  { key: "contact", index: "06" },
 ] as const;

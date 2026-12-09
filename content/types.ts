@@ -5,7 +5,7 @@ export type FeedSource = "linkedin" | "substack";
 export type FeedTheme = "estrategia" | "ia" | "financas" | "governanca" | "setores";
 export type FeedFormat = "artigo" | "post";
 export type FeedStatus = "draft" | "published";
-export type ReferenceKind = "experiencia" | "projeto" | "cliente";
+export type ReferenceKind = "" | "experiencia" | "executiva" | "projeto" | "cliente";
 
 export type ReferenceItem = {
   id: string;
@@ -13,6 +13,10 @@ export type ReferenceItem = {
   logo: string;
   kind: ReferenceKind;
   authorized: boolean;
+  caption?: string;
+  captionI18n?: Partial<Record<"en" | "es" | "fr", string>>;
+  /** When false, the public strip keeps only the generic heading. */
+  captionConfirmed?: boolean;
 };
 
 export type FormConfig = {

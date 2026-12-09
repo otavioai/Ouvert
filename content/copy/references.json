@@ -4,20 +4,41 @@
     "name": "Vallontano",
     "logo": "",
     "kind": "cliente",
-    "authorized": true
+    "authorized": true,
+    "caption": "Cliente (consultoria)",
+    "captionI18n": {
+      "en": "Client (consultancy)",
+      "es": "Cliente (consultoría)",
+      "fr": "Client (conseil)"
+    },
+    "captionConfirmed": true
   },
   {
     "id": "safra",
     "name": "Safra",
     "logo": "",
-    "kind": "experiencia",
-    "authorized": true
+    "kind": "projeto",
+    "authorized": true,
+    "caption": "Projeto de larga escala",
+    "captionI18n": {
+      "en": "Large-scale project",
+      "es": "Proyecto de gran escala",
+      "fr": "Projet de grande ampleur"
+    },
+    "captionConfirmed": true
   },
   {
     "id": "panamby",
     "name": "Panamby Capital",
     "logo": "",
-    "kind": "experiencia",
-    "authorized": true
+    "kind": "executiva",
+    "authorized": true,
+    "caption": "Atuação executiva (CFO, COO, Risco, CCO)",
+    "captionI18n": {
+      "en": "Executive role (CFO, COO, Risk, CCO)",
+      "es": "Actuación ejecutiva (CFO, COO, Riesgo, CCO)",
+      "fr": "Fonction exécutive (CFO, COO, Risque, CCO)"
+    },
+    "captionConfirmed": true
   }
 ]

@@ -1,9 +1,9 @@
 {
   "meta": {
-    "homeTitle": "OUVERT — Turn intelligence into operational results.",
-    "homeDescription": "Ouvert helps leaders decide where AI and automation can improve the business, design the path, and track the result.",
-    "practiceTitle": "What we do",
-    "practiceDescription": "Strategy and operational intelligence to change how the work is done. Three lines of work, without selling AI as a standalone tool.",
+    "homeTitle": "OUVERT — Strategy and operational intelligence with AI applied to the business.",
+    "homeDescription": "Ouvert helps leaders see where to act, set priorities and prepare the transformation. Diagnosis in 10 business days, R$ 4.900.",
+    "practiceTitle": "What we solve",
+    "practiceDescription": "Diagnosis, strategic planning and budgeting, and operational transformation with AI. The capabilities support the work.",
     "methodTitle": "How we work",
     "methodDescription": "From listening to follow-through: five stages, with the client in the decisions and controls matched to the risk.",
     "ideasTitle": "Ideas",
@@ -11,16 +11,20 @@
     "aboutTitle": "About Ouvert",
     "aboutDescription": "A strategy and operational-intelligence boutique. The firm leads. Otávio Berti signs what the house publishes.",
     "contactTitle": "Talk",
-    "contactDescription": "Share the context and the result that needs to change. The conversation starts with the problem.",
+    "contactDescription": "Share the context, the company and the decision horizon. The conversation starts by seeing what needs to become clear.",
     "notFoundTitle": "Page not found",
-    "notFoundDescription": "This address is not on the site map."
+    "notFoundDescription": "This address is not on the site map.",
+    "diagnosisTitle": "Ouvert Diagnosis",
+    "diagnosisDescription": "Scope, input information, a term of 10 business days and an investment of R$ 4.900. The term starts when the required information is received."
   },
   "nav": {
-    "practice": "What we do",
+    "practice": "What we solve",
     "method": "How we work",
     "ideas": "Ideas",
     "about": "About",
-    "talk": "Talk"
+    "talk": "Talk",
+    "diagnosis": "Diagnosis",
+    "request": "Request a diagnosis"
   },
   "a11y": {
     "skip": "Skip to content",
@@ -46,7 +50,10 @@
     "governanca": "Governance",
     "setores": "Sectors"
   },
-  "formats": { "artigo": "Article", "post": "Post" },
+  "formats": {
+    "artigo": "Article",
+    "post": "Post"
+  },
   "ideasUi": {
     "all": "All",
     "articles": "Articles",
@@ -59,51 +66,149 @@
     "page": "Page",
     "readArticle": "Read the article on LinkedIn",
     "openPost": "Open the post on LinkedIn",
-    "context": "Read on the site"
+    "context": "Read on the site",
+    "readLinkedIn": "Read on LinkedIn"
   },
   "home": {
     "index": "00  /  Home",
-    "eyebrow": "Strategy · Operations · Artificial intelligence",
-    "title": "Turn intelligence into operational results.",
-    "lede": "Ouvert helps leaders decide where AI and automation can improve the business, design the path to capture that value, and track the result. Strategy, operations, financial discipline, and governance work together from the first decision.",
-    "ctaPrimary": "Talk about a challenge",
+    "eyebrow": "Strategy · Finance · Operations · Artificial intelligence",
+    "title": "Strategy and operational intelligence with AI applied to the business.",
+    "sectorsLine": "Agribusiness · Technology · Finance · Automotive · Food and beverage",
+    "lede": "Ouvert helps leaders of these companies see where to act, set priorities and prepare the transformation. The work connects planning, budgeting, processes, data and AI with financial discipline and governance.",
+    "ctaPrimary": "See the Ouvert Diagnosis",
     "ctaSecondary": "See how we work",
-    "support": "We start with the business problem. Technology comes in when the value hypothesis holds.",
-    "challengeTitle": "The chance to use AI is growing. Clarity about where to start is not always there.",
-    "challengeLede": "Scattered data, fragmented processes, and isolated initiatives make it hard to know what to prioritize. Without a clear economic hypothesis, the company risks automating a bad routine or investing before it understands the return.",
-    "situations": [
-      { "title": "What to automate first", "text": "There are repetitive tasks, but no one knows which of them is worth automating first." },
-      { "title": "Data that never reaches the decision", "text": "Data and systems exist, but they do not arrive together at the operational decision." },
-      { "title": "Moving ahead without losing control", "text": "Leadership needs to move ahead with AI without losing control, traceability, or accountability." }
+    "tagline": "Turn intelligence into operational results.",
+    "problemTitle": "The opportunity is there. The decision about where to start is what is usually missing.",
+    "problems": [
+      "Financial and operating information do not form a single view.",
+      "The company has several initiatives, but does not know which ones deserve resources first.",
+      "There are opportunities for automation and AI, but the process, the data and the controls are not ready yet."
     ],
-    "doesTitle": "From the decision to the operation, with the result at the center.",
-    "does": [
-      { "title": "Choose where to act", "text": "Identify opportunities and assess impact, effort, risks, and dependencies." },
-      { "title": "Design the change", "text": "Connect strategy, processes, data, people, and technology into a workable path." },
-      { "title": "Lead and follow through", "text": "Support implementation, set governance, and measure what changed." }
-    ],
-    "doesCta": "See the work",
-    "pathTitle": "A clear path before scaling.",
-    "pathSteps": ["Understand", "Prioritize", "Design", "Implement", "Follow"],
-    "pathLede": "Each stage reduces one uncertainty and prepares the next. The work starts with diagnosis and, when it makes sense and the client decides, moves on to transformation.",
+    "offerTitle": "Ouvert Diagnosis — clarity on where to act, in 10 business days.",
+    "offerCta": "See the scope and request a diagnosis",
+    "questionLabel": "Working question",
+    "questionNote": "It is a working question, not a case.",
     "sectorEyebrow": "Where we can work",
     "sectorTitle": "The method is the same. The sector changes the first look.",
     "sectorLede": "This is not a client list. It is where the same work meets a different business.",
     "sectorLabel": "Sector",
+    "modelTitle": "What supports a decision",
+    "modelText": "Ouvert connects the elements that support a decision: objectives, resources, processes, data, owners and controls. The recommendation can then be examined and turned into next steps.",
+    "modelNote": "It is a model of the method.",
+    "diagramWrap": "Governance, evidence and follow-through",
+    "diagramNodes": [
+      "Objectives and budget",
+      "Finance and resources",
+      "Processes and people",
+      "Data and systems",
+      "Decisions and priorities",
+      "Actions and owners"
+    ],
+    "diagramAlt": "Objectives and budget lead to finance and resources, which relate to processes and people and to data and systems. Decisions and priorities follow, then actions and owners. Governance, evidence and follow-through wrap the whole.",
+    "flowTitle": "From signal to control",
+    "flow": [
+      "Signal",
+      "Decision",
+      "Action",
+      "Control"
+    ],
+    "lensesTitle": "Dimensions of the method",
+    "lensesNote": "These are dimensions of the method, not client results.",
+    "lenses": [
+      {
+        "title": "Financial performance",
+        "text": "Revenue, margin, cost, balance and cash."
+      },
+      {
+        "title": "Planning and budgeting",
+        "text": "Targets, scenarios, allocation and follow-through."
+      },
+      {
+        "title": "Processes and decisions",
+        "text": "Steps, exceptions, data, systems and owners."
+      },
+      {
+        "title": "AI and automation",
+        "text": "Where they can support the work, where they are not needed, and which dependencies must be resolved."
+      },
+      {
+        "title": "Governance",
+        "text": "Who decides, who reviews, and what evidence supports the decision."
+      }
+    ],
+    "pathTitle": "Start with what has to be decided. Move on only when the path makes sense.",
+    "pathHeadDoes": "What is done",
+    "pathHeadOutput": "Output",
+    "pathSteps": [
+      {
+        "name": "Diagnose",
+        "does": "Understand data, finance, objectives and operations.",
+        "output": "Findings and prioritized opportunities."
+      },
+      {
+        "name": "Decide",
+        "does": "Choose the focus, the resources, the risks and the conditions for moving on.",
+        "output": "A recorded decision and the scope of the next stage."
+      },
+      {
+        "name": "Plan",
+        "does": "Connect strategy, budget, process, technology and owners.",
+        "output": "A transformation plan and follow-through measures."
+      },
+      {
+        "name": "Lead",
+        "does": "Coordinate the change with the client and partners within the scope.",
+        "output": "A process, solution or routine in place."
+      },
+      {
+        "name": "Follow",
+        "does": "Review adoption, indicators, risks and hypotheses.",
+        "output": "A decision to adjust, expand or stop."
+      }
+    ],
+    "pathNote": "The diagnosis can be engaged and closed on its own. Transformation needs its own decision and scope.",
+    "offeringsTitle": "What can be engaged",
+    "offeringsNote": "The capabilities support this work. They are not five separate services.",
+    "offerings": [
+      {
+        "title": "Ouvert Diagnosis",
+        "text": "Scope, term and price are published."
+      },
+      {
+        "title": "Strategic planning and budgeting",
+        "text": "A project defined by the client's context, objectives and planning cycle."
+      },
+      {
+        "title": "Operational transformation with AI",
+        "text": "A later stage, designed after diagnosis and prioritization. Scope and investment are set per project."
+      }
+    ],
     "ideasTitle": "Strategy is also built in public.",
     "ideasCta": "See articles and posts",
-    "closeTitle": "What decision does your company need to make now?",
-    "closeLede": "Share the context. The conversation starts with the problem and the result that needs to change.",
-    "closeCta": "Talk with Ouvert"
+    "closeTitle": "Bring the decision you need to make.",
+    "closeLede": "Share the context, the company and the decision horizon. The conversation starts by seeing what needs to become clear.",
+    "closeCta": "Request the Ouvert Diagnosis"
   },
   "practice": {
-    "index": "01  /  What we do",
-    "title": "Strategy and operational intelligence to change how the work is done.",
-    "lede": "Ouvert connects business objectives to opportunities for improvement, data, processes, and artificial intelligence. The recommendation starts with the economics of the decision. Implementation is designed to fit the company's operational and governance reality.",
+    "index": "01  /  What we solve",
+    "title": "What we solve",
+    "lede": "Three pieces of work can be engaged. Diagnosis is the entry. Planning and transformation have their own scope. Capabilities and sectors support that work. They are not a menu of standalone services.",
     "fronts": [
-      { "title": "Strategy and prioritization", "text": "Decide where to concentrate resources, which hypotheses to test, and how to compare opportunities for growth, efficiency, and risk.", "delivers": "Possible deliverables: diagnosis, opportunity map, value hypotheses, prioritization criteria, and an executive plan." },
-      { "title": "Operational intelligence and AI", "text": "Identify how data and AI can support decisions and workflows, and map dependencies across data, systems, people, and controls.", "delivers": "Possible deliverables: process design, functional architecture of the solution, prioritized use cases, performance criteria, and an implementation plan." },
-      { "title": "Transformation and governance", "text": "Prepare the organization to change processes and responsibilities with appropriate control, measurement, and oversight.", "delivers": "Possible deliverables: future operating model, roles and approvals, AI policies and controls, a transition plan, and follow-up indicators." }
+      {
+        "title": "Strategy and prioritization",
+        "text": "Decide where to concentrate resources, which hypotheses to test, and how to compare opportunities for growth, efficiency, and risk.",
+        "delivers": "Possible deliverables: diagnosis, opportunity map, value hypotheses, prioritization criteria, and an executive plan."
+      },
+      {
+        "title": "Operational intelligence and AI",
+        "text": "Identify how data and AI can support decisions and workflows, and map dependencies across data, systems, people, and controls.",
+        "delivers": "Possible deliverables: process design, functional architecture of the solution, prioritized use cases, performance criteria, and an implementation plan."
+      },
+      {
+        "title": "Transformation and governance",
+        "text": "Prepare the organization to change processes and responsibilities with appropriate control, measurement, and oversight.",
+        "delivers": "Possible deliverables: future operating model, roles and approvals, AI policies and controls, a transition plan, and follow-up indicators."
+      }
     ],
     "entryTitle": "Opportunity and path diagnosis",
     "entryLede": "In a short scope, clarify where the opportunity is, what must be solved first, and which path is worth testing.",
@@ -118,21 +223,76 @@
     "portfolioLede": "They stay in the portfolio, alongside the diagnosis and transformation path. Planning sets priorities and hypotheses. Budgeting turns choices into resources, targets, and follow-up.",
     "sequenceTitle": "Two stages, one at a time",
     "sequence": [
-      { "title": "Diagnosis and prioritization", "text": "Understand context, objectives, processes, data, constraints, and opportunities. Assess value, feasibility, risks, and dependencies. Deliver a prioritized map and a recommendation of what to do first." },
-      { "title": "Transformation", "text": "When it makes sense and the client decides, move on to designing and leading the operational change: processes, data, technology, people, governance, and follow-up." }
+      {
+        "title": "Diagnosis and prioritization",
+        "text": "Understand context, objectives, processes, data, constraints, and opportunities. Assess value, feasibility, risks, and dependencies. Deliver a prioritized map and a recommendation of what to do first."
+      },
+      {
+        "title": "Transformation",
+        "text": "When it makes sense and the client decides, move on to designing and leading the operational change: processes, data, technology, people, governance, and follow-up."
+      }
     ],
-    "sequenceNote": "Diagnosis is the entry. Transformation is the next stage. The continuity is explained. Nothing requires hiring both at once."
+    "sequenceNote": "Diagnosis is the entry. Transformation is the next stage. The continuity is explained. Nothing requires hiring both at once.",
+    "levelsTitle": "What changes by level",
+    "levels": [
+      {
+        "title": "Diagnosis",
+        "text": "A short scope, with term and investment published. It can close on its own."
+      },
+      {
+        "title": "Capabilities",
+        "text": "Finance, planning, processes, AI and governance are dimensions of the method. They are not five separate engagements."
+      },
+      {
+        "title": "Sectors",
+        "text": "The method is the same. The sector changes the working question, not the kind of proof."
+      },
+      {
+        "title": "Sequence",
+        "text": "After the diagnosis, moving on requires a new decision and a new scope."
+      }
+    ]
   },
   "method": {
     "index": "02  /  How we work",
     "title": "How we work",
     "lede": "The sequence is visible. The client takes part in the decisions. Controls follow the risk of what is being changed.",
     "steps": [
-      { "title": "Understand the context", "text": "Objectives, constraints, processes, indicators, and current decisions." },
-      { "title": "Map opportunities and risks", "text": "Value hypotheses, available data, effort, impact, and exposure." },
-      { "title": "Prioritize and design", "text": "Choose what to test. Define the future process, responsibilities, controls, and metrics." },
-      { "title": "Implement with the client", "text": "Coordinate the change, the partners, and the tools. Follow adoption and integration within the scope." },
-      { "title": "Measure and adjust", "text": "Check results, revisit hypotheses, and decide what to expand, correct, or stop." }
+      {
+        "title": "Understand the context",
+        "text": "Objectives, constraints, processes, indicators, and current decisions.",
+        "inputs": "Objectives, constraints, processes, indicators and current decisions.",
+        "output": "An organized reading of the context.",
+        "roles": "Leadership brings the context. Ouvert leads the listening."
+      },
+      {
+        "title": "Map opportunities and risks",
+        "text": "Value hypotheses, available data, effort, impact, and exposure.",
+        "inputs": "Hypotheses, available data, effort, impact and exposure.",
+        "output": "A map of opportunities and risks.",
+        "roles": "Ouvert organizes the hypotheses. The client confirms what is relevant."
+      },
+      {
+        "title": "Prioritize and design",
+        "text": "Choose what to test. Define the future process, responsibilities, controls, and metrics.",
+        "inputs": "What is worth testing, the future process and the metrics.",
+        "output": "A choice of what to test, with responsibilities and controls.",
+        "roles": "The decision to move on belongs to the client. Ouvert designs the path."
+      },
+      {
+        "title": "Implement with the client",
+        "text": "Coordinate the change, the partners, and the tools. Follow adoption and integration within the scope.",
+        "inputs": "An approved scope, with partners and tools defined.",
+        "output": "A coordinated change, with adoption followed within the scope.",
+        "roles": "Ouvert coordinates. Direct execution depends on what was engaged."
+      },
+      {
+        "title": "Measure and adjust",
+        "text": "Check results, revisit hypotheses, and decide what to expand, correct, or stop.",
+        "inputs": "Observed results and hypotheses under review.",
+        "output": "A decision to expand, correct or stop.",
+        "roles": "Ouvert brings the reading. The client decides the next step."
+      }
     ],
     "principlesTitle": "Principles",
     "principles": [
@@ -143,7 +303,11 @@
       "Real adoption by the operation."
     ],
     "scopeTitle": "Who does what",
-    "scopeLede": "Each engagement states what Ouvert executes, what it designs or coordinates, and what depends on suppliers or the client's teams. Scope is not left implicit."
+    "scopeLede": "Each engagement states what Ouvert executes, what it designs or coordinates, and what depends on suppliers or the client's teams. Scope is not left implicit.",
+    "link": "The scope, term and investment of the diagnosis are on the Ouvert Diagnosis page.",
+    "inputsLabel": "Inputs",
+    "outputLabel": "Output",
+    "rolesLabel": "Roles and decisions"
   },
   "diagnosis": {
     "title": "Ouvert Diagnosis",
@@ -155,7 +319,13 @@
     "credit": "The amount is credited against an implementation engaged within 30 days after delivery.",
     "clock": "The term is counted from receipt of the information required.",
     "more": "See the diagnosis",
-    "cta": "Talk about the diagnosis"
+    "cta": "Talk about the diagnosis",
+    "deliverables": [
+      "Executive report",
+      "Prioritized findings",
+      "90-day action plan",
+      "Two remote meetings of 60 minutes"
+    ]
   },
   "experience": {
     "heading": "Experience with organizations such as"
@@ -172,15 +342,15 @@
     "acceptTitle": "What problem the firm takes on",
     "acceptLede": "Where to invest, how to improve an operation, how to prepare for growth, or how to respond to a material change. Ouvert does not present itself as a generic AI agency, a software factory, or a tool reseller.",
     "founderTitle": "Who signs",
-    "founderLede": "Otávio Berti — Luís Otávio Berti — leads the firm. Experience in finance, risk, governance, and processes informs the practice. It is not a full résumé, and it is not a promise of results.",
+    "founderLede": "Luís Otávio Berti leads the firm. Otávio's experience in finance, risk, governance and processes informs the practice. It is not a full résumé, and it is not a promise of results.",
     "bookTitle": "Book",
     "bookLede": "Hypotheses Survive the Decision, by Otávio Berti, is forthcoming.",
     "channelsTitle": "Base and channels"
   },
   "contact": {
     "index": "05  /  Talk",
-    "title": "Let us start with the decision your company needs to make.",
-    "lede": "Briefly share the context, the result that needs to change, and who should join the conversation.",
+    "title": "Talk",
+    "lede": "Share the context, the company and the decision horizon. The conversation starts by seeing what needs to become clear.",
     "name": "Name",
     "company": "Company",
     "email": "Email",
@@ -194,7 +364,26 @@
     "sent": "The message was sent.",
     "sendError": "The message could not be sent. Use the email below.",
     "missingEndpoint": "Form delivery is not connected yet. Use the email below.",
-    "required": "Fill in the required fields."
+    "required": "Fill in the required fields.",
+    "interest": "Interest",
+    "interests": [
+      {
+        "value": "",
+        "label": "No preference yet"
+      },
+      {
+        "value": "diagnostico",
+        "label": "Ouvert Diagnosis"
+      },
+      {
+        "value": "planejamento",
+        "label": "Strategic planning and budgeting"
+      },
+      {
+        "value": "transformacao",
+        "label": "Operational transformation"
+      }
+    ]
   },
   "footer": {
     "rights": "OUVERT Estratégias Corporativas",
@@ -208,5 +397,102 @@
     "experiencia": "Professional experience",
     "projeto": "Project",
     "cliente": "Client"
+  },
+  "diagnosisPage": {
+    "index": "02  /  Diagnosis",
+    "title": "Ouvert Diagnosis",
+    "lede": "Clarity on where to act, in a short scope. The work reads the situation and returns a recommendation that can be examined.",
+    "scopeTitle": "Scope",
+    "scope": "See where the opportunity is, what must be solved first, and which path is worth testing.",
+    "inputsTitle": "Input information",
+    "inputs": "Up to 12 months of income statement, cash, payables and receivables, debt and available indicators, according to the scope and to whether the data exists.",
+    "limitsTitle": "What is not included",
+    "limits": "Accounting reconstruction, audit, a tax opinion and implementation are not included, unless engaged separately.",
+    "deliverablesTitle": "Expected deliverables",
+    "bridge": "The diagnosis opens the work. The later stages are on How we work.",
+    "cta": "Request a diagnosis",
+    "dataTitle": "Documents",
+    "dataText": "Diagnosis documents are received through the form or by encrypted email."
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "How will the financial data be handled?",
+        "a": "Diagnosis documents are received through the form or by encrypted email."
+      },
+      {
+        "q": "What do I receive at the end of the 10 business days?",
+        "a": "An executive report, prioritized findings, a 90-day action plan and two remote meetings of 60 minutes."
+      },
+      {
+        "q": "When does the term start?",
+        "a": "The term of 10 business days is counted from receipt of the information required."
+      },
+      {
+        "q": "What is not included?",
+        "a": "Accounting reconstruction, audit, a tax opinion and implementation are not included, unless engaged separately."
+      },
+      {
+        "q": "Must the transformation be engaged after the diagnosis?",
+        "a": "No. The diagnosis can be engaged and closed on its own."
+      },
+      {
+        "q": "Is the diagnosis amount credited?",
+        "a": "The amount is credited against an implementation engaged within 30 days after delivery."
+      },
+      {
+        "q": "Does Ouvert sell software or licences?",
+        "a": "No. Ouvert is a consultancy. The work is strategy and operational intelligence."
+      },
+      {
+        "q": "How are the scope and the investment of the transformation set?",
+        "a": "Per project, after the diagnosis and the prioritization."
+      },
+      {
+        "q": "What information is used?",
+        "a": "Up to 12 months of income statement, cash, payables and receivables, debt and available indicators, according to the scope and to whether the data exists."
+      }
+    ]
+  },
+  "governance": {
+    "title": "How data is handled",
+    "items": [
+      {
+        "title": "How it is sent",
+        "text": ""
+      },
+      {
+        "title": "Access",
+        "text": ""
+      },
+      {
+        "title": "Storage",
+        "text": ""
+      },
+      {
+        "title": "AI providers",
+        "text": ""
+      },
+      {
+        "title": "Training",
+        "text": ""
+      },
+      {
+        "title": "Retention",
+        "text": ""
+      },
+      {
+        "title": "Disposal",
+        "text": ""
+      }
+    ]
+  },
+  "fit": {
+    "title": "When the work fits",
+    "fitsTitle": "It fits",
+    "fits": "",
+    "notTitle": "It does not fit",
+    "notFit": ""
   }
 }

@@ -1,9 +1,9 @@
 {
   "meta": {
-    "homeTitle": "OUVERT — Transforme inteligencia en resultado operacional.",
-    "homeDescription": "Ouvert ayuda a las direcciones a decidir dónde la IA y la automatización pueden mejorar el negocio, diseñar el camino y acompañar el resultado.",
-    "practiceTitle": "Qué hacemos",
-    "practiceDescription": "Estrategia e inteligencia operacional para transformar la forma de trabajar. Tres frentes, sin vender la IA como herramienta aislada.",
+    "homeTitle": "OUVERT — Estrategia e inteligencia operacional con IA aplicada al negocio.",
+    "homeDescription": "Ouvert ayuda a las direcciones a entender dónde actuar, ordenar prioridades y preparar la transformación. Diagnóstico en 10 días hábiles, R$ 4.900.",
+    "practiceTitle": "Qué resolvemos",
+    "practiceDescription": "Diagnóstico, planificación estratégica y presupuesto, y transformación operacional con IA. Las capacidades sostienen el trabajo.",
     "methodTitle": "Cómo trabajamos",
     "methodDescription": "De la escucha al seguimiento: cinco etapas, con el cliente en las decisiones y controles proporcionales al riesgo.",
     "ideasTitle": "Ideas",
@@ -11,16 +11,20 @@
     "aboutTitle": "Sobre Ouvert",
     "aboutDescription": "Una boutique de estrategia e inteligencia operacional. La firma conduce. Otávio Berti firma lo que la casa publica.",
     "contactTitle": "Conversar",
-    "contactDescription": "Cuente el contexto y el resultado que tiene que cambiar. La conversación empieza por el problema.",
+    "contactDescription": "Cuente el contexto, la empresa y el horizonte de la decisión. La conversación empieza por entender qué tiene que quedar claro.",
     "notFoundTitle": "Página no encontrada",
-    "notFoundDescription": "Esta dirección no está en el mapa del sitio."
+    "notFoundDescription": "Esta dirección no está en el mapa del sitio.",
+    "diagnosisTitle": "Diagnóstico Ouvert",
+    "diagnosisDescription": "Alcance, información de entrada, plazo de 10 días hábiles e inversión de R$ 4.900. El plazo empieza al recibir la información necesaria."
   },
   "nav": {
-    "practice": "Qué hacemos",
+    "practice": "Qué resolvemos",
     "method": "Cómo trabajamos",
     "ideas": "Ideas",
     "about": "Sobre",
-    "talk": "Conversar"
+    "talk": "Conversar",
+    "diagnosis": "Diagnóstico",
+    "request": "Solicitar diagnóstico"
   },
   "a11y": {
     "skip": "Ir al contenido",
@@ -46,7 +50,10 @@
     "governanca": "Gobernanza",
     "setores": "Sectores"
   },
-  "formats": { "artigo": "Artículo", "post": "Post" },
+  "formats": {
+    "artigo": "Artículo",
+    "post": "Post"
+  },
   "ideasUi": {
     "all": "Todo",
     "articles": "Artículos",
@@ -59,51 +66,149 @@
     "page": "Página",
     "readArticle": "Leer el artículo en LinkedIn",
     "openPost": "Abrir el post en LinkedIn",
-    "context": "Lectura en el sitio"
+    "context": "Lectura en el sitio",
+    "readLinkedIn": "Leer en LinkedIn"
   },
   "home": {
     "index": "00  /  Inicio",
-    "eyebrow": "Estrategia · Operaciones · Inteligencia artificial",
-    "title": "Transforme inteligencia en resultado operacional.",
-    "lede": "Ouvert ayuda a las direcciones a decidir dónde la IA y la automatización pueden mejorar el negocio, diseñar el camino para capturar ese valor y acompañar el resultado. Estrategia, operación, disciplina financiera y gobernanza trabajan juntas desde la primera decisión.",
-    "ctaPrimary": "Conversar sobre un desafío",
+    "eyebrow": "Estrategia · Finanzas · Operaciones · Inteligencia artificial",
+    "title": "Estrategia e inteligencia operacional con IA aplicada al negocio.",
+    "sectorsLine": "Agro · Tecnología · Finanzas · Automotriz · Alimentos y bebidas",
+    "lede": "Ouvert ayuda a las direcciones de estas empresas a entender dónde actuar, ordenar prioridades y preparar la transformación. El trabajo conecta planificación, presupuesto, procesos, datos e IA con disciplina financiera y gobernanza.",
+    "ctaPrimary": "Conocer el Diagnóstico Ouvert",
     "ctaSecondary": "Ver cómo trabajamos",
-    "support": "Empezamos por el problema del negocio. La tecnología entra cuando la hipótesis de valor tiene sentido.",
-    "challengeTitle": "La oportunidad de usar IA crece. La claridad sobre por dónde empezar, no siempre.",
-    "challengeLede": "Datos dispersos, procesos fragmentados e iniciativas aisladas dificultan saber qué priorizar. Sin una hipótesis económica clara, la empresa corre el riesgo de automatizar una rutina mala o de invertir antes de entender el retorno.",
-    "situations": [
-      { "title": "Qué automatizar primero", "text": "Hay tareas repetitivas, pero nadie sabe cuál conviene automatizar primero." },
-      { "title": "Datos que no llegan a la decisión", "text": "Hay datos y sistemas, pero no llegan juntos a la decisión operacional." },
-      { "title": "Avanzar sin perder el control", "text": "La dirección necesita avanzar con IA sin perder control, trazabilidad ni responsabilidad." }
+    "tagline": "Transforme inteligencia en resultado operacional.",
+    "problemTitle": "La oportunidad existe. La decisión sobre por dónde empezar es la que suele faltar.",
+    "problems": [
+      "La información financiera y operacional no forma una visión única.",
+      "La empresa tiene varias iniciativas, pero no sabe cuáles merecen recursos primero.",
+      "Hay oportunidades de automatización e IA, pero el proceso, los datos y los controles todavía no están listos."
     ],
-    "doesTitle": "De la decisión a la operación, con el resultado en el centro.",
-    "does": [
-      { "title": "Elegir dónde actuar", "text": "Identificar oportunidades y evaluar impacto, esfuerzo, riesgos y dependencias." },
-      { "title": "Diseñar el cambio", "text": "Conectar estrategia, procesos, datos, personas y tecnología en un camino viable." },
-      { "title": "Conducir y acompañar", "text": "Apoyar la implantación, establecer gobernanza y medir lo que cambió." }
-    ],
-    "doesCta": "Conocer la actuación",
-    "pathTitle": "Un camino claro antes de escalar.",
-    "pathSteps": ["Entender", "Priorizar", "Diseñar", "Implantar", "Acompañar"],
-    "pathLede": "Cada etapa reduce una incertidumbre y prepara la siguiente. El trabajo empieza por el diagnóstico y, cuando tiene sentido y hay decisión del cliente, avanza hacia la transformación.",
+    "offerTitle": "Diagnóstico Ouvert — claridad sobre dónde actuar, en 10 días hábiles.",
+    "offerCta": "Ver el alcance y solicitar diagnóstico",
+    "questionLabel": "Pregunta de trabajo",
+    "questionNote": "Es una pregunta de trabajo, no un caso.",
     "sectorEyebrow": "Dónde podemos actuar",
     "sectorTitle": "El método es el mismo. El sector cambia la primera mirada.",
     "sectorLede": "No es una lista de clientes. Es donde el mismo trabajo encuentra un negocio distinto.",
     "sectorLabel": "Sector",
+    "modelTitle": "Qué sostiene una decisión",
+    "modelText": "Ouvert conecta los elementos que sostienen una decisión: objetivos, recursos, procesos, datos, responsables y controles. Así, la recomendación puede examinarse y convertirse en próximos pasos.",
+    "modelNote": "Es un modelo del método.",
+    "diagramWrap": "Gobernanza, evidencias y seguimiento",
+    "diagramNodes": [
+      "Objetivos y presupuesto",
+      "Finanzas y recursos",
+      "Procesos y personas",
+      "Datos y sistemas",
+      "Decisiones y prioridades",
+      "Acciones y responsables"
+    ],
+    "diagramAlt": "Los objetivos y el presupuesto llevan a finanzas y recursos, que se relacionan con procesos y personas y con datos y sistemas. De ahí siguen decisiones y prioridades, y después acciones y responsables. La gobernanza, las evidencias y el seguimiento envuelven el conjunto.",
+    "flowTitle": "De la señal al control",
+    "flow": [
+      "Señal",
+      "Decisión",
+      "Acción",
+      "Control"
+    ],
+    "lensesTitle": "Dimensiones del método",
+    "lensesNote": "Son dimensiones del método, no resultados de clientes.",
+    "lenses": [
+      {
+        "title": "Desempeño financiero",
+        "text": "Ingreso, margen, costo, equilibrio y caja."
+      },
+      {
+        "title": "Planificación y presupuesto",
+        "text": "Metas, escenarios, asignación y seguimiento."
+      },
+      {
+        "title": "Procesos y decisiones",
+        "text": "Etapas, excepciones, datos, sistemas y responsables."
+      },
+      {
+        "title": "IA y automatización",
+        "text": "Dónde pueden apoyar el trabajo, dónde no son necesarias y qué dependencias hay que resolver."
+      },
+      {
+        "title": "Gobernanza",
+        "text": "Quién decide, quién revisa y qué evidencia sostiene la decisión."
+      }
+    ],
+    "pathTitle": "Empiece por lo que hay que decidir. Avance solo cuando el camino tenga sentido.",
+    "pathHeadDoes": "Qué se hace",
+    "pathHeadOutput": "Salida",
+    "pathSteps": [
+      {
+        "name": "Diagnosticar",
+        "does": "Entender datos, finanzas, objetivos y operación.",
+        "output": "Hallazgos y oportunidades priorizadas."
+      },
+      {
+        "name": "Decidir",
+        "does": "Elegir foco, recursos, riesgos y condiciones para avanzar.",
+        "output": "Decisión registrada y alcance de la etapa siguiente."
+      },
+      {
+        "name": "Planificar",
+        "does": "Conectar estrategia, presupuesto, proceso, tecnología y responsables.",
+        "output": "Plan de transformación y medidas de seguimiento."
+      },
+      {
+        "name": "Conducir",
+        "does": "Coordinar el cambio con el cliente y los socios según el alcance.",
+        "output": "Proceso, solución o rutina implantada."
+      },
+      {
+        "name": "Acompañar",
+        "does": "Revisar adopción, indicadores, riesgos e hipótesis.",
+        "output": "Decisión de ajustar, ampliar o interrumpir."
+      }
+    ],
+    "pathNote": "El diagnóstico puede contratarse y cerrarse por sí solo. La transformación requiere decisión y alcance propios.",
+    "offeringsTitle": "Qué se puede contratar",
+    "offeringsNote": "Las capacidades sostienen estos trabajos. No son cinco servicios separados.",
+    "offerings": [
+      {
+        "title": "Diagnóstico Ouvert",
+        "text": "Alcance, plazo y precio publicados."
+      },
+      {
+        "title": "Planejamento estratégico e orçamento",
+        "text": "Proyecto definido según el contexto, los objetivos y el ciclo de planificación del cliente."
+      },
+      {
+        "title": "Transformação operacional com IA",
+        "text": "Etapa posterior, diseñada después del diagnóstico y la priorización. Alcance e inversión definidos por proyecto."
+      }
+    ],
     "ideasTitle": "La estrategia también se construye en público.",
     "ideasCta": "Ver artículos y posts",
-    "closeTitle": "¿Qué decisión necesita tomar ahora su empresa?",
-    "closeLede": "Cuente el contexto. La conversación empieza por el problema y por el resultado que tiene que cambiar.",
-    "closeCta": "Conversar con Ouvert"
+    "closeTitle": "Traiga la decisión que necesita tomar.",
+    "closeLede": "Cuente el contexto, la empresa y el horizonte de la decisión. La conversación empieza por entender qué tiene que quedar claro.",
+    "closeCta": "Solicitar el Diagnóstico Ouvert"
   },
   "practice": {
-    "index": "01  /  Qué hacemos",
-    "title": "Estrategia e inteligencia operacional para transformar la forma de trabajar.",
-    "lede": "Ouvert conecta objetivos de negocio con oportunidades de mejora, datos, procesos e inteligencia artificial. La recomendación empieza por la economía de la decisión. La implantación se diseña para caber en la realidad operacional y de gobernanza de la empresa.",
+    "index": "01  /  Qué resolvemos",
+    "title": "Qué resolvemos",
+    "lede": "Se pueden contratar tres trabajos. El diagnóstico es la entrada. La planificación y la transformación tienen alcance propio. Las capacidades y los sectores sostienen esos trabajos. No son una lista de servicios sueltos.",
     "fronts": [
-      { "title": "Estrategia y priorización", "text": "Decidir dónde concentrar recursos, qué hipótesis probar y cómo comparar oportunidades de crecimiento, eficiencia y riesgo.", "delivers": "Entregables posibles: diagnóstico, mapa de oportunidades, hipótesis de valor, criterios de priorización y plan ejecutivo." },
-      { "title": "Inteligencia operacional e IA", "text": "Identificar cómo los datos y la IA pueden apoyar decisiones y flujos de trabajo, y mapear dependencias de datos, sistemas, personas y controles.", "delivers": "Entregables posibles: diseño de proceso, arquitectura funcional de la solución, casos de uso priorizados, criterios de desempeño y plan de implantación." },
-      { "title": "Transformación y gobernanza", "text": "Preparar a la organización para cambiar procesos y responsabilidades con control, medición y supervisión apropiados.", "delivers": "Entregables posibles: modelo operacional futuro, roles y aprobaciones, políticas y controles de IA, plan de transición e indicadores de seguimiento." }
+      {
+        "title": "Estrategia y priorización",
+        "text": "Decidir dónde concentrar recursos, qué hipótesis probar y cómo comparar oportunidades de crecimiento, eficiencia y riesgo.",
+        "delivers": "Entregables posibles: diagnóstico, mapa de oportunidades, hipótesis de valor, criterios de priorización y plan ejecutivo."
+      },
+      {
+        "title": "Inteligencia operacional e IA",
+        "text": "Identificar cómo los datos y la IA pueden apoyar decisiones y flujos de trabajo, y mapear dependencias de datos, sistemas, personas y controles.",
+        "delivers": "Entregables posibles: diseño de proceso, arquitectura funcional de la solución, casos de uso priorizados, criterios de desempeño y plan de implantación."
+      },
+      {
+        "title": "Transformación y gobernanza",
+        "text": "Preparar a la organización para cambiar procesos y responsabilidades con control, medición y supervisión apropiados.",
+        "delivers": "Entregables posibles: modelo operacional futuro, roles y aprobaciones, políticas y controles de IA, plan de transición e indicadores de seguimiento."
+      }
     ],
     "entryTitle": "Diagnóstico de oportunidades y camino",
     "entryLede": "En un alcance corto, aclarar dónde hay oportunidad, qué hay que resolver primero y qué camino conviene probar.",
@@ -118,21 +223,76 @@
     "portfolioLede": "Permanecen en el portafolio, junto al recorrido de diagnóstico y transformación. La planificación define prioridades e hipótesis. El presupuesto traduce las elecciones en recursos, metas y seguimiento.",
     "sequenceTitle": "Dos etapas, una a la vez",
     "sequence": [
-      { "title": "Diagnóstico y priorización", "text": "Entender contexto, objetivos, procesos, datos, restricciones y oportunidades. Evaluar valor, viabilidad, riesgos y dependencias. Entregar un mapa priorizado y una recomendación de qué hacer primero." },
-      { "title": "Transformación", "text": "Cuando tiene sentido y hay decisión del cliente, avanzar al diseño y la conducción del cambio operacional: procesos, datos, tecnología, personas, gobernanza y seguimiento." }
+      {
+        "title": "Diagnóstico y priorización",
+        "text": "Entender contexto, objetivos, procesos, datos, restricciones y oportunidades. Evaluar valor, viabilidad, riesgos y dependencias. Entregar un mapa priorizado y una recomendación de qué hacer primero."
+      },
+      {
+        "title": "Transformación",
+        "text": "Cuando tiene sentido y hay decisión del cliente, avanzar al diseño y la conducción del cambio operacional: procesos, datos, tecnología, personas, gobernanza y seguimiento."
+      }
     ],
-    "sequenceNote": "El diagnóstico es la entrada. La transformación es la etapa siguiente. La continuidad está explicada. Nada obliga a contratar las dos a la vez."
+    "sequenceNote": "El diagnóstico es la entrada. La transformación es la etapa siguiente. La continuidad está explicada. Nada obliga a contratar las dos a la vez.",
+    "levelsTitle": "Qué cambia de nivel",
+    "levels": [
+      {
+        "title": "Diagnóstico",
+        "text": "Alcance corto, con plazo e inversión publicados. Puede cerrarse por sí solo."
+      },
+      {
+        "title": "Capacidades",
+        "text": "Finanzas, planificación, procesos, IA y gobernanza son dimensiones del método. No son cinco contrataciones separadas."
+      },
+      {
+        "title": "Setores",
+        "text": "El método es el mismo. El sector cambia la pregunta de trabajo, no el tipo de prueba."
+      },
+      {
+        "title": "Secuencia",
+        "text": "Después del diagnóstico, avanzar exige una decisión y un alcance nuevos."
+      }
+    ]
   },
   "method": {
     "index": "02  /  Cómo trabajamos",
     "title": "Cómo trabajamos",
     "lede": "La secuencia es visible. El cliente participa en las decisiones. Los controles siguen el riesgo de lo que se está cambiando.",
     "steps": [
-      { "title": "Entender el contexto", "text": "Objetivos, restricciones, procesos, indicadores y decisiones actuales." },
-      { "title": "Mapear oportunidades y riesgos", "text": "Hipótesis de valor, datos disponibles, esfuerzo, impacto y exposición." },
-      { "title": "Priorizar y diseñar", "text": "Elegir qué probar. Definir el proceso futuro, las responsabilidades, los controles y las métricas." },
-      { "title": "Implantar con el cliente", "text": "Coordinar el cambio, los socios y las herramientas. Acompañar la adopción y la integración según el alcance." },
-      { "title": "Medir y ajustar", "text": "Verificar resultados, revisar hipótesis y decidir qué ampliar, corregir o interrumpir." }
+      {
+        "title": "Entender el contexto",
+        "text": "Objetivos, restricciones, procesos, indicadores y decisiones actuales.",
+        "inputs": "Objetivos, restricciones, procesos, indicadores y decisiones actuales.",
+        "output": "Lectura organizada del contexto.",
+        "roles": "La dirección trae el contexto. Ouvert conduce la escucha."
+      },
+      {
+        "title": "Mapear oportunidades y riesgos",
+        "text": "Hipótesis de valor, datos disponibles, esfuerzo, impacto y exposición.",
+        "inputs": "Hipótesis, datos disponibles, esfuerzo, impacto y exposición.",
+        "output": "Mapa de oportunidades y riesgos.",
+        "roles": "Ouvert organiza las hipótesis. El cliente confirma lo que es relevante."
+      },
+      {
+        "title": "Priorizar y diseñar",
+        "text": "Elegir qué probar. Definir el proceso futuro, las responsabilidades, los controles y las métricas.",
+        "inputs": "Qué conviene probar, el proceso futuro y las métricas.",
+        "output": "Elección de qué probar, con responsabilidades y controles.",
+        "roles": "La decisión de avanzar es del cliente. Ouvert diseña el camino."
+      },
+      {
+        "title": "Implantar con el cliente",
+        "text": "Coordinar el cambio, los socios y las herramientas. Acompañar la adopción y la integración según el alcance.",
+        "inputs": "Alcance aprobado, socios y herramientas definidos.",
+        "output": "Cambio coordinado, con adopción acompañada dentro del alcance.",
+        "roles": "Ouvert coordina. La ejecución directa depende de lo que se contrató."
+      },
+      {
+        "title": "Medir y ajustar",
+        "text": "Verificar resultados, revisar hipótesis y decidir qué ampliar, corregir o interrumpir.",
+        "inputs": "Resultados observados e hipótesis en revisión.",
+        "output": "Decisión de ampliar, corregir o interrumpir.",
+        "roles": "Ouvert trae la lectura. El cliente decide el paso siguiente."
+      }
     ],
     "principlesTitle": "Principios",
     "principles": [
@@ -143,7 +303,11 @@
       "Adopción real por la operación."
     ],
     "scopeTitle": "Quién hace qué",
-    "scopeLede": "En cada trabajo queda dicho qué ejecuta Ouvert, qué diseña o coordina, y qué depende de proveedores o de los equipos del cliente. El alcance no queda implícito."
+    "scopeLede": "En cada trabajo queda dicho qué ejecuta Ouvert, qué diseña o coordina, y qué depende de proveedores o de los equipos del cliente. El alcance no queda implícito.",
+    "link": "El alcance, el plazo y la inversión del diagnóstico están en la página del Diagnóstico Ouvert.",
+    "inputsLabel": "Entradas",
+    "outputLabel": "Salida",
+    "rolesLabel": "Papeles y decisiones"
   },
   "diagnosis": {
     "title": "Diagnóstico Ouvert",
@@ -155,7 +319,13 @@
     "credit": "El valor se descuenta de una implementación contratada en hasta 30 días después de la entrega.",
     "clock": "El plazo se cuenta a partir de la recepción de las informaciones necesarias.",
     "more": "Ver el diagnóstico",
-    "cta": "Conversar sobre el diagnóstico"
+    "cta": "Conversar sobre el diagnóstico",
+    "deliverables": [
+      "Informe ejecutivo",
+      "Hallazgos priorizados",
+      "Plan de acción de 90 días",
+      "Dos reuniones remotas de 60 minutos"
+    ]
   },
   "experience": {
     "heading": "Experiencia en organizaciones como"
@@ -172,15 +342,15 @@
     "acceptTitle": "Qué problema acepta la firma",
     "acceptLede": "Dónde invertir, cómo mejorar una operación, cómo preparar el crecimiento o cómo responder a un cambio relevante. Ouvert no se presenta como agencia genérica de IA, fábrica de software o revendedora de herramientas.",
     "founderTitle": "Quién firma",
-    "founderLede": "Otávio Berti — Luís Otávio Berti — conduce la firma. La experiencia en finanzas, riesgo, gobernanza y procesos informa la práctica. No es un currículo completo, ni una promesa de resultado.",
+    "founderLede": "Luís Otávio Berti conduce la firma. La experiencia de Otávio en finanzas, riesgo, gobernanza y procesos informa la práctica. No es un currículo completo, ni una promesa de resultado.",
     "bookTitle": "Libro",
     "bookLede": "Hipótesis sobreviven a la decisión, de Otávio Berti, está en breve.",
     "channelsTitle": "Base y canales"
   },
   "contact": {
     "index": "05  /  Conversar",
-    "title": "Empecemos por la decisión que su empresa necesita tomar.",
-    "lede": "Cuente brevemente el contexto, el resultado que tiene que cambiar y quién debe participar de la conversación.",
+    "title": "Conversar",
+    "lede": "Cuente el contexto, la empresa y el horizonte de la decisión. La conversación empieza por entender qué tiene que quedar claro.",
     "name": "Nombre",
     "company": "Empresa",
     "email": "Correo",
@@ -194,7 +364,26 @@
     "sent": "El mensaje fue enviado.",
     "sendError": "No fue posible enviar el mensaje. Use el correo de abajo.",
     "missingEndpoint": "El envío por formulario todavía no está conectado. Use el correo de abajo.",
-    "required": "Complete los campos obligatorios."
+    "required": "Complete los campos obligatorios.",
+    "interest": "Interés",
+    "interests": [
+      {
+        "value": "",
+        "label": "Todavía sin preferencia"
+      },
+      {
+        "value": "diagnostico",
+        "label": "Diagnóstico Ouvert"
+      },
+      {
+        "value": "planejamento",
+        "label": "Planejamento estratégico e orçamento"
+      },
+      {
+        "value": "transformacao",
+        "label": "Transformación operacional"
+      }
+    ]
   },
   "footer": {
     "rights": "OUVERT Estratégias Corporativas",
@@ -208,5 +397,102 @@
     "experiencia": "Experiencia profesional",
     "projeto": "Proyecto",
     "cliente": "Cliente"
+  },
+  "diagnosisPage": {
+    "index": "02  /  Diagnóstico",
+    "title": "Diagnóstico Ouvert",
+    "lede": "Claridad sobre dónde actuar, en un alcance corto. El trabajo lee la situación y devuelve una recomendación que puede examinarse.",
+    "scopeTitle": "Alcance",
+    "scope": "Entender dónde hay oportunidad, qué hay que resolver primero y qué camino conviene probar.",
+    "inputsTitle": "Información de entrada",
+    "inputs": "Hasta 12 meses de estado de resultados, caja, cuentas por pagar y por cobrar, deuda e indicadores disponibles, según el alcance y la existencia de los datos.",
+    "limitsTitle": "Qué no forma parte",
+    "limits": "La reconstrucción contable, la auditoría, el dictamen fiscal y la implementación no forman parte, salvo contratación separada.",
+    "deliverablesTitle": "Entregas previstas",
+    "bridge": "El diagnóstico abre el trabajo. Las etapas siguientes están en Cómo trabajamos.",
+    "cta": "Solicitar diagnóstico",
+    "dataTitle": "Documentos",
+    "dataText": "Los documentos del diagnóstico se reciben por formulario o por correo cifrado."
+  },
+  "faq": {
+    "title": "Preguntas",
+    "items": [
+      {
+        "q": "¿Cómo se tratarán los datos financieros?",
+        "a": "Los documentos del diagnóstico se reciben por formulario o por correo cifrado."
+      },
+      {
+        "q": "¿Qué recibo al final de los 10 días hábiles?",
+        "a": "Informe ejecutivo, hallazgos priorizados, plan de acción de 90 días y dos reuniones remotas de 60 minutos."
+      },
+      {
+        "q": "¿Cuándo empieza el plazo?",
+        "a": "El plazo de 10 días hábiles se cuenta a partir de la recepción de la información necesaria."
+      },
+      {
+        "q": "¿Qué no está incluido?",
+        "a": "La reconstrucción contable, la auditoría, el dictamen fiscal y la implementación no forman parte, salvo contratación separada."
+      },
+      {
+        "q": "¿Hay que contratar la transformación después del diagnóstico?",
+        "a": "No. El diagnóstico puede contratarse y cerrarse por sí solo."
+      },
+      {
+        "q": "¿El valor del diagnóstico se descuenta?",
+        "a": "El valor se descuenta de una implementación contratada en hasta 30 días después de la entrega."
+      },
+      {
+        "q": "¿Ouvert vende software o licencias?",
+        "a": "No. Ouvert es una consultoría. El trabajo es de estrategia e inteligencia operacional."
+      },
+      {
+        "q": "¿Cómo se definen el alcance y la inversión de la transformación?",
+        "a": "Por proyecto, después del diagnóstico y la priorización."
+      },
+      {
+        "q": "¿Qué información entra?",
+        "a": "Hasta 12 meses de estado de resultados, caja, cuentas por pagar y por cobrar, deuda e indicadores disponibles, según el alcance y la existencia de los datos."
+      }
+    ]
+  },
+  "governance": {
+    "title": "Tratamiento de los datos",
+    "items": [
+      {
+        "title": "Canal de envío",
+        "text": ""
+      },
+      {
+        "title": "Acceso",
+        "text": ""
+      },
+      {
+        "title": "Almacenamiento",
+        "text": ""
+      },
+      {
+        "title": "Proveedores de IA",
+        "text": ""
+      },
+      {
+        "title": "Entrenamiento",
+        "text": ""
+      },
+      {
+        "title": "Retención",
+        "text": ""
+      },
+      {
+        "title": "Descarte",
+        "text": ""
+      }
+    ]
+  },
+  "fit": {
+    "title": "Cuándo cabe el trabajo",
+    "fitsTitle": "Cabe",
+    "fits": "",
+    "notTitle": "No cabe",
+    "notFit": ""
   }
 }

@@ -2,6 +2,7 @@ import briefingsJson from "@/content/copy/briefings.json";
 import enCopy from "@/content/copy/en.json";
 import esCopy from "@/content/copy/es.json";
 import formJson from "@/content/copy/form.json";
+import visibilityJson from "@/content/copy/visibility.json";
 import frCopy from "@/content/copy/fr.json";
 import identityJson from "@/content/copy/identity.json";
 import importConfigJson from "@/content/import-config.json";
@@ -84,13 +85,19 @@ export type SiteDraft = {
   feeds: FeedDraft[];
   references: ReferenceItem[];
   form: FormConfig;
+  visibility: {
+    deliverables: boolean;
+    dataChannel: boolean;
+    dataGovernance: boolean;
+    fit: boolean;
+  };
   visuals: typeof visualsJson;
   publish: { owner: string; repo: string; branch: string };
   importConfig: { rssFeedUrl: string; rssTarget: "estudos" | "briefing" };
 };
 
 const themes: FeedTheme[] = ["estrategia", "ia", "financas", "governanca", "setores"];
-const kinds: ReferenceKind[] = ["experiencia", "projeto", "cliente"];
+const kinds: ReferenceKind[] = ["", "experiencia", "executiva", "projeto", "cliente"];
 
 export function bodyToText(body: readonly FeedBlock[] | undefined) {
   if (!body?.length) return "";
@@ -220,6 +227,7 @@ export function initialDraft(): SiteDraft {
     ],
     references: structuredClone(referencesJson) as ReferenceItem[],
     form: structuredClone(formJson),
+    visibility: structuredClone(visibilityJson),
     visuals: structuredClone(visualsJson),
     publish: {
       owner: publishJson.owner,
@@ -251,6 +259,7 @@ export function filesToWrite(before: SiteDraft, after: SiteDraft) {
   push("content/copy/identity.json", before.identity, after.identity);
   push("content/copy/references.json", before.references, after.references);
   push("content/copy/form.json", before.form, after.form);
+  push("content/copy/visibility.json", before.visibility, after.visibility);
   push("content/copy/visuals.json", before.visuals, after.visuals);
   push("content/import-config.json", before.importConfig, {
     rssFeedUrl: after.importConfig.rssFeedUrl.trim(),

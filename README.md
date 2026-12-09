@@ -2,7 +2,7 @@
 
 Site da Ouvert. A firma se apresenta como boutique de estratégia e inteligência operacional. A frase de abertura é «Transforme inteligência em resultado operacional.»
 
-Não há página de casos. O Diagnóstico Ouvert está publicado: 10 dias úteis, R$ 4.900. A faixa de experiência mostra só nomes autorizados, sem logo. O livro aparece em Sobre, como «em breve», sem editora e sem data.
+Não há página de casos. O menu é O que resolvemos, Diagnóstico, Como trabalhamos, Ideias e Sobre, com o botão Solicitar diagnóstico. O Diagnóstico Ouvert está em `/diagnostico/`: 10 dias úteis, R$ 4.900, entregas confirmadas e o canal dos documentos (formulário ou e-mail criptografado). Acesso, provedores de IA, retenção, descarte e o encaixe do trabalho ficam no painel, desligados, até serem preenchidos. A faixa de experiência mostra Vallontano, Safra e Panamby Capital com a legenda confirmada de cada um, sem logo. Rotas antigas (`/atuacao/`, `/casos/`, `/estudos/`, `/briefing/`, `/livro/`) respondem 200 com atualização imediata para o endereço novo, canonical e noindex. O livro aparece em Sobre, como «em breve», sem editora e sem data.
 
 ## Rodar localmente
 

@@ -3,7 +3,7 @@ import esJson from "@/content/copy/es.json";
 import frJson from "@/content/copy/fr.json";
 
 import { aiModelsLabel } from "@/content/ai-claim";
-import { hrefFor, type RouteKey } from "@/lib/routes";
+import { hrefFor, requestHref, type RouteKey } from "@/lib/routes";
 
 import { pt } from "./pt";
 
@@ -68,10 +68,19 @@ export function fill(template: string, label: string = aiModelsLabel()) {
 export function navigation(copy: Dictionary, locale: Locale = defaultLocale) {
   const items: { key: RouteKey; href: string; label: string; index: string; cta?: boolean }[] = [
     { key: "practice", href: hrefFor("practice", locale), label: copy.nav.practice, index: "01" },
-    { key: "method", href: hrefFor("method", locale), label: copy.nav.method, index: "02" },
-    { key: "ideas", href: hrefFor("ideas", locale), label: copy.nav.ideas, index: "03" },
-    { key: "about", href: hrefFor("about", locale), label: copy.nav.about, index: "04" },
-    { key: "contact", href: hrefFor("contact", locale), label: copy.nav.talk, index: "05", cta: true },
+    { key: "diagnosis", href: hrefFor("diagnosis", locale), label: copy.nav.diagnosis, index: "02" },
+    { key: "method", href: hrefFor("method", locale), label: copy.nav.method, index: "03" },
+    { key: "ideas", href: hrefFor("ideas", locale), label: copy.nav.ideas, index: "04" },
+    { key: "about", href: hrefFor("about", locale), label: copy.nav.about, index: "05" },
   ];
   return items;
 }
+
+export function footerNavigation(copy: Dictionary, locale: Locale = defaultLocale) {
+  return [
+    ...navigation(copy, locale),
+    { key: "contact" as const, href: hrefFor("contact", locale), label: copy.nav.talk, index: "06", cta: true },
+  ];
+}
+
+export { requestHref };

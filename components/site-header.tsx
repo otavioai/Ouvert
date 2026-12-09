@@ -9,7 +9,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import { getDictionary, locales, navigation, type Locale } from "@/content/i18n";
 import { normalizePath } from "@/lib/format";
 import { localeFromPath, stripLocale } from "@/lib/i18n-path";
-import { hrefFor, siblingHref } from "@/lib/routes";
+import { hrefFor, requestHref, siblingHref } from "@/lib/routes";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +54,7 @@ export function SiteHeader() {
           aria-label={copy.a11y.mainNav}
         >
           {items.map((item) => {
-            const target = stripLocale(item.href);
+            const target = stripLocale(item.href.split("?")[0] ?? item.href);
             const current = target === "/" ? here === "/" : here === target;
             return (
               <Link
@@ -78,6 +78,13 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <Link
+            href={requestHref(locale)}
+            onClick={() => track("conversation_start", { from: "nav" })}
+            className="ml-2 inline-flex min-h-11 items-center border border-signal bg-signal px-3 font-mono text-[11px] tracking-[0.12em] text-background uppercase hover:bg-foreground"
+          >
+            {copy.nav.request}
+          </Link>
         </nav>
 
         <LanguageSwitch pathname={pathname} locale={locale} label={copy.a11y.language} />
@@ -102,7 +109,7 @@ export function SiteHeader() {
             <div className="mx-auto flex max-w-6xl flex-col px-3 py-2 sm:px-6">
               <LanguageSwitch pathname={pathname} locale={locale} label={copy.a11y.language} compact />
               {items.map((item) => {
-                const target = stripLocale(item.href);
+                const target = stripLocale(item.href.split("?")[0] ?? item.href);
                 const current = target === "/" ? here === "/" : here === target;
                 return (
                   <Link
@@ -125,6 +132,16 @@ export function SiteHeader() {
                   </Link>
                 );
               })}
+              <Link
+                href={requestHref(locale)}
+                onClick={() => {
+                  track("conversation_start", { from: "nav" });
+                  closeMenu();
+                }}
+                className="flex min-h-11 items-center px-2 font-mono text-[12px] tracking-[0.14em] text-signal uppercase"
+              >
+                {copy.nav.request}
+              </Link>
             </div>
           </nav>
         </details>

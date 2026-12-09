@@ -17,108 +17,7 @@ import { formatDate } from "@/lib/format";
 import { hrefFor } from "@/lib/routes";
 import { isShown } from "@/lib/shown";
 
-export function HomeView({ locale, items }: { locale: Locale; items: readonly FeedItem[] }) {
-  const copy = getDictionary(locale);
-  const recent = [...items].sort(byDate).slice(0, 4);
-  return (
-    <>
-      <header className="instrument-grid border-b border-border">
-        <Container className="py-16 sm:py-24 lg:py-28">
-          <p className="kicker text-signal">{copy.home.eyebrow}</p>
-          <h1 className="type-display mt-6 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-7xl">{copy.home.title}</h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{copy.home.lede}</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <TextLink href={hrefFor("contact", locale)} tone="solid">
-              {copy.home.ctaPrimary}
-            </TextLink>
-            <TextLink href={hrefFor("method", locale)}>{copy.home.ctaSecondary}</TextLink>
-          </div>
-        </Container>
-      </header>
-      <section className="border-b border-border bg-card">
-        <Container className="py-6">
-          <p className="max-w-3xl text-sm leading-relaxed text-foreground sm:text-base">{copy.home.support}</p>
-        </Container>
-      </section>
-      <section className="border-b border-border">
-        <Container className="py-16 sm:py-20">
-          <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{copy.home.challengeTitle}</h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.home.challengeLede}</p>
-          <ol className="mt-12 grid gap-8 lg:grid-cols-3">
-            {copy.home.situations.map((item) => (
-              <li key={item.title}>
-                <h3 className="text-lg text-foreground">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-      <section className="border-b border-border">
-        <Container className="py-16 sm:py-20">
-          <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{copy.home.doesTitle}</h2>
-          <ol className="mt-12 grid gap-10">
-            {copy.home.does.map((item, index) => (
-              <li key={item.title} className="grid gap-3 border-t border-border pt-6 sm:grid-cols-12">
-                <p className="font-mono text-[11px] tracking-[0.16em] text-signal sm:col-span-2">0{index + 1}</p>
-                <div className="sm:col-span-10">
-                  <h3 className="text-xl text-foreground">{item.title}</h3>
-                  <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10">
-            <TextLink href={hrefFor("practice", locale)}>{copy.home.doesCta}</TextLink>
-          </div>
-        </Container>
-      </section>
-      <section className="border-b border-border">
-        <Container className="py-16 sm:py-20">
-          <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{copy.home.pathTitle}</h2>
-          <ol className="mt-10 flex flex-wrap gap-x-4 gap-y-3">
-            {copy.home.pathSteps.map((step, index) => (
-              <li key={step} className="flex items-center gap-4">
-                <span className="font-mono text-[12px] tracking-[0.14em] text-foreground uppercase">{step}</span>
-                {index < copy.home.pathSteps.length - 1 ? (
-                  <span aria-hidden="true" className="text-steel">
-                    →
-                  </span>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.home.pathLede}</p>
-          <DiagnosisOffer locale={locale} variant="short" />
-        </Container>
-      </section>
-      <SectorBlock locale={locale} />
-      <ReferenceStrip locale={locale} />
-      <section className="border-b border-border">
-        <Container className="py-16 sm:py-20">
-          <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{copy.home.ideasTitle}</h2>
-          <div className="mt-10">
-            <IdeasBrowser items={recent} copy={copy} locale={locale} limit={4} />
-          </div>
-          <div className="mt-8">
-            <TextLink href={hrefFor("ideas", locale)}>{copy.home.ideasCta}</TextLink>
-          </div>
-        </Container>
-      </section>
-      <section>
-        <Container className="py-16 sm:py-24">
-          <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{copy.home.closeTitle}</h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.home.closeLede}</p>
-          <div className="mt-10">
-            <TextLink href={hrefFor("contact", locale)} tone="solid">
-              {copy.home.closeCta}
-            </TextLink>
-          </div>
-        </Container>
-      </section>
-    </>
-  );
-}
+export { HomeView } from "@/components/home-view";
 
 export function PracticeView({ locale }: { locale: Locale }) {
   const copy = getDictionary(locale);
@@ -126,58 +25,46 @@ export function PracticeView({ locale }: { locale: Locale }) {
     <>
       <PageHeader index={copy.practice.index} title={copy.practice.title} lede={copy.practice.lede} />
       <section className="border-b border-border">
-        <Container className="grid gap-12 py-16">
-          {copy.practice.fronts.map((front, index) => (
-            <article key={front.title} className="grid gap-3 border-t border-border pt-8 sm:grid-cols-12">
-              <p className="font-mono text-[11px] tracking-[0.16em] text-signal sm:col-span-2">0{index + 1}</p>
-              <div className="sm:col-span-10">
-                <h2 className="text-2xl text-foreground">{front.title}</h2>
-                <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{front.text}</p>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-foreground/80">{front.delivers}</p>
-              </div>
-            </article>
-          ))}
-        </Container>
-      </section>
-      <SectorBlock locale={locale} />
-      <section className="border-b border-border">
         <Container className="py-16 sm:py-20">
-          <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{copy.practice.entryTitle}</h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.practice.entryLede}</p>
-          <ul className="mt-8 grid max-w-2xl gap-3">
-            {copy.practice.entryIncludes.map((item) => (
-              <li key={item} className="border-t border-border pt-3 text-base leading-relaxed text-foreground">
-                {item}
-              </li>
+          <h2 className="text-2xl text-foreground">{copy.home.offeringsTitle}</h2>
+          <div className="mt-10 grid gap-8 lg:grid-cols-3">
+            {copy.home.offerings.map((item) => (
+              <article key={item.title} className="border-t border-border pt-4">
+                <h3 className="text-xl text-foreground">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </article>
             ))}
-          </ul>
-          <DiagnosisOffer locale={locale} variant="short" />
+          </div>
+          <div className="mt-8">
+            <TextLink href={hrefFor("diagnosis", locale)}>{copy.home.offerCta}</TextLink>
+          </div>
         </Container>
       </section>
       <section className="border-b border-border">
         <Container className="py-16">
-          <h2 className="text-2xl text-foreground">{copy.practice.portfolioTitle}</h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.practice.portfolioLede}</p>
-        </Container>
-      </section>
-      <section>
-        <Container className="py-16 sm:py-20">
-          <h2 className="type-display max-w-3xl text-3xl sm:text-4xl">{copy.practice.sequenceTitle}</h2>
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            {copy.practice.sequence.map((item, index) => (
+          <h2 className="text-2xl text-foreground">{copy.practice.levelsTitle}</h2>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {copy.practice.levels.map((item) => (
               <article key={item.title}>
-                <p className="font-mono text-[11px] tracking-[0.16em] text-signal uppercase">0{index + 1}</p>
-                <h3 className="mt-3 text-xl text-foreground">{item.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">{item.text}</p>
+                <h3 className="text-lg text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </article>
             ))}
           </div>
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-foreground">{copy.practice.sequenceNote}</p>
-          <div className="mt-10">
-            <TextLink href={hrefFor("contact", locale)} tone="solid">
-              {copy.nav.talk}
-            </TextLink>
-          </div>
+        </Container>
+      </section>
+      <SectorBlock locale={locale} />
+      <section className="border-b border-border">
+        <Container className="py-16">
+          <h2 className="text-2xl text-foreground">{copy.home.lensesTitle}</h2>
+          <p className="mt-3 max-w-2xl text-sm text-steel">{copy.home.lensesNote}</p>
+          <ul className="mt-8 grid max-w-2xl gap-3">
+            {copy.home.lenses.map((item) => (
+              <li key={item.title} className="border-t border-border pt-3 text-base text-foreground">
+                {item.title}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
     </>
@@ -190,18 +77,35 @@ export function MethodView({ locale }: { locale: Locale }) {
     <>
       <PageHeader index={copy.method.index} title={copy.method.title} lede={copy.method.lede} />
       <section id="diagnostico" className="border-b border-border">
-        <Container className="py-16 sm:py-20">
-          <DiagnosisOffer locale={locale} variant="full" />
+        <Container className="py-12">
+          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.method.link}</p>
+          <div className="mt-6">
+            <TextLink href={hrefFor("diagnosis", locale)}>{copy.diagnosis.more}</TextLink>
+          </div>
         </Container>
       </section>
       <section className="border-b border-border">
-        <Container className="grid gap-8 py-16">
+        <Container className="grid gap-10 py-16">
           {copy.method.steps.map((step, index) => (
             <article key={step.title} className="grid gap-3 border-t border-border pt-6 sm:grid-cols-12">
               <p className="font-mono text-[11px] tracking-[0.16em] text-signal sm:col-span-2">0{index + 1}</p>
               <div className="sm:col-span-10">
                 <h2 className="text-2xl text-foreground">{step.title}</h2>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{step.text}</p>
+                <dl className="mt-4 grid max-w-2xl gap-3 text-sm leading-relaxed">
+                  <div>
+                    <dt className="kicker text-steel">{copy.method.inputsLabel}</dt>
+                    <dd className="mt-1 text-foreground">{step.inputs}</dd>
+                  </div>
+                  <div>
+                    <dt className="kicker text-steel">{copy.method.outputLabel}</dt>
+                    <dd className="mt-1 text-foreground">{step.output}</dd>
+                  </div>
+                  <div>
+                    <dt className="kicker text-steel">{copy.method.rolesLabel}</dt>
+                    <dd className="mt-1 text-foreground">{step.roles}</dd>
+                  </div>
+                </dl>
               </div>
             </article>
           ))}
@@ -360,6 +264,9 @@ export function AboutView({ locale }: { locale: Locale }) {
             </a>
             {isShown(site.phone) ? <span className="text-sm text-foreground">{site.phone}</span> : null}
             {isShown(site.whatsapp) ? <span className="text-sm text-foreground">{site.whatsapp}</span> : null}
+            <a className="text-sm text-foreground underline decoration-foreground/30 underline-offset-4" href={hrefFor("contact", locale)}>
+              {copy.nav.talk}
+            </a>
           </p>
         </Container>
       </section>
@@ -404,49 +311,6 @@ export function ContactView({ locale }: { locale: Locale }) {
   );
 }
 
-function DiagnosisOffer({ locale, variant }: { locale: Locale; variant: "short" | "full" }) {
-  const copy = getDictionary(locale);
-  const offer = copy.diagnosis;
-  if (variant === "short") {
-    return (
-      <div className="mt-10 max-w-2xl border-t border-border pt-8">
-        <p className="kicker text-signal">{offer.title}</p>
-        <p className="mt-4 text-base leading-relaxed text-foreground">
-          {offer.term}. {offer.price}. {offer.clock}
-        </p>
-        <div className="mt-6">
-          <TextLink href={`${hrefFor("method", locale)}#diagnostico`}>{offer.more}</TextLink>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div>
-      <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{offer.title}</h2>
-      <dl className="mt-8 grid max-w-xl gap-6 sm:grid-cols-2">
-        <div>
-          <dt className="kicker text-steel">{offer.termLabel}</dt>
-          <dd className="mt-2 text-lg text-foreground">{offer.term}</dd>
-        </div>
-        <div>
-          <dt className="kicker text-steel">{offer.priceLabel}</dt>
-          <dd className="mt-2 text-lg text-foreground">{offer.price}</dd>
-        </div>
-      </dl>
-      <div className="mt-8 grid max-w-2xl gap-4 text-base leading-relaxed text-muted-foreground">
-        <p>{offer.payment}</p>
-        <p>{offer.credit}</p>
-        <p>{offer.clock}</p>
-      </div>
-      <div className="mt-8">
-        <TextLink href={hrefFor("contact", locale)} tone="solid">
-          {offer.cta}
-        </TextLink>
-      </div>
-    </div>
-  );
-}
-
 function SectorBlock({ locale }: { locale: Locale }) {
   const copy = getDictionary(locale);
   return (
@@ -457,7 +321,7 @@ function SectorBlock({ locale }: { locale: Locale }) {
           {copy.home.sectorTitle}
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.home.sectorLede}</p>
-        <SectorStage sectors={sectors[locale]} label={copy.home.sectorLabel} />
+        <SectorStage sectors={sectors[locale]} label={copy.home.questionLabel} />
       </Container>
     </section>
   );

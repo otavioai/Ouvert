@@ -18,11 +18,13 @@ export function IdeasBrowser({
   copy,
   locale,
   limit,
+  linkLabel,
 }: {
   items: readonly FeedItem[];
   copy: Dictionary;
   locale: Locale;
   limit?: number;
+  linkLabel?: string;
 }) {
   const [format, setFormat] = useState<FeedFormat | "all">("all");
   const [theme, setTheme] = useState<FeedTheme | "all">("all");
@@ -111,9 +113,9 @@ export function IdeasBrowser({
                 </p>
                 <div className="sm:col-span-9">
                   <h2 className="text-xl leading-snug text-foreground sm:text-2xl">{item.title}</h2>
-                  <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                    {item.lead || item.excerpt}
-                  </p>
+                  {summaryOf(item) ? (
+                    <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{summaryOf(item)}</p>
+                  ) : null}
                   <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
                     {item.theme ? (
                       <span className="font-mono text-[11px] tracking-[0.14em] text-steel uppercase">
@@ -128,7 +130,7 @@ export function IdeasBrowser({
                         onClick={() => track("linkedin_click", { id: item.id, format: item.format || "post" })}
                         className="inline-flex min-h-11 items-center font-mono text-[11px] tracking-[0.14em] text-signal uppercase underline decoration-signal/40 underline-offset-4 hover:decoration-signal"
                       >
-                        {item.format === "artigo" ? copy.ideasUi.readArticle : copy.ideasUi.openPost}
+                        {linkLabel || (item.format === "artigo" ? copy.ideasUi.readArticle : copy.ideasUi.openPost)}
                       </a>
                     ) : null}
                     {item.hostFullText ? (
@@ -172,6 +174,17 @@ export function IdeasBrowser({
       )}
     </div>
   );
+}
+
+function summaryOf(item: FeedItem) {
+  const lead = (item.lead || item.excerpt || "").trim();
+  const title = item.title.trim();
+  if (!lead) return "";
+  const norm = (value: string) => value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const a = norm(lead);
+  const b = norm(title);
+  if (!a || a === b || a.startsWith(b)) return "";
+  return lead;
 }
 
 function Filter({
