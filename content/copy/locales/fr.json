@@ -139,8 +139,8 @@
       "title": "Aliments et boissons",
       "image": "/photos/vineyard.jpg",
       "imageAlt": "Un vignoble, lumière de fin d’après-midi.",
-      "text": "Une verticale avec une expérience réelle et un lien avec la Serra Gaúcha. Le cas publié reste sans nom.",
-      "points": ["Marge par ligne", "Examen de vente", "Sans nom de client"]
+      "text": "Une verticale avec une expérience réelle et un lien avec la Serra Gaúcha. Le travail regarde la marge, le coût et la décision que l’opération doit prendre.",
+      "points": ["Marge par ligne", "Coût de la ligne", "La décision de l’opération"]
     }
   ],
   "credentials": [

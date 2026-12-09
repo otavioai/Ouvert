@@ -87,7 +87,7 @@ export function SectorStage({
             alt={index === active ? sector.imageAlt : ""}
             fill
             sizes="(min-width: 1024px) 66vw, 100vw"
-            className={`object-cover transition-opacity duration-500 ${
+            className={`object-cover transition-opacity duration-500 motion-reduce:transition-none ${
               index === active ? "opacity-100" : "opacity-0"
             }`}
           />

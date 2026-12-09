@@ -139,8 +139,8 @@
       "title": "Food and beverage",
       "image": "/photos/vineyard.jpg",
       "imageAlt": "A vineyard, late-afternoon light.",
-      "text": "A vertical with real experience and a tie to the Serra Gaúcha. The published case still has no name.",
-      "points": ["Margin by line", "A sale examination", "No client name"]
+      "text": "A vertical with real experience and a tie to the Serra Gaúcha. The work looks at margin, cost, and the decision the operation needs to make.",
+      "points": ["Margin by line", "Line cost", "The operation's decision"]
     }
   ],
   "credentials": [

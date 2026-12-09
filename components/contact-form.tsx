@@ -30,8 +30,11 @@ export function ContactForm({ copy }: { copy: Dictionary }) {
       setError(copy.contact.missingEndpoint);
       return;
     }
-    if (formConfig.accessKey.trim()) data.set("access_key", formConfig.accessKey.trim());
-    data.set("_subject", `OUVERT — ${String(data.get("company") || data.get("name") || "conversa")}`);
+    if (data.get("botcheck")) {
+      setStatus("error");
+      setError(copy.contact.sendError);
+      return;
+    }
     setStatus("sending");
     setError("");
     try {
@@ -40,17 +43,20 @@ export function ContactForm({ copy }: { copy: Dictionary }) {
         body: data,
         headers: { Accept: "application/json" },
       });
-      if (!response.ok) throw new Error(String(response.status));
+      const payload = (await response.json().catch(() => null)) as { success?: boolean } | null;
+      if (!response.ok || payload?.success === false) throw new Error(String(response.status));
       setStatus("sent");
       form.reset();
     } catch {
       setStatus("error");
-      setError(copy.contact.missingEndpoint);
+      setError(copy.contact.sendError);
     }
   }
 
   return (
-    <form className="grid gap-5" onSubmit={onSubmit} noValidate>
+    <form className="relative grid gap-5" onSubmit={onSubmit} noValidate>
+      <input type="hidden" name="access_key" value={formConfig.accessKey} />
+      <input type="hidden" name="subject" value="Contato pelo site — OUVERT" />
       <Field label={copy.contact.name} name="name" required />
       <Field label={copy.contact.company} name="company" />
       <Field label={copy.contact.email} name="email" type="email" required />
@@ -63,6 +69,12 @@ export function ContactForm({ copy }: { copy: Dictionary }) {
         <textarea name="challenge" required rows={5} className={fieldClass} />
       </label>
       <Field label={copy.contact.horizon} name="horizon" />
+      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label>
+          botcheck
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{copy.contact.lgpd}</p>
       <div className="flex flex-wrap items-center gap-4">
         <button
@@ -70,12 +82,16 @@ export function ContactForm({ copy }: { copy: Dictionary }) {
           disabled={status === "sending"}
           className="inline-flex min-h-11 items-center border border-signal bg-signal px-4 font-mono text-[11px] tracking-[0.14em] text-background uppercase hover:bg-foreground disabled:opacity-60"
         >
-          {copy.contact.submit}
+          {status === "sending" ? copy.contact.sending : copy.contact.submit}
           <span aria-hidden="true" className="ml-3">
             →
           </span>
         </button>
-        {status === "sent" ? <p className="text-sm text-foreground">{copy.contact.sent}</p> : null}
+        {status === "sent" ? (
+          <p className="text-sm text-foreground" role="status">
+            {copy.contact.sent}
+          </p>
+        ) : null}
         {error ? (
           <p className="text-sm text-foreground" role="alert">
             {error}

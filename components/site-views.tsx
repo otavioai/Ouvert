@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 import { ContactForm } from "@/components/contact-form";
+import { SectorStage } from "@/components/sector-stage";
 import { Container } from "@/components/container";
 import { IdeasBrowser } from "@/components/ideas-browser";
 import { PageHeader } from "@/components/page-header";
 import { ReferenceStrip } from "@/components/reference-strip";
 import { TextLink } from "@/components/text-link";
 import { credentialNotes, credentials } from "@/content/credenciais";
+import { sectors } from "@/content/mapa";
 import { getDictionary, type Locale } from "@/content/i18n";
 import { site } from "@/content/site";
 import type { FeedItem } from "@/content/types";
@@ -89,6 +91,7 @@ export function HomeView({ locale, items }: { locale: Locale; items: readonly Fe
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.home.pathLede}</p>
         </Container>
       </section>
+      <SectorBlock locale={locale} />
       <ReferenceStrip locale={locale} />
       <section className="border-b border-border">
         <Container className="py-16 sm:py-20">
@@ -135,6 +138,7 @@ export function PracticeView({ locale }: { locale: Locale }) {
           ))}
         </Container>
       </section>
+      <SectorBlock locale={locale} />
       <section className="border-b border-border">
         <Container className="py-16 sm:py-20">
           <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{copy.practice.entryTitle}</h2>
@@ -390,6 +394,22 @@ export function ContactView({ locale }: { locale: Locale }) {
         </Container>
       </section>
     </>
+  );
+}
+
+function SectorBlock({ locale }: { locale: Locale }) {
+  const copy = getDictionary(locale);
+  return (
+    <section className="border-b border-border" aria-labelledby="setores-heading">
+      <Container className="py-16 sm:py-20">
+        <p className="kicker text-signal">{copy.home.sectorEyebrow}</p>
+        <h2 id="setores-heading" className="type-display mt-4 max-w-3xl text-3xl sm:text-5xl">
+          {copy.home.sectorTitle}
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.home.sectorLede}</p>
+        <SectorStage sectors={sectors[locale]} label={copy.home.sectorLabel} />
+      </Container>
+    </section>
   );
 }
 

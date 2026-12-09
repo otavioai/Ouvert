@@ -12,6 +12,7 @@ import {
   initialDraft,
   validateDraft,
   type FeedDraft,
+  type SectorDraft,
   type SiteDraft,
 } from "@/lib/site-draft";
 
@@ -27,6 +28,7 @@ const pages = [
   ["contato", "Conversar", ["contact"]],
   ["menu", "Menu e SEO", ["nav", "footer", "meta", "a11y", "common", "notFound"]],
   ["publicacoes", "Publicações", []],
+  ["setores", "Setores", []],
   ["referencias", "Referências", []],
   ["formulario", "Formulário", []],
 ] as const;
@@ -194,6 +196,7 @@ export function Editor() {
             onChange={setDraft}
           />
         ) : null}
+        {page === "setores" ? <SectorsEditor draft={draft} locale={editLocale} onChange={setDraft} /> : null}
         {page === "referencias" ? <ReferencesEditor draft={draft} onChange={setDraft} /> : null}
         {page === "formulario" ? <FormEditor draft={draft} onChange={setDraft} /> : null}
       </div>
@@ -497,6 +500,63 @@ function FeedsEditor({
           </article>
         );
       })}
+    </div>
+  );
+}
+
+function SectorsEditor({
+  draft,
+  locale,
+  onChange,
+}: {
+  draft: SiteDraft;
+  locale: Locale;
+  onChange: (next: SiteDraft) => void;
+}) {
+  const items = draft.sectors[locale];
+  function patch(index: number, next: Partial<SectorDraft>) {
+    onChange({
+      ...draft,
+      sectors: {
+        ...draft.sectors,
+        [locale]: items.map((item, entry) => (entry === index ? { ...item, ...next } : item)),
+      },
+    });
+  }
+  return (
+    <div className="grid gap-4">
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Cada cartão descreve o tipo de desafio naquele setor. Sem caso, sem resultado publicado, sem nome ou logo de cliente.
+      </p>
+      {items.map((item, index) => (
+        <article key={item.id || index} className="grid gap-3 border border-border p-4">
+          <label className="block">
+            <span className="kicker text-steel">Título</span>
+            <input value={item.title} onChange={(event) => patch(index, { title: event.target.value })} className={fieldClass} />
+          </label>
+          <label className="block">
+            <span className="kicker text-steel">Texto</span>
+            <textarea value={item.text} rows={3} onChange={(event) => patch(index, { text: event.target.value })} className={fieldClass} />
+          </label>
+          <label className="block">
+            <span className="kicker text-steel">Pontos (um por linha)</span>
+            <textarea
+              value={item.points.join("\n")}
+              rows={4}
+              onChange={(event) => patch(index, { points: event.target.value.split("\n") })}
+              className={fieldClass}
+            />
+          </label>
+          <label className="block">
+            <span className="kicker text-steel">Imagem</span>
+            <input value={item.image} onChange={(event) => patch(index, { image: event.target.value })} className={fieldClass} />
+          </label>
+          <label className="block">
+            <span className="kicker text-steel">Texto alternativo</span>
+            <input value={item.imageAlt} onChange={(event) => patch(index, { imageAlt: event.target.value })} className={fieldClass} />
+          </label>
+        </article>
+      ))}
     </div>
   );
 }

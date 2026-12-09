@@ -9,6 +9,7 @@ import ptCopy from "@/content/copy/pt.json";
 import publishJson from "@/content/publish.json";
 import referencesJson from "@/content/copy/references.json";
 import credentialsPt from "@/content/copy/credentials.json";
+import sectorsPt from "@/content/copy/sectors.json";
 import notesPt from "@/content/copy/credential-notes.json";
 import enPack from "@/content/copy/locales/en.json";
 import esPack from "@/content/copy/locales/es.json";
@@ -56,6 +57,15 @@ export type FeedDraft = {
   i18n: Record<"en" | "es" | "fr", FeedLocaleDraft>;
 };
 
+export type SectorDraft = {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  text: string;
+  points: string[];
+};
+
 export type Notes = {
   vertical: string;
   units: string;
@@ -70,6 +80,7 @@ export type SiteDraft = {
   identity: typeof identityJson;
   credentials: Record<Locale, Credential[]>;
   notes: Record<Locale, Notes>;
+  sectors: Record<Locale, SectorDraft[]>;
   feeds: FeedDraft[];
   references: ReferenceItem[];
   form: FormConfig;
@@ -197,6 +208,12 @@ export function initialDraft(): SiteDraft {
       es: structuredClone(esPack.credentialNotes),
       fr: structuredClone(frPack.credentialNotes),
     },
+    sectors: {
+      pt: structuredClone(sectorsPt) as SectorDraft[],
+      en: structuredClone(enPack.sectors) as SectorDraft[],
+      es: structuredClone(esPack.sectors) as SectorDraft[],
+      fr: structuredClone(frPack.sectors) as SectorDraft[],
+    },
     feeds: [
       ...(estudosJson as FeedItem[]).map((item) => toFeed(item, "artigo")),
       ...(briefingsJson as FeedItem[]).map((item) => toFeed(item, "post")),
@@ -230,6 +247,7 @@ export function filesToWrite(before: SiteDraft, after: SiteDraft) {
     push(`content/copy/${locale === "pt" ? "credentials" : `locales/${locale}`}.json`, locale === "pt" ? before.credentials.pt : packOf(before, locale), locale === "pt" ? after.credentials.pt : packOf(after, locale));
   });
   push("content/copy/credential-notes.json", before.notes.pt, after.notes.pt);
+  push("content/copy/sectors.json", before.sectors.pt, cleanSectors(after.sectors.pt));
   push("content/copy/identity.json", before.identity, after.identity);
   push("content/copy/references.json", before.references, after.references);
   push("content/copy/form.json", before.form, after.form);
@@ -252,6 +270,7 @@ function packOf(draft: SiteDraft, locale: "en" | "es" | "fr") {
     ...source,
     credentials: draft.credentials[locale],
     credentialNotes: draft.notes[locale],
+    sectors: cleanSectors(draft.sectors[locale]),
   };
 }
 
@@ -274,6 +293,9 @@ function splitFeeds(items: FeedDraft[]) {
 
 export function validateDraft(draft: SiteDraft) {
   const errors: string[] = [];
+  draft.sectors.pt.forEach((item, index) => {
+    if (!item.title.trim()) errors.push(`Setor ${index + 1}: falta o título.`);
+  });
   draft.feeds.forEach((item, index) => {
     if (!item.title.trim()) errors.push(`Publicação ${index + 1}: falta o título.`);
     if (item.date.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(item.date.trim())) {
@@ -291,6 +313,18 @@ export function validateDraft(draft: SiteDraft) {
     errors.push("O endpoint do formulário precisa ser um endereço https.");
   }
   return errors;
+}
+
+function cleanSectors(items: SectorDraft[]) {
+  return items.map((item) => ({
+    ...item,
+    id: item.id.trim(),
+    title: item.title.trim(),
+    image: item.image.trim(),
+    imageAlt: item.imageAlt.trim(),
+    text: item.text.trim(),
+    points: item.points.map((point) => point.trim()).filter(Boolean),
+  }));
 }
 
 export function emptyReference(): ReferenceItem {

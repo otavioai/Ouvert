@@ -139,8 +139,8 @@
       "title": "Alimentos y bebidas",
       "image": "/photos/vineyard.jpg",
       "imageAlt": "Viñedo, luz de final de tarde.",
-      "text": "Vertical con experiencia real y vínculo con la Serra Gaúcha. El caso publicado sigue sin nombre.",
-      "points": ["Margen por línea", "Examen de venta", "Sin nombre de cliente"]
+      "text": "Vertical con experiencia real y vínculo con la Serra Gaúcha. El trabajo mira el margen, el costo y la decisión que la operación tiene que tomar.",
+      "points": ["Margen por línea", "Costo de la línea", "La decisión de la operación"]
     }
   ],
   "credentials": [

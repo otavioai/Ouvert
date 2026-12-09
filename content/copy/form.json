@@ -1,5 +1,5 @@
 {
-  "provider": "",
-  "endpoint": "",
-  "accessKey": ""
+  "provider": "web3forms",
+  "endpoint": "https://api.web3forms.com/submit",
+  "accessKey": "08a0f2f6-bb74-47bf-86a2-3fde27dcf47b"
 }

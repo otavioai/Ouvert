@@ -58,21 +58,13 @@ Se a busca falhar, o item fica com a URL e a marca de preenchimento manual, aind
 
 ## Formulário de contato
 
-O site é estático e não envia e-mail sozinho. `content/copy/form.json` tem `endpoint` e `accessKey`. Enquanto o endpoint estiver vazio, a página mostra o aviso e o e-mail `otavio.berti@ouvertestrategias.com.br`.
-
-Para ligar o envio, crie a conta você mesmo em um destes serviços e cole o endereço https no painel (Conversar não: a aba Formulário) ou direto no JSON:
-
-- Formspree: o endpoint é `https://formspree.io/f/xxxxxxxx`.
-- FormSubmit: o endpoint é `https://formsubmit.co/ajax/seu@email`.
-- Web3Forms: o endpoint é `https://api.web3forms.com/submit` e a access key vai no campo ao lado.
-
-Nenhuma conta foi criada neste repositório.
+O envio usa o Web3Forms. `content/copy/form.json` guarda o endpoint `https://api.web3forms.com/submit` e a access key pública. A aba Formulário do painel mostra os dois. As mensagens chegam em otavio.berti@ouvertestrategias.com.br. O assunto é «Contato pelo site — OUVERT». Se o envio falhar, a página avisa e o e-mail continua visível.
 
 Telefone e WhatsApp ficam em `content/copy/identity.json`. Vazios, não aparecem. Texto com `[PENDENTE]` também não aparece.
 
 ## Painel `/admin`
 
-A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HASH`. Sem essa variável, o painel recusa o login. No painel dá para editar a copy nos quatro idiomas, os temas, os flags de cada publicação, a aprovação de rascunhos, as referências e o endpoint do formulário.
+A senha não fica no repositório: o build lê `ADMIN_PASSWORD_HASH`. Sem essa variável, o painel recusa o login. No painel dá para editar a copy nos quatro idiomas, os setores (título, texto, pontos, imagem e texto alternativo), os temas, os flags de cada publicação, a aprovação de rascunhos, as referências e o endpoint do formulário.
 
 O painel pede um token do GitHub com escrita no repositório. O token fica só no navegador. Publicar grava os JSON em `content/copy/`. Não grava senha.
 
