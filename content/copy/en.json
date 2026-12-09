@@ -106,7 +106,7 @@
       { "title": "Transformation and governance", "text": "Prepare the organization to change processes and responsibilities with appropriate control, measurement, and oversight.", "delivers": "Possible deliverables: future operating model, roles and approvals, AI policies and controls, a transition plan, and follow-up indicators." }
     ],
     "entryTitle": "Opportunity and path diagnosis",
-    "entryLede": "In a short scope, clarify where the opportunity is, what must be solved first, and which path is worth testing. Duration and investment appear here only after scope and delivery capacity are defined.",
+    "entryLede": "In a short scope, clarify where the opportunity is, what must be solved first, and which path is worth testing.",
     "entryIncludes": [
       "A conversation with leadership and a reading of the objective.",
       "A reading of existing processes, data, and initiatives.",
@@ -144,6 +144,21 @@
     ],
     "scopeTitle": "Who does what",
     "scopeLede": "Each engagement states what Ouvert executes, what it designs or coordinates, and what depends on suppliers or the client's teams. Scope is not left implicit."
+  },
+  "diagnosis": {
+    "title": "Ouvert Diagnosis",
+    "termLabel": "Term",
+    "term": "10 business days",
+    "priceLabel": "Investment",
+    "price": "R$ 4.900",
+    "payment": "50% on engagement and 50% on delivery.",
+    "credit": "The amount is credited against an implementation engaged within 30 days after delivery.",
+    "clock": "The term is counted from receipt of the information required.",
+    "more": "See the diagnosis",
+    "cta": "Talk about the diagnosis"
+  },
+  "experience": {
+    "heading": "Experience with organizations such as"
   },
   "ideas": {
     "index": "03  /  Ideas",

@@ -89,6 +89,7 @@ export function HomeView({ locale, items }: { locale: Locale; items: readonly Fe
             ))}
           </ol>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">{copy.home.pathLede}</p>
+          <DiagnosisOffer locale={locale} variant="short" />
         </Container>
       </section>
       <SectorBlock locale={locale} />
@@ -150,6 +151,7 @@ export function PracticeView({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+          <DiagnosisOffer locale={locale} variant="short" />
         </Container>
       </section>
       <section className="border-b border-border">
@@ -187,6 +189,11 @@ export function MethodView({ locale }: { locale: Locale }) {
   return (
     <>
       <PageHeader index={copy.method.index} title={copy.method.title} lede={copy.method.lede} />
+      <section id="diagnostico" className="border-b border-border">
+        <Container className="py-16 sm:py-20">
+          <DiagnosisOffer locale={locale} variant="full" />
+        </Container>
+      </section>
       <section className="border-b border-border">
         <Container className="grid gap-8 py-16">
           {copy.method.steps.map((step, index) => (
@@ -394,6 +401,49 @@ export function ContactView({ locale }: { locale: Locale }) {
         </Container>
       </section>
     </>
+  );
+}
+
+function DiagnosisOffer({ locale, variant }: { locale: Locale; variant: "short" | "full" }) {
+  const copy = getDictionary(locale);
+  const offer = copy.diagnosis;
+  if (variant === "short") {
+    return (
+      <div className="mt-10 max-w-2xl border-t border-border pt-8">
+        <p className="kicker text-signal">{offer.title}</p>
+        <p className="mt-4 text-base leading-relaxed text-foreground">
+          {offer.term}. {offer.price}. {offer.clock}
+        </p>
+        <div className="mt-6">
+          <TextLink href={`${hrefFor("method", locale)}#diagnostico`}>{offer.more}</TextLink>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <h2 className="type-display max-w-3xl text-3xl sm:text-5xl">{offer.title}</h2>
+      <dl className="mt-8 grid max-w-xl gap-6 sm:grid-cols-2">
+        <div>
+          <dt className="kicker text-steel">{offer.termLabel}</dt>
+          <dd className="mt-2 text-lg text-foreground">{offer.term}</dd>
+        </div>
+        <div>
+          <dt className="kicker text-steel">{offer.priceLabel}</dt>
+          <dd className="mt-2 text-lg text-foreground">{offer.price}</dd>
+        </div>
+      </dl>
+      <div className="mt-8 grid max-w-2xl gap-4 text-base leading-relaxed text-muted-foreground">
+        <p>{offer.payment}</p>
+        <p>{offer.credit}</p>
+        <p>{offer.clock}</p>
+      </div>
+      <div className="mt-8">
+        <TextLink href={hrefFor("contact", locale)} tone="solid">
+          {offer.cta}
+        </TextLink>
+      </div>
+    </div>
   );
 }
 

@@ -2,7 +2,7 @@
 
 Site da Ouvert. A firma se apresenta como boutique de estratégia e inteligência operacional. A frase de abertura é «Transforme inteligência em resultado operacional.»
 
-Não há página de casos nem faixa de preço. O livro aparece em Sobre, como «em breve», sem editora e sem data.
+Não há página de casos. O Diagnóstico Ouvert está publicado: 10 dias úteis, R$ 4.900. A faixa de experiência mostra só nomes autorizados, sem logo. O livro aparece em Sobre, como «em breve», sem editora e sem data.
 
 ## Rodar localmente
 

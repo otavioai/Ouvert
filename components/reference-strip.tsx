@@ -11,22 +11,18 @@ export function ReferenceStrip({ locale }: { locale: Locale }) {
   if (!items.length) return null;
   const copy = getDictionary(locale);
   return (
-    <section className="border-b border-border" aria-label="Referências">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-4 px-5 py-8 sm:px-8">
-        {items.map((item) => (
-          <figure key={item.id} className="flex items-center gap-3">
-            {isShown(item.logo) ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={item.logo} alt="" className="h-8 w-auto opacity-80" />
-            ) : null}
-            <figcaption>
-              <span className="block text-sm text-foreground">{item.name}</span>
-              <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
-                {copy.relations[item.kind]}
-              </span>
-            </figcaption>
-          </figure>
-        ))}
+    <section className="border-b border-border" aria-labelledby="experiencia-heading">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+        <h2 id="experiencia-heading" className="kicker text-steel">
+          {copy.experience.heading}
+        </h2>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {items.map((item) => (
+            <li key={item.id} className="text-sm text-muted-foreground">
+              {item.name}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

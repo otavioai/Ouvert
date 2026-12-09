@@ -121,7 +121,7 @@
       }
     ],
     "entryTitle": "Diagnóstico de oportunidades e caminho",
-    "entryLede": "Em um escopo curto, esclarecer onde existe oportunidade, o que precisa ser resolvido primeiro e qual caminho vale testar. Duração e investimento só entram aqui depois de o escopo e a capacidade de entrega estarem definidos.",
+    "entryLede": "Em um escopo curto, esclarecer onde existe oportunidade, o que precisa ser resolvido primeiro e qual caminho vale testar.",
     "entryIncludes": [
       "Conversa com a liderança e entendimento do objetivo.",
       "Leitura dos processos, dados e iniciativas existentes.",
@@ -159,6 +159,21 @@
     ],
     "scopeTitle": "Quem faz o quê",
     "scopeLede": "Em cada trabalho fica dito o que a Ouvert executa, o que desenha ou coordena, e o que depende de fornecedores ou das equipes do cliente. O escopo não fica implícito."
+  },
+  "diagnosis": {
+    "title": "Diagnóstico Ouvert",
+    "termLabel": "Prazo",
+    "term": "10 dias úteis",
+    "priceLabel": "Investimento",
+    "price": "R$ 4.900",
+    "payment": "Pagamento de 50% na contratação e 50% na entrega.",
+    "credit": "O valor é abatido de implementação contratada em até 30 dias após a entrega.",
+    "clock": "O prazo é contado a partir do recebimento das informações necessárias.",
+    "more": "Ver o diagnóstico",
+    "cta": "Conversar sobre o diagnóstico"
+  },
+  "experience": {
+    "heading": "Experiência em organizações como"
   },
   "ideas": {
     "index": "03  /  Ideias",

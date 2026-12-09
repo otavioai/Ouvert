@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "vallontano",
+    "name": "Vallontano",
+    "logo": "",
+    "kind": "cliente",
+    "authorized": true
+  },
+  {
+    "id": "safra",
+    "name": "Safra",
+    "logo": "",
+    "kind": "experiencia",
+    "authorized": true
+  },
+  {
+    "id": "panamby",
+    "name": "Panamby Capital",
+    "logo": "",
+    "kind": "experiencia",
+    "authorized": true
+  }
+]

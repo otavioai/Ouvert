@@ -22,7 +22,7 @@ const fieldClass =
 const pages = [
   ["inicio", "Início", ["home"]],
   ["pratica", "O que fazemos", ["practice"]],
-  ["metodo", "Como trabalhamos", ["method"]],
+  ["metodo", "Como trabalhamos", ["method", "diagnosis"]],
   ["ideias", "Ideias", ["ideas", "ideasUi", "themes", "formats"]],
   ["sobre", "Sobre", ["about", "relations"]],
   ["contato", "Conversar", ["contact"]],
@@ -197,7 +197,9 @@ export function Editor() {
           />
         ) : null}
         {page === "setores" ? <SectorsEditor draft={draft} locale={editLocale} onChange={setDraft} /> : null}
-        {page === "referencias" ? <ReferencesEditor draft={draft} onChange={setDraft} /> : null}
+        {page === "referencias" ? (
+          <ReferencesEditor draft={draft} locale={editLocale} onChange={setDraft} />
+        ) : null}
         {page === "formulario" ? <FormEditor draft={draft} onChange={setDraft} /> : null}
       </div>
 
@@ -561,12 +563,38 @@ function SectorsEditor({
   );
 }
 
-function ReferencesEditor({ draft, onChange }: { draft: SiteDraft; onChange: (next: SiteDraft) => void }) {
+function ReferencesEditor({
+  draft,
+  locale,
+  onChange,
+}: {
+  draft: SiteDraft;
+  locale: Locale;
+  onChange: (next: SiteDraft) => void;
+}) {
+  const experience = (draft.copy[locale] as { experience: { heading: string } }).experience;
   return (
     <div className="grid gap-4">
       <p className="text-sm leading-relaxed text-muted-foreground">
-        A faixa fica vazia e oculta até existir um item com autorização. Não preencha nome nem logo sem essa autorização. A relação precisa ser experiência profissional, projeto ou cliente. Não use a faixa como caso ou resultado.
+        No site a faixa mostra só os nomes autorizados, sem logo e sem o tipo de relação. A relação fica neste painel. Não use a faixa como caso, depoimento ou resultado.
       </p>
+      <label className="block">
+        <span className="kicker text-steel">Título da faixa ({locale.toUpperCase()})</span>
+        <input
+          value={experience.heading}
+          onChange={(event) => {
+            const copy = draft.copy[locale] as { experience: { heading: string } };
+            onChange({
+              ...draft,
+              copy: {
+                ...draft.copy,
+                [locale]: { ...copy, experience: { ...copy.experience, heading: event.target.value } },
+              },
+            });
+          }}
+          className={fieldClass}
+        />
+      </label>
       {draft.references.map((item, index) => (
         <article key={item.id} className="grid gap-3 border border-border p-4">
           <label className="block">

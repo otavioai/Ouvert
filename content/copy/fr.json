@@ -106,7 +106,7 @@
       { "title": "Transformation et gouvernance", "text": "Préparer l'organisation à changer les processus et les responsabilités avec un contrôle, une mesure et une supervision adaptés.", "delivers": "Livrables possibles : modèle opérationnel futur, rôles et validations, politiques et contrôles d'IA, plan de transition et indicateurs de suivi." }
     ],
     "entryTitle": "Diagnostic des opportunités et du chemin",
-    "entryLede": "Sur un périmètre court, éclaircir où se trouve l'opportunité, ce qu'il faut résoudre d'abord et quel chemin mérite d'être testé. La durée et l'investissement n'apparaissent ici qu'une fois le périmètre et la capacité de livraison définis.",
+    "entryLede": "Sur un périmètre court, éclaircir où se trouve l'opportunité, ce qu'il faut résoudre d'abord et quel chemin mérite d'être testé.",
     "entryIncludes": [
       "Conversation avec la direction et compréhension de l'objectif.",
       "Lecture des processus, des données et des initiatives existants.",
@@ -144,6 +144,21 @@
     ],
     "scopeTitle": "Qui fait quoi",
     "scopeLede": "Chaque mission dit ce qu'Ouvert exécute, ce qu'elle dessine ou coordonne, et ce qui dépend de fournisseurs ou des équipes du client. Le périmètre ne reste pas implicite."
+  },
+  "diagnosis": {
+    "title": "Diagnostic Ouvert",
+    "termLabel": "Délai",
+    "term": "10 jours ouvrés",
+    "priceLabel": "Investissement",
+    "price": "R$ 4.900",
+    "payment": "Paiement de 50 % à l'engagement et 50 % à la livraison.",
+    "credit": "Le montant est déduit d'une mise en œuvre engagée dans les 30 jours après la livraison.",
+    "clock": "Le délai est compté à partir de la réception des informations nécessaires.",
+    "more": "Voir le diagnostic",
+    "cta": "Parler du diagnostic"
+  },
+  "experience": {
+    "heading": "Expérience auprès d'organisations telles que"
   },
   "ideas": {
     "index": "03  /  Idées",

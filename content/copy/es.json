@@ -106,7 +106,7 @@
       { "title": "Transformación y gobernanza", "text": "Preparar a la organización para cambiar procesos y responsabilidades con control, medición y supervisión apropiados.", "delivers": "Entregables posibles: modelo operacional futuro, roles y aprobaciones, políticas y controles de IA, plan de transición e indicadores de seguimiento." }
     ],
     "entryTitle": "Diagnóstico de oportunidades y camino",
-    "entryLede": "En un alcance corto, aclarar dónde hay oportunidad, qué hay que resolver primero y qué camino conviene probar. La duración y la inversión solo aparecen aquí cuando el alcance y la capacidad de entrega están definidos.",
+    "entryLede": "En un alcance corto, aclarar dónde hay oportunidad, qué hay que resolver primero y qué camino conviene probar.",
     "entryIncludes": [
       "Conversación con la dirección y comprensión del objetivo.",
       "Lectura de los procesos, datos e iniciativas existentes.",
@@ -144,6 +144,21 @@
     ],
     "scopeTitle": "Quién hace qué",
     "scopeLede": "En cada trabajo queda dicho qué ejecuta Ouvert, qué diseña o coordina, y qué depende de proveedores o de los equipos del cliente. El alcance no queda implícito."
+  },
+  "diagnosis": {
+    "title": "Diagnóstico Ouvert",
+    "termLabel": "Plazo",
+    "term": "10 días hábiles",
+    "priceLabel": "Inversión",
+    "price": "R$ 4.900",
+    "payment": "Pago del 50% en la contratación y 50% en la entrega.",
+    "credit": "El valor se descuenta de una implementación contratada en hasta 30 días después de la entrega.",
+    "clock": "El plazo se cuenta a partir de la recepción de las informaciones necesarias.",
+    "more": "Ver el diagnóstico",
+    "cta": "Conversar sobre el diagnóstico"
+  },
+  "experience": {
+    "heading": "Experiencia en organizaciones como"
   },
   "ideas": {
     "index": "03  /  Ideas",
